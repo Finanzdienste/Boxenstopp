@@ -7,7 +7,7 @@
  * alles.
  */
 import { pruefer, starteBrowser, handy, bis, githubAttrappe, SCHLUESSEL } from './hilfe.mjs';
-import { leer, anwenden, bereinigen, beschreibung } from '../js/liste.js';
+import { leer, anwenden, beschreibung } from '../js/liste.js';
 import {
   essensplanBereinigen, opEssensplan, boxenVerteilen, verplant, einkaufDerWoche, boxenVon, kochtage,
   montagVon, wocheVon, tagPlus, wochentag, heuteTag, tagName, tagDatum,
@@ -75,7 +75,8 @@ check(ek.length === 1 && ek[0].rid === 'chili' && ek[0].boxen === 8, 'Woche mit 
 const ek2 = einkaufDerWoche(s.essensplan, '2026-11-09');
 check(ek2.map((x) => x.rid).join() === 'amy-lasagne-1', 'Woche danach: nur, was frisch gekocht wird – keine Boxen, kein Text');
 // Bereinigen nach dem Ändern (wie beim Lesen aus GitHub) und Beschreibung im Commit
-check(JSON.stringify(bereinigen(JSON.parse(JSON.stringify(s))).essensplan) === JSON.stringify(s.essensplan), 'bereinigt bleibt der Plan, wie er ist');
+// Mit dem Tag der Testdaten (HEUTE) – sonst fallen die festen Novembertage nach 21 Tagen heraus (ZURUECK_TAGE)
+check(JSON.stringify(essensplanBereinigen(JSON.parse(JSON.stringify(s.essensplan)), HEUTE)) === JSON.stringify(s.essensplan), 'bereinigt bleibt der Plan, wie er ist');
 check(beschreibung(leer(), s).includes('Essensplan'), `Commit: „Essensplan“ (${beschreibung(leer(), s)})`);
 
 // --- Im Browser

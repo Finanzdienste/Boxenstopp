@@ -111,7 +111,6 @@ const QUELLE_TEXT = { seite: 'laut Seite', typisch: 'vermutlich' };
 const quelleHTML = (q) => `<span class="sk-q${q === 'seite' ? ' sk-q-seite' : ''}">${QUELLE_TEXT[q] || QUELLE_TEXT.typisch}</span>`;
 
 function gerichtKarte({ g, b }, gross = false) {
-  const tipp = b.tipp && g.tipp ? `<p class="sk-bestellen"><b>So bestellen:</b> ${esc(g.tipp)}</p>` : '';
   const meta = [ART_NAME[g.art], g.preis, g.portion, SICHER_TEXT[g.sicher]].filter(Boolean).map(esc).join(' · ');
   const va = istVa();
   const stand = va ? `<p class="sk-stand">${g.stand ? `Stand: <b>${esc(g.stand)}</b> · ` : ''}${quelleHTML(g.quelle)}</p>` : '';
@@ -122,7 +121,6 @@ ${va ? bildHTML(g, gross ? 'gross' : '') : ''}<div class="sk-gericht-t">
 ${stand}
 ${g.was ? `<p class="sk-was">${esc(g.was)}</p>` : ''}
 </div>
-${tipp}
 ${werteHTML(b.werte, b.abweichung)}
 <p class="sk-meta">${meta}</p>
 </article>`;
@@ -132,7 +130,7 @@ function zeileHTML({ g, b }) {
   const chips = g.enthaelt.map((x) => `<span class="sk-chip">${esc(ENTHAELT_NAME[x] || x)}</span>`).join('');
   const va = istVa();
   const unter = [va ? g.stand : '', ART_NAME[g.art], g.preis].filter(Boolean).join(' · ');
-  return `<li class="sk-zeile${va ? ' mit-bild' : ''}">${va ? bildHTML(g, 'klein') : ''}<div class="sk-zeile-i"><div class="sk-zeile-t"><b>${esc(g.name)}</b>${chips}<small>${esc(unter)}${b.tipp ? ' · mit Tipp' : ''}${va ? ` · ${QUELLE_TEXT[g.quelle] || QUELLE_TEXT.typisch}` : ''}</small></div><span class="sk-zeile-w">${nfi(b.werte.kcal)} kcal · P ${nfi(b.werte.p)} · KH ${nfi(b.werte.kh)} · F ${nfi(b.werte.f)}</span></div></li>`;
+  return `<li class="sk-zeile${va ? ' mit-bild' : ''}">${va ? bildHTML(g, 'klein') : ''}<div class="sk-zeile-i"><div class="sk-zeile-t"><b>${esc(g.name)}</b>${chips}<small>${esc(unter)}${va ? ` · ${QUELLE_TEXT[g.quelle] || QUELLE_TEXT.typisch}` : ''}</small></div><span class="sk-zeile-w">${nfi(b.werte.kcal)} kcal · P ${nfi(b.werte.p)} · KH ${nfi(b.werte.kh)} · F ${nfi(b.werte.f)}</span></div></li>`;
 }
 
 /** Oben bei einer Veranstaltung: Bild der Seite, Name, Ort, wann – und ob es im Netz stand. */

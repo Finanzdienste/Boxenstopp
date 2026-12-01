@@ -76,12 +76,13 @@ check(a1.messages[0].content[0].type === 'document' && a1.messages[0].content[0]
 const b = karteBereinigen(KARTE);
 check(b.restaurant === 'Brauhaus am Hafen' && b.gerichte.length === 7, `Bereinigen: ohne Namen, mit unsinnigen Werten und doppelt fällt weg (${b.gerichte.length})`);
 check(b.gerichte.find((g) => g.name.startsWith('Schweine')).enthaelt.join() === '', 'Bereinigen: nur bekannte Markierungen – „schwein“ ist keine mehr');
-check(b.gerichte[0].mitTipp?.kcal === 540 && !b.gerichte[2].mitTipp, 'Bereinigen: Werte mit Tipp nur, wenn es einen Tipp gibt');
+check(!('tipp' in b.gerichte[0]) && !('mitTipp' in b.gerichte[0]) && b.gerichte[0].werte.kcal === 690, 'Bereinigen: Schickt die KI doch einen Tipp („Remoulade weglassen“), wird er nie übernommen – an der Bestellung ändert sich nichts');
 check(karteBereinigen({ gerichte: [] }).fehler && karteBereinigen(null).fehler, 'Keine Gerichte: ein Satz statt eines Ergebnisses');
 const be = bewerten(b.gerichte[0], ZIEL);
-check(be.tipp && be.werte.kcal === 540 && be.abweichung.kcal === 97, 'Bewerten: mit dem Tipp ist es näher dran');
+check(!be.tipp && be.werte.kcal === 690 && be.abweichung.kcal === 247, 'Bewerten: das Gericht so, wie es auf der Karte steht');
+check(karteSystem({ ziel: ZIEL }).includes('Schlag nie vor, an der Bestellung etwas zu ändern') && !/Sauce extra, halbe Portion/.test(karteSystem({ ziel: ZIEL })), 'Der Auftrag: nie etwas an der Bestellung ändern');
 const s = sortieren(b.gerichte, ZIEL);
-check(s.oben[0].g.name === 'Brauhaussalat mit Backhendl', `Am nächsten: der Salat (${s.oben[0].g.name})`);
+check(s.oben[0].g.name === 'Kürbiscremesuppe', `Am nächsten, so wie es auf der Karte steht: die Kürbissuppe – der Salat mit Remoulade nicht mehr (${s.oben[0].g.name})`);
 check(!s.oben.some((x) => x.g.art === 'dessert') && s.rest.some((x) => x.g.art === 'dessert'), 'Desserts stehen nicht oben');
 check(s.ohne.map((x) => x.g.name).join() === 'Hamburger Labskaus' && !s.oben.some((x) => x.g.enthaelt.length) && [...s.oben, ...s.rest].some((x) => x.g.name.startsWith('Schweine')), 'Fisch für sich, nicht oben – das Schweineschnitzel ganz normal');
 const viel = sortieren(b.gerichte, { kcal: 1100, p: 65, kh: 90, f: 50 });
@@ -219,13 +220,13 @@ check(await bis(() => p.locator('.sk-erste').count(), 8000), 'Gelesen: das Ergeb
 const an = anfragen[0];
 check(an.input[0].type === 'document' && an.input[0].mime_type === 'application/pdf' && Buffer.from(an.input[0].data, 'base64').toString('utf8').startsWith('%PDF') && /443 kcal/.test(an.system_instruction), 'Die Anfrage: das PDF als document, das Ziel im Auftrag');
 const erste = await p.locator('.sk-erste').innerText();
-check(erste.includes('Brauhaussalat mit Backhendl') && erste.includes('So bestellen') && erste.includes('Remoulade weglassen') && erste.includes('540'), 'Oben: der Salat – mit Tipp, mit den Werten dann');
+check(!erste.includes('So bestellen') && !erste.includes('Remoulade weglassen') && !(await p.locator('.sk-ergebnis').innerText()).includes('mit Tipp'), 'Oben: kein „So bestellen“ – die Gerichte, wie sie auf der Karte stehen');
 check((await p.locator('.sk-ergebnis').innerText()).includes('Esst ihr nicht (1)'), 'Fisch für sich: „Esst ihr nicht (1)“');
 // gemerkt
 await p.reload();
 await p.waitForFunction(() => document.querySelectorAll('#grid .box').length > 0);
 await p.click('#browse .abk-karte');
-check((await p.locator('.sk-erste').innerText()).includes('Brauhaussalat'), 'Neu geladen: das letzte Ergebnis ist noch da (nur auf diesem Gerät)');
+check((await p.locator('.sk-erste').innerText()).includes('Kürbiscremesuppe'), 'Neu geladen: das letzte Ergebnis ist noch da (nur auf diesem Gerät)');
 check(!JSON.stringify(gh.liste() || {}).includes('Brauhaus'), 'Nichts davon in der gemeinsamen Liste');
 // ein anderes Ziel sortiert neu, ohne die KI
 const vorher = anfragen.length;

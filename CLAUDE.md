@@ -149,6 +149,14 @@ offline funktionieren.“ Das gilt für jede Änderung und jede neue Funktion:
 5. Nach dem Push prüfen, ob die Action „Prüfung“ und das Pages-Deployment grün
    sind.
 
+## Essen unterwegs
+Tobi, 1.12.2026: „Ich will nie was an der Bestellung ändern. Extrawünsche wie
+doppelt Hähnchen gibt’s bei mir nicht.“ Bei Empfehlungen für Restaurant,
+Kantine, Imbiss oder Bahnhof (im Chat wie in der App-Speisekarte) nur
+Gerichte so, wie sie auf der Karte stehen – nichts extra oder doppelt, nichts
+weglassen, keine halbe Portion, keine Sauce extra, keine andere Beilage.
+Bietet die Karte selbst eine Wahl (Beilage, Topping), darf man sie nennen.
+
 ## Rezepte
 - 8 Boxen, ordentlich gewürzt, Mengen in handelsüblichen Packungsgrößen.
 - Ziel pro Box (Standard): 443 kcal, 33 g Eiweiß, 39 g KH, 15,4 g Fett –

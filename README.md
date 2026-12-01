@@ -1511,8 +1511,10 @@ nur `liste.json`).
 Kachel **Speisekarte** bei den Rezepten: Fotos (bis sechs), ein PDF, der Text
 oder – mit Gemini – der Link einer Karte. Die KI liest die Gerichte und
 schätzt je Portion kcal, Protein, KH und Fett, so wie sie im Restaurant kommt
-(mit Beilage und Sauce, Restaurantfett ehrlich mitgerechnet), dazu einen
-Tipp zum Bestellen („Remoulade weglassen“) mit den Werten dann. Was am nächsten
+(mit Beilage und Sauce, Restaurantfett ehrlich mitgerechnet) – bewertet wird
+jedes Gericht genau so, wie es auf der Karte steht: Seit v102 gibt es keinen
+Tipp zum Bestellen mehr (Tobi: „Ich will nie was an der Bestellung ändern“);
+bietet die Karte selbst eine Wahl, ist jede Wahl ein eigener Eintrag. Was am nächsten
 am Ziel pro Box liegt, rechnet die App (`js/speisekarte.js`, dieselbe
 Abweichung wie beim Anpassen) – oben das Gericht, darunter die nächsten zwei,
 dann alle; Desserts und Beilagen nie oben, Fisch und Putenhack für sich

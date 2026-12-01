@@ -38,12 +38,6 @@ export const ENTHAELT_NAME = { fisch: 'Fisch', putenhack: 'Putenhack' };
 const MAHLZEIT = new Set(['hauptgang', 'salat', 'suppe', 'vorspeise', 'snack']);
 const MAX_GERICHTE = 80;
 
-const WERTE = {
-  type: 'object',
-  properties: { kcal: { type: 'number' }, p: { type: 'number' }, kh: { type: 'number' }, f: { type: 'number' } },
-  required: ['kcal', 'p', 'kh', 'f'],
-};
-
 export const KARTE_SCHEMA = {
   type: 'object',
   properties: {
@@ -65,8 +59,6 @@ export const KARTE_SCHEMA = {
           f: { type: 'number', description: 'Fett in g' },
           sicher: { type: 'string', enum: SICHER, description: 'Wie gut sich das schätzen lässt' },
           enthaelt: { type: 'array', items: { type: 'string', enum: ENTHAELT }, description: 'Was davon drin ist oder sehr wahrscheinlich drin ist' },
-          tipp: { type: 'string', description: 'Eine konkrete Bestellung, die es näher ans Ziel bringt – oder leer' },
-          mit_tipp: { ...WERTE, description: 'Die Werte mit dem Tipp – nur wenn es einen Tipp gibt' },
         },
         required: ['name', 'art', 'was', 'kcal', 'p', 'kh', 'f', 'sicher', 'enthaelt'],
       },
@@ -78,7 +70,8 @@ export const KARTE_SCHEMA = {
 
 const zahl1 = (x) => String(Math.round(x * 10) / 10).replace('.', ',');
 const REGEL_ENTHAELT = '- enthaelt: fisch (auch Meeresfrüchte, Hering, Sardellen, Fischsauce), putenhack – wenn es drin ist oder sehr wahrscheinlich drin ist. Schwein und Hüttenkäse sind kein Problem. Das Gericht bleibt trotzdem in der Liste.';
-const REGEL_TIPP = '- tipp: eine konkrete Bestellung, die es näher ans Ziel bringt (Sauce extra, halbe Portion Beilage, Salat statt Pommes, Dressing weglassen) – und mit_tipp die Werte dann. Kein Tipp, wenn es schon gut passt.';
+// Tobi, 1.12.2026: „Ich will nie was an der Bestellung ändern. Extrawünsche wie doppelt Hähnchen gibt’s bei mir nicht.“
+const REGEL_TIPP = '- Bewertet wird jedes Gericht genau so, wie es auf der Karte steht. Schlag nie vor, an der Bestellung etwas zu ändern – nichts extra oder doppelt, nichts weglassen, keine halbe Portion, keine Sauce extra, keine andere Beilage.';
 const zielSatz = (ziel) => `${Math.round(ziel.kcal)} kcal, ${zahl1(ziel.p)} g Protein, ${zahl1(ziel.kh)} g Kohlenhydrate, ${zahl1(ziel.f)} g Fett`;
 
 export function karteSystem({ ziel, wer = 'Tobi', link = false } = {}) {
@@ -89,7 +82,7 @@ Ziel für diese Mahlzeit: ${zielSatz(ziel)}. Die App rechnet selbst aus, welches
 So geht es:
 - Jedes Gericht, das man essen kann: Hauptgänge, Salate, Suppen, Vorspeisen, Snacks, Beilagen, Desserts. Keine Getränke. Gibt es ein Gericht mit wählbaren Toppings (Salat mit Hähnchen oder mit Falafel), wird jede Variante ein eigener Eintrag.
 - Die Werte gelten für die ganze Portion, so wie sie im Restaurant auf den Tisch kommt – mit allem, was laut Karte dazugehört (Beilage, Sauce, Dressing, Brot). Restaurants kochen mit mehr Fett als zu Hause: Butter im Püree und in den Spätzle, Öl in der Pfanne, Paniertes und Frittiertes saugt Fett. Lieber realistisch als schöngerechnet.
-- Kann man die Beilage wählen, nimm die, die am besten zum Ziel passt, und sag es im tipp.
+- Lässt die Karte selbst zwischen Beilagen wählen, wird jede Wahl ein eigener Eintrag (wie bei den Toppings).
 - sicher: gut, wenn die Karte Mengen nennt oder es ein Standardgericht ist; mittel normalerweise; grob, wenn man wenig weiß.
 ${REGEL_ENTHAELT}
 ${REGEL_TIPP}
@@ -189,11 +182,9 @@ export function karteBereinigen(roh) {
     const schluessel = `${stand.toLowerCase()}|${name.toLowerCase()}`;
     if (!name || !werte || namen.has(schluessel)) continue;
     namen.add(schluessel);
-    const tipp = txt(g.tipp, 160);
     const url = sichereUrl(g.url);
     const wiki = txt(g.wiki, 80);
     const bild = bildAus(g.bild);
-    const mit = tipp ? werteAus(g.mit_tipp || g.mitTipp) : null;
     gerichte.push({
       id: `g${gerichte.length + 1}`,
       name,
@@ -204,8 +195,6 @@ export function karteBereinigen(roh) {
       sicher: SICHER.includes(g.sicher) ? g.sicher : 'mittel',
       enthaelt: [...new Set((Array.isArray(g.enthaelt) ? g.enthaelt : []).filter((x) => ENTHAELT.includes(x)))],
       werte,
-      ...(tipp ? { tipp } : {}),
-      ...(mit ? { mitTipp: mit } : {}),
       ...(stand ? { stand } : {}),
       ...(QUELLEN.includes(g.quelle) ? { quelle: g.quelle } : {}),
       ...(url ? { url } : {}),
@@ -219,15 +208,11 @@ export function karteBereinigen(roh) {
   return { restaurant: txt(roh.restaurant, 60), gerichte, ...(hinweis ? { hinweis } : {}) };
 }
 
-/** Wie nah ein Gericht dem Ziel kommt: so oder mit dem Tipp – was näher ist. */
+/** Wie nah ein Gericht dem Ziel kommt – so, wie es auf der Karte steht (geändert wird an einer Bestellung nie etwas). */
 export function bewerten(g, ziel) {
-  const so = abstand(g.werte, ziel);
-  const mit = g.mitTipp ? abstand(g.mitTipp, ziel) : Infinity;
-  const tipp = mit < so;
-  const werte = tipp ? g.mitTipp : g.werte;
+  const { werte } = g;
   return {
-    abstand: Math.min(so, mit),
-    tipp,
+    abstand: abstand(werte, ziel),
     werte,
     abweichung: { kcal: Math.round(werte.kcal - ziel.kcal), p: Math.round((werte.p - ziel.p) * 10) / 10, kh: Math.round((werte.kh - ziel.kh) * 10) / 10, f: Math.round((werte.f - ziel.f) * 10) / 10 },
   };
@@ -292,7 +277,7 @@ export const VERANSTALTUNG_SCHEMA = {
   required: ['veranstaltung', 'staende', 'gerichte'],
 };
 
-const VA_JSON = '{"gefunden": true, "veranstaltung": {"name": "", "ort": "", "wann": "", "url": "", "seite": ""}, "staende": [{"name": "", "was": "", "quelle": "seite", "url": ""}], "gerichte": [{"name": "", "stand": "", "art": "hauptgang", "preis": "", "was": "", "portion": "", "kcal": 0, "p": 0, "kh": 0, "f": 0, "sicher": "mittel", "enthaelt": [], "tipp": "", "mit_tipp": {"kcal": 0, "p": 0, "kh": 0, "f": 0}, "quelle": "typisch", "url": "", "wiki": ""}], "hinweis": ""}';
+const VA_JSON = '{"gefunden": true, "veranstaltung": {"name": "", "ort": "", "wann": "", "url": "", "seite": ""}, "staende": [{"name": "", "was": "", "quelle": "seite", "url": ""}], "gerichte": [{"name": "", "stand": "", "art": "hauptgang", "preis": "", "was": "", "portion": "", "kcal": 0, "p": 0, "kh": 0, "f": 0, "sicher": "mittel", "enthaelt": [], "quelle": "typisch", "url": "", "wiki": ""}], "hinweis": ""}';
 
 export function veranstaltungSystem({ ziel, wer = 'Tobi', suchen = true, tag = '' } = {}) {
   return `${wer} geht ${tag ? `am ${tag}` : 'heute'} zu einer Veranstaltung (ein Basar, ein Markt, ein Fest …) und will vorher wissen, welche Stände es dort gibt, was man dort essen kann und was davon am besten zum Ziel passt.
