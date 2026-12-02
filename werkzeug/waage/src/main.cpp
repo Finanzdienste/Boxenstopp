@@ -15,6 +15,7 @@
  *   ?         Stand: WLAN, Kalibrierung, letzter Wert, gesendete Nachrichten
  *   n <Name>  WLAN-Name, p <Passwort> WLAN-Passwort – bleiben im Flash, dann
  *             verbindet sie sich neu (so steht das Passwort in keiner Datei)
+ *   s         die WLANs in der Nähe zeigen (Name genau so, wie er ankommt)
  *
  * Gesendet wird 5-mal die Sekunde, solange sich in der letzten Minute etwas
  * getan hat (die App erkennt am gleichmäßigen Strom, wann ein Wert steht),
@@ -58,6 +59,16 @@ static unsigned long fehler = 0;
 static String url;
 static String ssid;             // WLAN aus dem Flash (n/p), sonst aus config.h
 static String pass;
+static volatile int grund = 0;  // warum das WLAN zuletzt getrennt hat (ESP-IDF-Code)
+
+static const char* grundText(int g) {
+  switch (g) {
+    case 0: return "";
+    case 201: return "WLAN-Name nicht gefunden – genau so geschrieben? (s zeigt die Netze in der Nähe; nur 2,4 GHz)";
+    case 15: case 202: case 204: case 2: case 6: case 7: return "Passwort falsch – noch mal p <Passwort>";
+    default: return "Verbindung abgelehnt";
+  }
+}
 
 static void led(bool an) { digitalWrite(PIN_LED, an ? HIGH : LOW); }
 
@@ -88,9 +99,14 @@ static void wlanLaden() {
 static void wlanVerbinden() {
   if (WiFi.status() == WL_CONNECTED) return;
   if (!ssid.length()) { Serial.println("WLAN: noch kein Name – n <WLAN-Name> und p <Passwort> eingeben"); return; }
-  Serial.printf("WLAN: verbinde mit %s", ssid.c_str());
+  Serial.printf("WLAN: verbinde mit \"%s\"", ssid.c_str());
   WiFi.mode(WIFI_STA);
   WiFi.setSleep(false);
+  // einen laufenden Versuch erst beenden, sonst nimmt er neue Daten nicht an
+  WiFi.setAutoReconnect(false);
+  WiFi.disconnect(false, false);
+  delay(300);
+  grund = 0;
   WiFi.begin(ssid.c_str(), pass.c_str());
   unsigned long start = millis();
   bool an = false;
@@ -101,7 +117,10 @@ static void wlanVerbinden() {
   }
   led(false);
   if (WiFi.status() == WL_CONNECTED) Serial.printf("\nWLAN: da, %s\n", WiFi.localIP().toString().c_str());
-  else Serial.println("\nWLAN: nicht da – probiere es gleich wieder");
+  else {
+    Serial.printf("\nWLAN: nicht da – %s\n", grund ? grundText(grund) : "keine Antwort vom Router");
+    WiFi.disconnect(false, false);
+  }
 }
 
 static void httpStarten() {
@@ -165,13 +184,23 @@ static void befehl(const String& zeile) {
     if (z[0] == 'p' || pass.length()) { WiFi.disconnect(); delay(200); wlanVerbinden(); if (WiFi.status() == WL_CONNECTED) httpStarten(); }
     return;
   }
+  if (z == "s") {
+    Serial.println("Suche WLANs …");
+    WiFi.disconnect(false, false);
+    delay(200);
+    int n = WiFi.scanNetworks();
+    if (n <= 0) Serial.println("Keine WLANs gefunden.");
+    for (int i = 0; i < n; i++) Serial.printf("  \"%s\"  (Signal %d)\n", WiFi.SSID(i).c_str(), WiFi.RSSI(i));
+    WiFi.scanDelete();
+    return;
+  }
   if (z == "r") { Serial.printf("roh: %ld\n", zelle.read_average(5)); return; }
   if (z == "?") {
     Serial.printf("WLAN %s (%s) | Nullpunkt %ld, Faktor %.3f | %.1f g | %lu gesendet, %lu Fehler | Kanal %s\n",
       WiFi.status() == WL_CONNECTED ? "da" : "weg", WiFi.localIP().toString().c_str(), nullpunkt, faktor, gramm, nachrichten, fehler, KANAL);
     return;
   }
-  Serial.println("Befehle: n <WLAN-Name>, p <Passwort>, t (Nullpunkt), c <Gramm> (kalibrieren), r (roh), ? (Stand)");
+  Serial.println("Befehle: n <WLAN-Name>, p <Passwort>, s (WLANs zeigen), t (Nullpunkt), c <Gramm> (kalibrieren), r (roh), ? (Stand)");
 }
 
 void setup() {
@@ -184,10 +213,11 @@ void setup() {
   wlanLaden();
   if (faktor == 1.0f && nullpunkt == 0) Serial.println("Noch nicht kalibriert: Waage leer lassen, t – dann 1 kg drauf, c 1000");
   else Serial.printf("Kalibrierung geladen: Nullpunkt %ld, Faktor %.3f\n", nullpunkt, faktor);
+  WiFi.onEvent([](WiFiEvent_t, WiFiEventInfo_t info) { grund = info.wifi_sta_disconnected.reason; }, ARDUINO_EVENT_WIFI_STA_DISCONNECTED);
   url = String(SUPABASE_URL) + "/realtime/v1/api/broadcast/" + KANAL + "/events/g";
   wlanVerbinden();
   httpStarten();
-  Serial.println("Befehle: n <WLAN-Name>, p <Passwort>, t, c <Gramm>, r, ?");
+  Serial.println("Befehle: n <WLAN-Name>, p <Passwort>, s, t, c <Gramm>, r, ?");
 }
 
 void loop() {
