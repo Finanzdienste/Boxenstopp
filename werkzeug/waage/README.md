@@ -75,6 +75,13 @@ Im seriellen Monitor (Enter nach jedem Befehl):
 | `n Name` | WLAN-Name (genau wie im Router, Leerzeichen zählen mit) |
 | `p Passwort` | WLAN-Passwort – danach verbindet sie sich neu |
 | `s` | die WLANs in der Nähe zeigen, Name in Anführungszeichen genau wie er ankommt |
+| `a 20` | nach 20 Minuten ohne Bewegung schlafen (Standard); `a 0` = nie, für den Betrieb am Netzteil |
+
+**Mit Powerbank:** Steht das Gewicht 20 Minuten still, legt sich die Waage
+schlafen (WLAN und HX711 aus). Sie zieht dann fast nichts mehr, und die
+Powerbank schaltet sich von selbst ab. Zum Kochen den Knopf der Powerbank
+drücken, die Waage startet neu und ist nach ein paar Sekunden im WLAN.
+Bleibt die Powerbank an, weckt sie Strom aus/an oder die Taste EN am Board.
 
 WLAN-Name und Passwort lassen sich so eingeben, statt sie in `config.h`
 zu schreiben – dann steht das Passwort in keiner Datei. Alles bleibt im Flash des ESP32, auch ohne Strom. Die Waage tariert nie von

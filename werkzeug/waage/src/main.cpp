@@ -16,6 +16,12 @@
  *   n <Name>  WLAN-Name, p <Passwort> WLAN-Passwort – bleiben im Flash, dann
  *             verbindet sie sich neu (so steht das Passwort in keiner Datei)
  *   s         die WLANs in der Nähe zeigen (Name genau so, wie er ankommt)
+ *   a <Min>   nach so vielen Minuten ohne Bewegung schlafen (0 = nie, Standard 20)
+ *
+ * Mit Powerbank: Steht das Gewicht so lange still, legt sich die Waage schlafen
+ * (Deep Sleep, WLAN und HX711 aus). Dann zieht sie fast nichts mehr, und die
+ * Powerbank schaltet sich von selbst ab. Zum Kochen den Knopf der Powerbank
+ * drücken – die Waage startet neu. Am Netzteil: Stecker kurz ziehen (oder a 0).
  *
  * Gesendet wird 5-mal die Sekunde, solange sich in der letzten Minute etwas
  * getan hat (die App erkennt am gleichmäßigen Strom, wann ein Wert steht),
@@ -31,6 +37,7 @@
 #include <HTTPClient.h>
 #include <Preferences.h>
 #include <HX711.h>
+#include <esp_sleep.h>
 #include "config.h"
 
 // Messen: so oft liest der HX711 (er liefert 10 Werte die Sekunde)
@@ -53,10 +60,13 @@ static float gramm = 0;         // der letzte Wert
 static float gesendet = NAN;    // der letzte gesendete Wert
 static unsigned long zuletztGesendet = 0;
 static unsigned long ruheSeit = 0;
+static unsigned long bewegtSeit = 0;   // für die Abschaltung
+static float grammBeiBewegung = 0;
 static unsigned long zuletztGemessen = 0;
 static unsigned long nachrichten = 0;
 static unsigned long fehler = 0;
 static String url;
+static unsigned long ausNachMin = 20; // 0 = nie schlafen
 static String ssid;             // WLAN aus dem Flash (n/p), sonst aus config.h
 static String pass;
 static volatile int grund = 0;  // warum das WLAN zuletzt getrennt hat (ESP-IDF-Code)
@@ -91,6 +101,7 @@ static void kalibrierungSpeichern() {
 
 static void wlanLaden() {
   ablage.begin("waage", true);
+  ausNachMin = ablage.getULong("aus", 20);
   ssid = ablage.getString("ssid", WLAN_SSID);
   pass = ablage.getString("pass", WLAN_PASS);
   ablage.end();
@@ -184,6 +195,17 @@ static void befehl(const String& zeile) {
     if (z[0] == 'p' || pass.length()) { WiFi.disconnect(); delay(200); wlanVerbinden(); if (WiFi.status() == WL_CONNECTED) httpStarten(); }
     return;
   }
+  if (z.startsWith("a ")) {
+    long m = z.substring(2).toInt();
+    if (m < 0 || m > 1440) { Serial.println("a <Minuten>, z. B. a 20 – a 0 = nie schlafen"); return; }
+    ausNachMin = (unsigned long)m;
+    ablage.begin("waage", false);
+    ablage.putULong("aus", ausNachMin);
+    ablage.end();
+    if (ausNachMin) Serial.printf("Schläft nach %lu Minuten ohne Bewegung.\n", ausNachMin);
+    else Serial.println("Schläft nie (für den Betrieb am Netzteil).");
+    return;
+  }
   if (z == "s") {
     Serial.println("Suche WLANs …");
     WiFi.disconnect(false, false);
@@ -196,11 +218,11 @@ static void befehl(const String& zeile) {
   }
   if (z == "r") { Serial.printf("roh: %ld\n", zelle.read_average(5)); return; }
   if (z == "?") {
-    Serial.printf("WLAN %s (%s) | Nullpunkt %ld, Faktor %.3f | %.1f g | %lu gesendet, %lu Fehler | Kanal %s\n",
-      WiFi.status() == WL_CONNECTED ? "da" : "weg", WiFi.localIP().toString().c_str(), nullpunkt, faktor, gramm, nachrichten, fehler, KANAL);
+    Serial.printf("WLAN %s (%s) | Nullpunkt %ld, Faktor %.3f | %.1f g | %lu gesendet, %lu Fehler | Kanal %s | schläft nach %lu min\n",
+      WiFi.status() == WL_CONNECTED ? "da" : "weg", WiFi.localIP().toString().c_str(), nullpunkt, faktor, gramm, nachrichten, fehler, KANAL, ausNachMin);
     return;
   }
-  Serial.println("Befehle: n <WLAN-Name>, p <Passwort>, s (WLANs zeigen), t (Nullpunkt), c <Gramm> (kalibrieren), r (roh), ? (Stand)");
+  Serial.println("Befehle: n <WLAN-Name>, p <Passwort>, s (WLANs zeigen), a <Min> (Abschaltung), t (Nullpunkt), c <Gramm> (kalibrieren), r (roh), ? (Stand)");
 }
 
 void setup() {
@@ -217,7 +239,18 @@ void setup() {
   url = String(SUPABASE_URL) + "/realtime/v1/api/broadcast/" + KANAL + "/events/g";
   wlanVerbinden();
   httpStarten();
-  Serial.println("Befehle: n <WLAN-Name>, p <Passwort>, s, t, c <Gramm>, r, ?");
+  Serial.println("Befehle: n <WLAN-Name>, p <Passwort>, s, a <Min>, t, c <Gramm>, r, ?");
+}
+
+static void schlafen() {
+  Serial.printf("Seit %lu Minuten keine Bewegung – schlafe. Zum Aufwecken neu einschalten.\n", ausNachMin);
+  Serial.flush();
+  http.end();
+  WiFi.disconnect(true, false);
+  WiFi.mode(WIFI_OFF);
+  zelle.power_down();
+  led(false);
+  esp_deep_sleep_start(); // ohne Weckquelle: erst Strom aus und wieder an (oder EN) weckt sie
 }
 
 void loop() {
@@ -245,8 +278,12 @@ void loop() {
   float neu = isnan(vorher) ? roh : (roh + vorher) / 2;
   vorher = roh;
   bool ruhig = fabsf(neu - gramm) < RUHE_G;
-  if (!ruhig) ruheSeit = jetzt;
+  if (!ruhig) { ruheSeit = jetzt; bewegtSeit = jetzt; }
   gramm = neu;
+  // Lange still: schlafen (langsames Wandern unter 1 g je Messung zählt nicht als Bewegung –
+  // darum gegen den Wert beim letzten echten Bewegen vergleichen)
+  if (fabsf(gramm - grammBeiBewegung) >= 3.0f) { grammBeiBewegung = gramm; bewegtSeit = jetzt; }
+  if (ausNachMin && jetzt - bewegtSeit > ausNachMin * 60000UL) schlafen();
 
   // Senden: wach im Takt, im Schlaf selten – eine Änderung (die ruheSeit zurücksetzt) weckt sofort
   bool geaendert = isnan(gesendet) || fabsf(gramm - gesendet) >= AENDERUNG_G;
