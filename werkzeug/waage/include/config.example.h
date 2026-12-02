@@ -1,9 +1,10 @@
 // Nach config.h kopieren und ausfüllen. config.h bleibt auf dem Rechner (.gitignore).
 #pragma once
 
-// Das WLAN zu Hause (2,4 GHz – 5 GHz kann der ESP32 nicht)
-#define WLAN_SSID "mein-wlan"
-#define WLAN_PASS "geheim"
+// Das WLAN zu Hause (2,4 GHz – 5 GHz kann der ESP32 nicht). Leer lassen geht auch:
+// dann im seriellen Monitor n <Name> und p <Passwort> eingeben, das bleibt im Flash.
+#define WLAN_SSID ""
+#define WLAN_PASS ""
 
 // Aus dem Supabase-Projekt: Project Settings → API – dieselben Werte wie in der App unter Einstellungen → Waage
 #define SUPABASE_URL "https://xyz.supabase.co"

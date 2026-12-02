@@ -13,6 +13,8 @@
  *             und die Gramm – beides bleibt im Flash (Preferences)
  *   r         den rohen Wert zeigen
  *   ?         Stand: WLAN, Kalibrierung, letzter Wert, gesendete Nachrichten
+ *   n <Name>  WLAN-Name, p <Passwort> WLAN-Passwort – bleiben im Flash, dann
+ *             verbindet sie sich neu (so steht das Passwort in keiner Datei)
  *
  * Gesendet wird 5-mal die Sekunde, solange sich in der letzten Minute etwas
  * getan hat (die App erkennt am gleichmäßigen Strom, wann ein Wert steht),
@@ -54,6 +56,8 @@ static unsigned long zuletztGemessen = 0;
 static unsigned long nachrichten = 0;
 static unsigned long fehler = 0;
 static String url;
+static String ssid;             // WLAN aus dem Flash (n/p), sonst aus config.h
+static String pass;
 
 static void led(bool an) { digitalWrite(PIN_LED, an ? HIGH : LOW); }
 
@@ -74,12 +78,20 @@ static void kalibrierungSpeichern() {
   ablage.end();
 }
 
+static void wlanLaden() {
+  ablage.begin("waage", true);
+  ssid = ablage.getString("ssid", WLAN_SSID);
+  pass = ablage.getString("pass", WLAN_PASS);
+  ablage.end();
+}
+
 static void wlanVerbinden() {
   if (WiFi.status() == WL_CONNECTED) return;
-  Serial.printf("WLAN: verbinde mit %s", WLAN_SSID);
+  if (!ssid.length()) { Serial.println("WLAN: noch kein Name – n <WLAN-Name> und p <Passwort> eingeben"); return; }
+  Serial.printf("WLAN: verbinde mit %s", ssid.c_str());
   WiFi.mode(WIFI_STA);
   WiFi.setSleep(false);
-  WiFi.begin(WLAN_SSID, WLAN_PASS);
+  WiFi.begin(ssid.c_str(), pass.c_str());
   unsigned long start = millis();
   bool an = false;
   while (WiFi.status() != WL_CONNECTED && millis() - start < 20000) {
@@ -142,13 +154,24 @@ static void befehl(const String& zeile) {
     Serial.printf("Kalibriert: %.3f Einheiten je Gramm (roh %ld, Nullpunkt %ld)\n", faktor, roh, nullpunkt);
     return;
   }
+  if (z.startsWith("n ") || z.startsWith("p ")) {
+    String wert = zeile.substring(2); // ungekürzt: Leerzeichen im Namen oder Passwort zählen mit
+    while (wert.endsWith("\r") || wert.endsWith("\n")) wert.remove(wert.length() - 1);
+    ablage.begin("waage", false);
+    ablage.putString(z[0] == 'n' ? "ssid" : "pass", wert);
+    ablage.end();
+    if (z[0] == 'n') { ssid = wert; Serial.printf("WLAN-Name gespeichert: %s – jetzt p <Passwort>\n", ssid.c_str()); }
+    else { pass = wert; Serial.println("Passwort gespeichert – verbinde neu"); }
+    if (z[0] == 'p' || pass.length()) { WiFi.disconnect(); delay(200); wlanVerbinden(); if (WiFi.status() == WL_CONNECTED) httpStarten(); }
+    return;
+  }
   if (z == "r") { Serial.printf("roh: %ld\n", zelle.read_average(5)); return; }
   if (z == "?") {
     Serial.printf("WLAN %s (%s) | Nullpunkt %ld, Faktor %.3f | %.1f g | %lu gesendet, %lu Fehler | Kanal %s\n",
       WiFi.status() == WL_CONNECTED ? "da" : "weg", WiFi.localIP().toString().c_str(), nullpunkt, faktor, gramm, nachrichten, fehler, KANAL);
     return;
   }
-  Serial.println("Befehle: t (Nullpunkt), c <Gramm> (kalibrieren), r (roh), ? (Stand)");
+  Serial.println("Befehle: n <WLAN-Name>, p <Passwort>, t (Nullpunkt), c <Gramm> (kalibrieren), r (roh), ? (Stand)");
 }
 
 void setup() {
@@ -158,12 +181,13 @@ void setup() {
   Serial.println("\nBoxenstopp-Waage");
   zelle.begin(PIN_DT, PIN_SCK);
   kalibrierungLaden();
+  wlanLaden();
   if (faktor == 1.0f && nullpunkt == 0) Serial.println("Noch nicht kalibriert: Waage leer lassen, t – dann 1 kg drauf, c 1000");
   else Serial.printf("Kalibrierung geladen: Nullpunkt %ld, Faktor %.3f\n", nullpunkt, faktor);
   url = String(SUPABASE_URL) + "/realtime/v1/api/broadcast/" + KANAL + "/events/g";
   wlanVerbinden();
   httpStarten();
-  Serial.println("Befehle: t, c <Gramm>, r, ?");
+  Serial.println("Befehle: n <WLAN-Name>, p <Passwort>, t, c <Gramm>, r, ?");
 }
 
 void loop() {
@@ -172,7 +196,7 @@ void loop() {
   while (Serial.available()) {
     char c = (char)Serial.read();
     if (c == '\n' || c == '\r') { if (zeile.length()) befehl(zeile); zeile = ""; }
-    else if (zeile.length() < 40) zeile += c;
+    else if (zeile.length() < 100) zeile += c;
   }
 
   if (WiFi.status() != WL_CONNECTED) {

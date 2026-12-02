@@ -72,8 +72,11 @@ Im seriellen Monitor (Enter nach jedem Befehl):
 | `c 1000` | Kalibrieren – 1 kg Zucker drauf, dann der Befehl mit den Gramm |
 | `r` | den rohen Wert zeigen |
 | `?` | Stand: WLAN, Kalibrierung, letzter Wert, Zähler |
+| `n Name` | WLAN-Name (genau wie im Router, Leerzeichen zählen mit) |
+| `p Passwort` | WLAN-Passwort – danach verbindet sie sich neu |
 
-Beides bleibt im Flash des ESP32, auch ohne Strom. Die Waage tariert nie von
+WLAN-Name und Passwort lassen sich so eingeben, statt sie in `config.h`
+zu schreiben – dann steht das Passwort in keiner Datei. Alles bleibt im Flash des ESP32, auch ohne Strom. Die Waage tariert nie von
 selbst – das macht die App bei jedem Schritt (`js/wiegen.js`); darum muss der
 Nullpunkt nur grob stimmen.
 
