@@ -1,6 +1,6 @@
 {
- "stand": "2026-12-06T17:59:04.936Z",
- "woche": "2026-49",
+ "stand": "2026-12-07T15:41:36.753Z",
+ "woche": "2026-50",
  "gesperrt": [
   "Rewe",
   "Edeka"
@@ -9,16 +9,16 @@
   {
    "laden": "Aldi",
    "ok": true,
-   "anzahl": 261,
+   "anzahl": 271,
    "hinweis": "Aldi Nord, bundesweit, mit Vorschau auf nächste Woche (129)",
-   "stand": "2026-12-06T17:57:52.154Z"
+   "stand": "2026-12-07T15:41:30.190Z"
   },
   {
    "laden": "Lidl",
    "ok": true,
-   "anzahl": 148,
-   "hinweis": "aus dem Aktionsprospekt gelesen (07.12.–12.12.; 14.12.–19.12.), Lesefehler möglich",
-   "stand": "2026-12-06T17:58:59.446Z",
+   "anzahl": 79,
+   "hinweis": "aus dem Aktionsprospekt gelesen (07.12.–12.12., vom letzten Lauf übernommen), Lesefehler möglich",
+   "stand": "2026-12-07T15:41:30.855Z",
    "modell": "claude-opus-5-5",
    "prospekte": [
     {
@@ -27,15 +27,8 @@
      "bis": "2026-12-12",
      "seiten": 31,
      "gelesen": 31,
-     "komplett": true
-    },
-    {
-     "id": "aktionsprospekt-14-12-2026-19-12-2026-c89b1e",
-     "von": "2026-12-14",
-     "bis": "2026-12-19",
-     "seiten": 31,
-     "gelesen": 31,
-     "komplett": true
+     "komplett": true,
+     "uebernommen": true
     }
    ]
   },
@@ -44,14 +37,14 @@
    "ok": true,
    "anzahl": 233,
    "hinweis": "bundesweite Angebote, regional kann es abweichen; nächste Woche 5",
-   "stand": "2026-12-06T17:59:00.690Z"
+   "stand": "2026-12-07T15:41:32.790Z"
   },
   {
    "laden": "Penny",
    "ok": true,
-   "anzahl": 64,
-   "hinweis": "KW 49 und 50, bundesweit",
-   "stand": "2026-12-06T17:59:04.880Z"
+   "anzahl": 62,
+   "hinweis": "KW 50, bundesweit",
+   "stand": "2026-12-07T15:41:36.718Z"
   }
  ],
  "angebote": [
@@ -78,6 +71,18 @@
    "von": "2026-12-17",
    "k": "zwiebeln",
    "bild": "https://s7g10.scene7.com/is/image/aldinord/4317_51_2026_silberzwiebeln_370_ml_1_on?wid=200&hei=200"
+  },
+  {
+   "id": "a-1g6pwob",
+   "laden": "Aldi",
+   "name": "Ananas",
+   "preis": 1.29,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2026-12-12",
+   "von": "2026-12-07",
+   "k": "ananas-dose",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/6231_10_2026_ananas_0011_on_011226_135132?wid=200&hei=200"
   },
   {
    "id": "a-0x4db5v",
@@ -1075,17 +1080,6 @@
    "k": "cashews"
   },
   {
-   "id": "a-0woy513",
-   "laden": "Lidl",
-   "name": "Ananas, lose",
-   "preis": 1.49,
-   "menge": 1,
-   "einheit": "kg",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "ananas-dose"
-  },
-  {
    "id": "a-1b63ia3",
    "laden": "Lidl",
    "name": "Arla Buko Frischkäse",
@@ -1095,39 +1089,6 @@
    "bis": "2026-12-12",
    "von": "2026-12-07",
    "k": "frischkaese"
-  },
-  {
-   "id": "a-10mx5fd",
-   "laden": "Lidl",
-   "name": "Bärenmarke Haltbare Milch",
-   "preis": 0.79,
-   "menge": 1,
-   "einheit": "l",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "milch"
-  },
-  {
-   "id": "a-1ssxrnb",
-   "laden": "Lidl",
-   "name": "Baresa Oliven und mediterranes Gemüse",
-   "preis": 6.49,
-   "menge": 1700,
-   "einheit": "ml",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "oliven"
-  },
-  {
-   "id": "a-0xrlyhf",
-   "laden": "Lidl",
-   "name": "Barilla Pesto",
-   "preis": 1.99,
-   "menge": 190,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "pesto"
   },
   {
    "id": "a-15wf31t",
@@ -1152,17 +1113,6 @@
    "k": "brokkoli"
   },
   {
-   "id": "a-0k8iqoc",
-   "laden": "Lidl",
-   "name": "Buschbohnen",
-   "preis": 2.49,
-   "menge": 500,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "bohnen-gruen"
-  },
-  {
    "id": "a-1nf1rg4",
    "laden": "Lidl",
    "name": "Cherrystrauchtomaten",
@@ -1183,50 +1133,6 @@
    "bis": "2026-12-12",
    "von": "2026-12-07",
    "k": "kirschtomaten"
-  },
-  {
-   "id": "a-1rjc2b3",
-   "laden": "Lidl",
-   "name": "Deluxe Frische Maishähnchenkeulen",
-   "preis": 8.99,
-   "menge": 2.5,
-   "einheit": "kg",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "haehnchenkeule"
-  },
-  {
-   "id": "a-1n0p7qx",
-   "laden": "Lidl",
-   "name": "Deluxe Griechisches Natives Olivenöl Extra",
-   "preis": 6.99,
-   "menge": 500,
-   "einheit": "ml",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "olivenoel"
-  },
-  {
-   "id": "a-15jsf20",
-   "laden": "Lidl",
-   "name": "Deluxe Hausgemachter Ajvar",
-   "preis": 4.99,
-   "menge": 530,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "ajvar"
-  },
-  {
-   "id": "a-11td8x9",
-   "laden": "Lidl",
-   "name": "Deluxe Herzoginkartoffeln, tiefgefroren",
-   "preis": 1.69,
-   "menge": 600,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "kartoffeln"
   },
   {
    "id": "a-03ka6sw",
@@ -1273,28 +1179,6 @@
    "k": "huettenkaese"
   },
   {
-   "id": "a-1udyyf2",
-   "laden": "Lidl",
-   "name": "Golden Sun Bio Basmati Reis",
-   "preis": 1.59,
-   "menge": 500,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "reis"
-  },
-  {
-   "id": "a-0kl4xuz",
-   "laden": "Lidl",
-   "name": "Heinz Sauce",
-   "preis": 1.49,
-   "menge": 220,
-   "einheit": "ml",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "bbq-sauce"
-  },
-  {
    "id": "a-1k34e8a",
    "laden": "Lidl",
    "name": "Heinz Tomato Ketchup",
@@ -1317,17 +1201,6 @@
    "k": "whey-vanille"
   },
   {
-   "id": "a-166dvz9",
-   "laden": "Lidl",
-   "name": "Kerrygold Original Irische Butter",
-   "preis": 0.99,
-   "menge": 250,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "butter"
-  },
-  {
    "id": "a-0fdy1ni",
    "laden": "Lidl",
    "name": "Meggle Feine Butter",
@@ -1337,17 +1210,6 @@
    "bis": "2026-12-12",
    "von": "2026-12-07",
    "k": "butter"
-  },
-  {
-   "id": "a-1ch9s1e",
-   "laden": "Lidl",
-   "name": "Metzgerfrisch Frische Hähnchen Brustfilets",
-   "preis": 16.49,
-   "menge": 2,
-   "einheit": "kg",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "haehnchenbrust"
   },
   {
    "id": "a-10o55ru",
@@ -1372,17 +1234,6 @@
    "k": "putenbrust"
   },
   {
-   "id": "a-0zqapzc",
-   "laden": "Lidl",
-   "name": "Metzgerfrisch Frische Puten-Ministeaks",
-   "preis": 6.99,
-   "menge": 800,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "putenbrust"
-  },
-  {
    "id": "a-1x2lp3m",
    "laden": "Lidl",
    "name": "Metzgerfrisch Frisches Hähnchengulasch",
@@ -1392,28 +1243,6 @@
    "bis": "2026-12-12",
    "von": "2026-12-07",
    "k": "haehnchenbrust"
-  },
-  {
-   "id": "a-1d13saq",
-   "laden": "Lidl",
-   "name": "Metzgerfrisch Frisches Rinder-Hackfleisch",
-   "preis": 9.49,
-   "menge": 1,
-   "einheit": "kg",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "rinderhack"
-  },
-  {
-   "id": "a-1lgc70x",
-   "laden": "Lidl",
-   "name": "Metzgerfrisch Puten-Oberkeulen-Rollbraten",
-   "preis": 5.99,
-   "menge": 1,
-   "einheit": "kg",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "haehnchenkeule"
   },
   {
    "id": "a-0lbt34w",
@@ -1438,17 +1267,6 @@
    "k": "butterschmalz"
   },
   {
-   "id": "a-0rcgevk",
-   "laden": "Lidl",
-   "name": "Milbona Cheddar",
-   "preis": 1.59,
-   "menge": 175,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "cheddar"
-  },
-  {
    "id": "a-0b5n4q5",
    "laden": "Lidl",
    "name": "Milbona Fettarme H-Milch laktosefrei",
@@ -1458,28 +1276,6 @@
    "bis": "2026-12-12",
    "von": "2026-12-07",
    "k": "milch"
-  },
-  {
-   "id": "a-05lp64w",
-   "laden": "Lidl",
-   "name": "Milbona Frischkäsebecher",
-   "preis": 1.19,
-   "menge": 200,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "frischkaese"
-  },
-  {
-   "id": "a-0e9t51d",
-   "laden": "Lidl",
-   "name": "Milbona Haltbare Schlagsahne 30 %",
-   "preis": 0.89,
-   "menge": 200,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "schlagsahne"
   },
   {
    "id": "a-132ooz2",
@@ -1515,17 +1311,6 @@
    "k": "knoblauch"
   },
   {
-   "id": "a-1ybn07x",
-   "laden": "Lidl",
-   "name": "Milbona Mozzarella",
-   "preis": 0.75,
-   "menge": 125,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "mozzarella"
-  },
-  {
    "id": "a-16fnu32",
    "laden": "Lidl",
    "name": "Milbona Schlagsahne laktosefrei",
@@ -1548,28 +1333,6 @@
    "k": "skyr"
   },
   {
-   "id": "a-0a4uhbu",
-   "laden": "Lidl",
-   "name": "Patros Hirtenkäse",
-   "preis": 3.29,
-   "menge": 180,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "feta"
-  },
-  {
-   "id": "a-1iuf948",
-   "laden": "Lidl",
-   "name": "Philadelphia Frischkäse",
-   "preis": 0.85,
-   "menge": 175,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "frischkaese"
-  },
-  {
    "id": "a-1f1i2gi",
    "laden": "Lidl",
    "name": "Président Meersalzbutter",
@@ -1579,17 +1342,6 @@
    "bis": "2026-12-12",
    "von": "2026-12-07",
    "k": "butter"
-  },
-  {
-   "id": "a-13m0612",
-   "laden": "Lidl",
-   "name": "Primadonna Bio Natives Olivenöl Extra",
-   "preis": 6.95,
-   "menge": 0.75,
-   "einheit": "l",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "olivenoel"
   },
   {
    "id": "a-07khvck",
@@ -1612,39 +1364,6 @@
    "bis": "2026-12-12",
    "von": "2026-12-07",
    "k": "bbq-sauce"
-  },
-  {
-   "id": "a-1yt2418",
-   "laden": "Lidl",
-   "name": "Sansibar Deluxe Oliven",
-   "preis": 1.99,
-   "menge": 150,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "oliven"
-  },
-  {
-   "id": "a-1ltjzkk",
-   "laden": "Lidl",
-   "name": "Settele Eier-Spätzle XXL",
-   "preis": 2.99,
-   "menge": 1,
-   "einheit": "kg",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "eier"
-  },
-  {
-   "id": "a-15xtrg0",
-   "laden": "Lidl",
-   "name": "Ültje Erdnüsse",
-   "preis": 2.49,
-   "menge": 180,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "erdnuesse"
   },
   {
    "id": "a-09k3nji",
@@ -2077,6 +1796,18 @@
    "bild": "https://s7g10.scene7.com/is/image/aldinord/1005530_37_2025_bergaderalmzeitbavariablu_04_on_comp2?wid=200&hei=200"
   },
   {
+   "id": "a-1vg5aib",
+   "laden": "Aldi",
+   "name": "Bio Bananen, Fairtrade",
+   "preis": 1.59,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2026-12-12",
+   "von": "2026-12-07",
+   "k": "",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/6307_08_2026_biobananenfairtrade_mit_bio_sticker_on_011226_133811?wid=200&hei=200"
+  },
+  {
    "id": "a-1d7u03k",
    "laden": "Aldi",
    "name": "Bio Clementinen",
@@ -2123,6 +1854,18 @@
    "von": "2026-12-17",
    "k": "",
    "bild": "https://s7g10.scene7.com/is/image/aldinord/1046946_51_2026_birne_rocha_tz_on_301126_153109?wid=200&hei=200"
+  },
+  {
+   "id": "a-0362ppb",
+   "laden": "Aldi",
+   "name": "Birnen rot",
+   "preis": 2.49,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2026-12-12",
+   "von": "2026-12-07",
+   "k": "",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/1041793_6252_9383_07_2026_birnenrotforelle_02_on_011226_135841?wid=200&hei=200"
   },
   {
    "id": "a-09ehd7v",
@@ -2411,6 +2154,18 @@
    "von": "2026-12-07",
    "k": "",
    "bild": "https://s7g10.scene7.com/is/image/aldinord/0891_50_2026_cuveerioja_doca_on?wid=200&hei=200"
+  },
+  {
+   "id": "a-0mraz2b",
+   "laden": "Aldi",
+   "name": "Erdbeeren",
+   "preis": 2.79,
+   "menge": 250,
+   "einheit": "g",
+   "bis": "2026-12-12",
+   "von": "2026-12-07",
+   "k": "",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/6311_6291_6292_23_2025_erdbeeren_03_on?wid=200&hei=200"
   },
   {
    "id": "a-1g8mvtd",
@@ -2797,6 +2552,18 @@
    "bild": "https://s7g10.scene7.com/is/image/aldinord/1038562_51_2026_gourmet_wild_leberwurst_sort200g_2_on_comp_241126_180144?wid=200&hei=200"
   },
   {
+   "id": "a-1diimh7",
+   "laden": "Aldi",
+   "name": "Granatapfelkerne",
+   "preis": 1.69,
+   "menge": 80,
+   "einheit": "g",
+   "bis": "2026-12-12",
+   "von": "2026-12-07",
+   "k": "",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/1043006_23_2026_granatapfelkerne_02_on_150526_122730?wid=200&hei=200"
+  },
+  {
    "id": "a-1e6ui41",
    "laden": "Aldi",
    "name": "Grandessa Gelee",
@@ -2953,6 +2720,18 @@
    "bild": "https://s7g10.scene7.com/is/image/aldinord/1046769_51_2026_jbblack_01_on?wid=200&hei=200"
   },
   {
+   "id": "a-1iezubw",
+   "laden": "Aldi",
+   "name": "Johannisbeeren rot",
+   "preis": 2.49,
+   "menge": 125,
+   "einheit": "g",
+   "bis": "2026-12-12",
+   "von": "2026-12-07",
+   "k": "",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/1006092_27_2025_johannisbeeren_0065_on_260826_161054?wid=200&hei=200"
+  },
+  {
    "id": "a-1nmyumn",
    "laden": "Aldi",
    "name": "Junge Ente",
@@ -3011,6 +2790,18 @@
    "von": "2026-12-07",
    "k": "",
    "bild": "https://s7g10.scene7.com/is/image/aldinord/4351_50_2026_pilztopf_01_on?wid=200&hei=200"
+  },
+  {
+   "id": "a-1xvud05",
+   "laden": "Aldi",
+   "name": "Kiwi Gold",
+   "preis": 0.99,
+   "menge": null,
+   "einheit": "",
+   "bis": "2026-12-12",
+   "von": "2026-12-07",
+   "k": "",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/0826_14_2026_kiwigold_0062_on_011226_133729?wid=200&hei=200"
   },
   {
    "id": "a-1d0joht",
@@ -3649,6 +3440,18 @@
    "bild": "https://s7g10.scene7.com/is/image/aldinord/1039229_50_2026_pick_up_salted_caramel_1_on?wid=200&hei=200"
   },
   {
+   "id": "a-13x6e0n",
+   "laden": "Aldi",
+   "name": "Pomelo",
+   "preis": 0.99,
+   "menge": 1,
+   "einheit": "Stk",
+   "bis": "2026-12-12",
+   "von": "2026-12-07",
+   "k": "",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/6136_pomelo_on_011226_135136?wid=200&hei=200"
+  },
+  {
    "id": "a-1uapav4",
    "laden": "Aldi",
    "name": "PrÉSident Meersalzbutter",
@@ -3671,6 +3474,18 @@
    "von": "2026-12-14",
    "k": "",
    "bild": "https://s7g10.scene7.com/is/image/aldinord/1043650_51_2026_chardonnay_sparkling_15_l_3_on?wid=200&hei=200"
+  },
+  {
+   "id": "a-0yc96xi",
+   "laden": "Aldi",
+   "name": "Prinzessbohnen",
+   "preis": 1.99,
+   "menge": 250,
+   "einheit": "g",
+   "bis": "2026-12-12",
+   "von": "2026-12-10",
+   "k": "",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/1011030_11_2021_buschbohnen_01_on_021226_103704?wid=200&hei=200"
   },
   {
    "id": "a-1261qn3",
@@ -3863,6 +3678,18 @@
    "von": "2026-12-07",
    "k": "",
    "bild": "https://s7g10.scene7.com/is/image/aldinord/1022716_50_2026_schweinerouladen_xxl_on?wid=200&hei=200"
+  },
+  {
+   "id": "a-0tvbqyt",
+   "laden": "Aldi",
+   "name": "Speisekürbis „Butternut“",
+   "preis": 1.11,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2026-12-12",
+   "von": "2026-12-07",
+   "k": "",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/6152_42_2026_butternut_02_on_011226_140046?wid=200&hei=200"
   },
   {
    "id": "a-1emwmqj",
@@ -4786,7 +4613,7 @@
    "bis": "2026-12-12",
    "von": "2026-12-07",
    "k": "",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/03117207?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/40081908_DE_P_?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1l3yyng",
@@ -4966,7 +4793,7 @@
    "bis": "2026-12-12",
    "von": "2026-12-07",
    "k": "",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01197111_P_639266?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://media.kaufland.com/images/PPIM/Lago/c46893271_0.jpg"
   },
   {
    "id": "a-133o32i",
@@ -6011,61 +5838,6 @@
    "k": ""
   },
   {
-   "id": "a-1pg6z27",
-   "laden": "Lidl",
-   "name": "Artischocken",
-   "preis": 1.99,
-   "menge": 1,
-   "einheit": "Stk",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
-   "id": "a-0jkq3us",
-   "laden": "Lidl",
-   "name": "Avocado",
-   "preis": 3.79,
-   "menge": 2,
-   "einheit": "Stk",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
-   "id": "a-0cleirt",
-   "laden": "Lidl",
-   "name": "Babybel Original Mini",
-   "preis": 4.44,
-   "menge": 300,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
-   "id": "a-1ti5vat",
-   "laden": "Lidl",
-   "name": "Bananen",
-   "preis": 1.29,
-   "menge": null,
-   "einheit": "",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
-   "id": "a-0prj15o",
-   "laden": "Lidl",
-   "name": "Barilla Pasta",
-   "preis": 1.69,
-   "menge": 1,
-   "einheit": "kg",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
    "id": "a-1fk3jin",
    "laden": "Lidl",
    "name": "Bio Orangen",
@@ -6074,28 +5846,6 @@
    "einheit": "kg",
    "bis": "2026-12-12",
    "von": "2026-12-07",
-   "k": ""
-  },
-  {
-   "id": "a-01m2qvi",
-   "laden": "Lidl",
-   "name": "Bioland Käse am Stück",
-   "preis": 2.29,
-   "menge": 200,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
-   "id": "a-1z0n7aj",
-   "laden": "Lidl",
-   "name": "Bioland Käsescheiben",
-   "preis": 1.69,
-   "menge": 200,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
    "k": ""
   },
   {
@@ -6121,17 +5871,6 @@
    "k": ""
   },
   {
-   "id": "a-0sx9fgh",
-   "laden": "Lidl",
-   "name": "Chef Select Junge Hafermastgans",
-   "preis": 37.99,
-   "menge": 4.2,
-   "einheit": "kg",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
    "id": "a-11j2q39",
    "laden": "Lidl",
    "name": "Chef Select Schweinefilet, tiefgefroren",
@@ -6140,17 +5879,6 @@
    "einheit": "g",
    "bis": "2026-12-12",
    "von": "2026-12-07",
-   "k": ""
-  },
-  {
-   "id": "a-0izzj7w",
-   "laden": "Lidl",
-   "name": "Chef Select Seidenknödel, vegan",
-   "preis": 1.59,
-   "menge": 500,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
    "k": ""
   },
   {
@@ -6187,17 +5915,6 @@
    "k": ""
   },
   {
-   "id": "a-1vrwjck",
-   "laden": "Lidl",
-   "name": "Deluxe Büffelburrata",
-   "preis": 1.99,
-   "menge": 125,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
    "id": "a-1n42je3",
    "laden": "Lidl",
    "name": "Deluxe Cappelletti",
@@ -6231,28 +5948,6 @@
    "k": ""
   },
   {
-   "id": "a-1cf0hlf",
-   "laden": "Lidl",
-   "name": "Deluxe Frisches Kalbskotelett",
-   "preis": 22.99,
-   "menge": 1,
-   "einheit": "kg",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
-   "id": "a-03cb123",
-   "laden": "Lidl",
-   "name": "Deluxe Gourmet Weichkäse",
-   "preis": 2.79,
-   "menge": 195,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
    "id": "a-0tj2g7q",
    "laden": "Lidl",
    "name": "Deluxe Junge Pute (kg-Preis)",
@@ -6261,28 +5956,6 @@
    "einheit": "kg",
    "bis": "2026-12-12",
    "von": "2026-12-07",
-   "k": ""
-  },
-  {
-   "id": "a-18zzcfs",
-   "laden": "Lidl",
-   "name": "Deluxe Käsefondue mit Appenzeller",
-   "preis": 4.49,
-   "menge": 400,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
-   "id": "a-124t4zz",
-   "laden": "Lidl",
-   "name": "Deluxe Lammfilets",
-   "preis": 35.99,
-   "menge": 1,
-   "einheit": "kg",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
    "k": ""
   },
   {
@@ -6305,61 +5978,6 @@
    "einheit": "g",
    "bis": "2026-12-12",
    "von": "2026-12-07",
-   "k": ""
-  },
-  {
-   "id": "a-1xy8mcm",
-   "laden": "Lidl",
-   "name": "Deluxe Raclette",
-   "preis": 3.19,
-   "menge": 200,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
-   "id": "a-1blc58k",
-   "laden": "Lidl",
-   "name": "Deluxe Rehkeule",
-   "preis": 19.99,
-   "menge": 1,
-   "einheit": "kg",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
-   "id": "a-18rojif",
-   "laden": "Lidl",
-   "name": "Deluxe Schweizer Raclette Platte",
-   "preis": 3.49,
-   "menge": 300,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
-   "id": "a-06uhlj2",
-   "laden": "Lidl",
-   "name": "Deluxe Steirisches Kürbiskernöl g.g.A.",
-   "preis": 4.29,
-   "menge": 250,
-   "einheit": "ml",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
-   "id": "a-1erobx0",
-   "laden": "Lidl",
-   "name": "Deluxe Tête de Moine Rosetten",
-   "preis": 3.99,
-   "menge": 100,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
    "k": ""
   },
   {
@@ -6396,17 +6014,6 @@
    "k": ""
   },
   {
-   "id": "a-0dlane5",
-   "laden": "Lidl",
-   "name": "Deutsches Suppengrün",
-   "preis": 1.99,
-   "menge": 800,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
    "id": "a-0k238k9",
    "laden": "Lidl",
    "name": "Ehrmann Almighurt",
@@ -6418,17 +6025,6 @@
    "k": ""
   },
   {
-   "id": "a-0q9r8s9",
-   "laden": "Lidl",
-   "name": "Esskastanien/Maronen, lose",
-   "preis": 0.99,
-   "menge": 100,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
    "id": "a-1rpyfe1",
    "laden": "Lidl",
    "name": "Fairtrade Passionsfrucht",
@@ -6437,72 +6033,6 @@
    "einheit": "Stk",
    "bis": "2026-12-12",
    "von": "2026-12-07",
-   "k": ""
-  },
-  {
-   "id": "a-0df4gnc",
-   "laden": "Lidl",
-   "name": "Freshona Premium-Gemüse",
-   "preis": 1.99,
-   "menge": 750,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
-   "id": "a-1v24va0",
-   "laden": "Lidl",
-   "name": "Frischer Schweinebauch",
-   "preis": 3.99,
-   "menge": 1,
-   "einheit": "kg",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
-   "id": "a-1xaqd35",
-   "laden": "Lidl",
-   "name": "Fromapac Französische Käseplatte",
-   "preis": 14.99,
-   "menge": 650,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
-   "id": "a-1q8u7ng",
-   "laden": "Lidl",
-   "name": "Géramont/Bresso Weichkäse",
-   "preis": 2.29,
-   "menge": 200,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
-   "id": "a-12w9cgt",
-   "laden": "Lidl",
-   "name": "Giovanni Rana Pasta",
-   "preis": 3.99,
-   "menge": 500,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
-   "id": "a-1lz473o",
-   "laden": "Lidl",
-   "name": "Grünländer Käsescheiben XXL",
-   "preis": 2.99,
-   "menge": 210,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
    "k": ""
   },
   {
@@ -6528,17 +6058,6 @@
    "k": ""
   },
   {
-   "id": "a-0wneice",
-   "laden": "Lidl",
-   "name": "Kania Bio Brühe",
-   "preis": 1.39,
-   "menge": 140,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
    "id": "a-1ne2ras",
    "laden": "Lidl",
    "name": "Kania Festtagssauce",
@@ -6558,17 +6077,6 @@
    "einheit": "ml",
    "bis": "2026-12-12",
    "von": "2026-12-07",
-   "k": ""
-  },
-  {
-   "id": "a-1lgoz49",
-   "laden": "Lidl",
-   "name": "Kania Saucen-Box",
-   "preis": 4.99,
-   "menge": 650,
-   "einheit": "ml",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
    "k": ""
   },
   {
@@ -6605,17 +6113,6 @@
    "k": ""
   },
   {
-   "id": "a-1y10ioo",
-   "laden": "Lidl",
-   "name": "Mandarinen/Clementinen",
-   "preis": 4.99,
-   "menge": 2.3,
-   "einheit": "kg",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
    "id": "a-1exf3kj",
    "laden": "Lidl",
    "name": "Mandarinen/Clementinen mit Blatt, lose",
@@ -6635,28 +6132,6 @@
    "einheit": "Stk",
    "bis": "2026-12-12",
    "von": "2026-12-07",
-   "k": ""
-  },
-  {
-   "id": "a-11s35l3",
-   "laden": "Lidl",
-   "name": "Metzgerfrisch Frische Hähnchenflügel",
-   "preis": 5.49,
-   "menge": 1.1,
-   "einheit": "kg",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
-   "id": "a-1ydnfmt",
-   "laden": "Lidl",
-   "name": "Metzgerfrisch Frische Schweine-Koteletts",
-   "preis": 5.49,
-   "menge": 1,
-   "einheit": "kg",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
    "k": ""
   },
   {
@@ -6715,17 +6190,6 @@
    "k": ""
   },
   {
-   "id": "a-0z9yp0w",
-   "laden": "Lidl",
-   "name": "Metzgerfrisch Frisches Rinder-Cevapcici",
-   "preis": 8.99,
-   "menge": 800,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
    "id": "a-0weijat",
    "laden": "Lidl",
    "name": "Metzgerfrisch Hähnchen Kebab",
@@ -6748,17 +6212,6 @@
    "k": ""
   },
   {
-   "id": "a-1e2gh5i",
-   "laden": "Lidl",
-   "name": "Metzgerfrisch Rinder-Minutensteaks",
-   "preis": 5.99,
-   "menge": 320,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
    "id": "a-000iw5y",
    "laden": "Lidl",
    "name": "Metzgerfrisch Schweine-Gyros, gewürzt",
@@ -6767,17 +6220,6 @@
    "einheit": "g",
    "bis": "2026-12-12",
    "von": "2026-12-07",
-   "k": ""
-  },
-  {
-   "id": "a-1g5c754",
-   "laden": "Lidl",
-   "name": "Milbona Backkäse",
-   "preis": 2.99,
-   "menge": 350,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
    "k": ""
   },
   {
@@ -6800,61 +6242,6 @@
    "einheit": "g",
    "bis": "2026-12-12",
    "von": "2026-12-07",
-   "k": ""
-  },
-  {
-   "id": "a-06grbb4",
-   "laden": "Lidl",
-   "name": "Milbona Gorgonzola DOP",
-   "preis": 2.49,
-   "menge": 200,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
-   "id": "a-1tbvcri",
-   "laden": "Lidl",
-   "name": "Milbona Holländischer Ziegenkäse",
-   "preis": 2.19,
-   "menge": 150,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
-   "id": "a-1nmgydw",
-   "laden": "Lidl",
-   "name": "Milbona Käse (Tilsiter)",
-   "preis": 0.99,
-   "menge": 150,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
-   "id": "a-0p6mco3",
-   "laden": "Lidl",
-   "name": "Milbona Käse für den Ofen",
-   "preis": 1.99,
-   "menge": 180,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
-   "id": "a-0xvr4k2",
-   "laden": "Lidl",
-   "name": "Milbona Kashkaval Käse",
-   "preis": 3.99,
-   "menge": 750,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
    "k": ""
   },
   {
@@ -6891,17 +6278,6 @@
    "k": ""
   },
   {
-   "id": "a-0nmzdz7",
-   "laden": "Lidl",
-   "name": "Milbona Schmelzkäse",
-   "preis": 1.49,
-   "menge": 200,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
    "id": "a-18srd34",
    "laden": "Lidl",
    "name": "Milbona Zaziki",
@@ -6932,17 +6308,6 @@
    "einheit": "g",
    "bis": "2026-12-12",
    "von": "2026-12-07",
-   "k": ""
-  },
-  {
-   "id": "a-0zn4a1v",
-   "laden": "Lidl",
-   "name": "Olivia Ganzes Kaninchen (kg-Preis)",
-   "preis": 10.99,
-   "menge": 1,
-   "einheit": "kg",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
    "k": ""
   },
   {
@@ -6987,17 +6352,6 @@
    "einheit": "g",
    "bis": "2026-12-12",
    "von": "2026-12-07",
-   "k": ""
-  },
-  {
-   "id": "a-0zgjt8u",
-   "laden": "Lidl",
-   "name": "Sansibar Deluxe Camembert",
-   "preis": 4.99,
-   "menge": 250,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
    "k": ""
   },
   {
