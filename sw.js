@@ -52,7 +52,7 @@
  * ändert, muss diese Datei nicht anfassen.
  */
 
-const VERSION = 'v106';
+const VERSION = 'v107';
 const CACHE = `boxenstopp-${VERSION}`;
 const BILDER = 'boxenstopp-bilder-v1';
 const DATEN = 'boxenstopp-daten-v1';
@@ -133,6 +133,7 @@ const SHELL = [
   './js/foto.js',
   './js/bildzoom.js',
   './js/ansicht-sachen-app.js',
+  './js/ansicht-kochhinweis.js',
   './js/inventar-ki.js',
   './js/inventar-netz.js',
   './js/scanner.js',

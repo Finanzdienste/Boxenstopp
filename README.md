@@ -359,6 +359,11 @@ entscheidet `js/wiegen.js` (ohne DOM):
   weniger Öl/Butter/Sahne oder Reis/Nudeln). Ersatz ohne bekannte
   Nährwerte rechnet wie das Original und steht dabei. In liste.json unter
   `ersatz` und `immer`, für alle Handys (js/ersatz.js, tests/test-ersatz.mjs).
+- **Der Hinweis für Amy** (v107, Tobi: „Kannst ihr die Features ja in nem
+  Pop-up erklären“): Öffnet Amy in der gemeinsamen Liste ein Rezept, kommt
+  einmal je Gerät ein Fenster, das ⚖ genau, ⇄ und das geteilte Gewogene
+  erklärt – mit dem Knopf „Knoblauch: immer Granulat“ (js/ansicht-kochhinweis.js,
+  `boxenstopp.kochhinweis.v1`).
 - Ohne Waage oder mit Waage aus (40 Sekunden kein Wert): ein kleiner
   Hinweis, der Schritt ist wie immer von Hand abhakbar. Die App hört nur zu,
   solange ein Rezept offen ist.

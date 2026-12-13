@@ -266,7 +266,7 @@ export function tierAttrappe() {
  * `bereit` der CSS-Selektor, auf den nach dem Laden gewartet wird – in
  * Boxenstopp die Boxen, in der Sachen-App html[data-bereit] (setzt sie nach
  * dem ersten Zeichnen, auch ohne Zugang); false wartet auf nichts.
- * Die einmaligen Hinweise (Dashboard, Sachen als eigene App) gelten als
+ * Die einmaligen Hinweise (Dashboard, Sachen als eigene App, Kochen nach Gefühl) gelten als
  * gesehen – außer mit `hinweise: true`.
  */
 export async function handy(browser, { attrappe = null, tiere = null, datenbank = null, bildschirmzeit = null, aktiv = null, takt = 400, adresse = APP_URL, bereit = String(adresse).includes('/sachen/') ? 'html[data-bereit]' : '#grid .box', viewport = { width: 390, height: 844 }, ohneWorker = true, userAgent = undefined, skript = null, rechte = null, hinweise = false, fotos = {} } = {}) {
@@ -304,7 +304,7 @@ export async function handy(browser, { attrappe = null, tiere = null, datenbank 
   // neu (auch wenn sich die Adresse nur hinter # unterscheidet).
   const grund = APP_URL.replace(/index\.html$/, '');
   await page.goto(`${grund}icon.svg`, { waitUntil: 'load' });
-  // Der Hinweis auf Tobis Dashboard (bei Gästen und Amy) und der auf Sachen als eigene App (Amy) kämen
+  // Der Hinweis auf Tobis Dashboard (bei Gästen und Amy), der auf Sachen als eigene App und der aufs Kochen nach Gefühl (Amy) kämen
   // sonst mitten in jeden Test – nur mit hinweise: true
   await page.evaluate(([t, h]) => {
     localStorage.clear();
@@ -315,6 +315,7 @@ export async function handy(browser, { attrappe = null, tiere = null, datenbank 
     if (!h) {
       localStorage.setItem('boxenstopp.dashboard.hinweis.v1', 'true');
       localStorage.setItem('boxenstopp.sachen.hinweis.v1', 'true');
+      localStorage.setItem('boxenstopp.kochhinweis.v1', 'true');
     }
   }, [takt, hinweise]);
   await page.goto(adresse, { waitUntil: 'load' });

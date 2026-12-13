@@ -99,6 +99,36 @@ await t.click('#grid [data-open="butter-chicken"]');
 check(await bis(async () => /Diesmal:\s*400 g Skyr\s*\(Amy\)/.test(await t.locator('#detail .ing[data-ing-k="schlagsahne"] .ing-ersatz').innerText()) && /Mit euren Änderungen/.test(await t.locator('#d-ersatz').innerText())), 'Tobi sieht, was Amy anders gemacht hat – und die Werte pro Box');
 await t.click('#detail .ing[data-ing-k="schlagsahne"] [data-act="ersatz-weg"]');
 check(await bis(() => !gh.liste()?.ersatz?.['butter-chicken']?.schlagsahne), '„zurück“: wieder wie im Rezept');
+// Der Hinweis für Amy beim ersten Rezept – einmal je Gerät, mit „Knoblauch: immer Granulat“
+const amy2 = await handy(browser, { attrappe: gh, hinweise: true, adresse: `${APP_URL}#zugang=${encodeURIComponent(SCHLUESSEL)}` });
+const a2 = amy2.page;
+await a2.evaluate(() => { localStorage.setItem('__kochhinweis', '100'); localStorage.setItem('boxenstopp.dashboard.hinweis.v1', 'true'); localStorage.setItem('boxenstopp.sachen.hinweis.v1', 'true'); });
+await a2.fill('#z-name', 'Amy');
+await a2.click('#z-los');
+check(await bis(async () => (await a2.locator('#sync-text').innerText()) === 'Geteilt'), 'Amy, zweites Handy: an der Liste');
+await t.click('#detail [data-act="zurueck"]');
+await a2.click('.tab[data-tab="rezepte"]');
+check(!(await a2.evaluate(() => document.querySelector('#koch-hinweis-dlg').open)), 'Kein Hinweis, solange sie kein Rezept öffnet');
+await a2.click('#grid [data-open="chili"]');
+check(await bis(() => a2.evaluate(() => document.querySelector('#koch-hinweis-dlg').open)), 'Rezept geöffnet: der Hinweis kommt');
+const kh = await a2.locator('#koch-hinweis-dlg').innerText();
+check(/⚖ genau/.test(kh) && /⇄ an jeder Zutat/.test(kh) && /Gewogenes sehen jetzt alle/.test(kh), 'Er erklärt ⚖ genau, ⇄ und das Gewogene');
+// Knoblauch ist schon „immer“ (oben) – dann steht es nur da; vorher wieder wie im Rezept, damit der Knopf kommt
+await a2.click('#koch-hinweis-dlg [data-act="koch-hinweis-zu"]');
+check(await a2.evaluate(() => !document.querySelector('#koch-hinweis-dlg').open && JSON.parse(localStorage.getItem('boxenstopp.kochhinweis.v1')) === true), '„Verstanden“: zu, gemerkt');
+await a2.click('#detail [data-act="zurueck"]');
+await a2.click('#grid [data-open="butter-chicken"]');
+await a2.waitForTimeout(400);
+check(!(await a2.evaluate(() => document.querySelector('#koch-hinweis-dlg').open)), 'Beim nächsten Rezept nicht noch einmal');
+await a2.click('#detail .ing[data-ing-k="knoblauch"] [data-act="immer-weg"]');
+check(await bis(() => !gh.liste()?.immer?.knoblauch), '(Knoblauch wieder wie im Rezept)');
+await a2.evaluate(() => localStorage.removeItem('boxenstopp.kochhinweis.v1'));
+await a2.click('#detail [data-act="zurueck"]');
+await a2.click('#grid [data-open="chili"]');
+check(await bis(() => a2.evaluate(() => document.querySelector('#koch-hinweis-dlg').open)) && await a2.locator('#koch-hinweis-dlg [data-act="koch-hinweis-granulat"]').count() === 1, 'Ohne Granulat-Gewohnheit: der Knopf „Knoblauch: immer Granulat“');
+await a2.click('#koch-hinweis-dlg [data-act="koch-hinweis-granulat"]');
+check(await bis(() => gh.liste()?.immer?.knoblauch?.name === 'Knoblauchgranulat') && await bis(async () => /Bei euch immer:\s*Knoblauchgranulat/.test(await a2.locator('#detail .ing[data-ing-k="knoblauch"] .ing-ersatz').innerText())), 'Ein Tipp: Knoblauch immer Granulat – gleich im Rezept');
+check(amy2.fehler.length === 0, `Amy (2): keine Fehler (${amy2.fehler.join(' | ')})`);
 check(amy.fehler.length === 0 && tobi.fehler.length === 0, `keine Fehler im Browser (${[...amy.fehler, ...tobi.fehler].join(' | ')})`);
 
 await browser.close();

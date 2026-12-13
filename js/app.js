@@ -60,6 +60,7 @@ import { boxenText } from './boxen.js';
 import { bildschirmzeitStart, klickBildschirmzeit } from './ansicht-bildschirmzeit.js';
 import { aktivMelden } from './aktiv-melden.js';
 import { klickSachenApp, sachenHinweisPruefen } from './ansicht-sachen-app.js';
+import { klickKochHinweis } from './ansicht-kochhinweis.js';
 
 /*
  * Als Erstes nach den Importen, vor allem, was die Adresse liest (start()
@@ -426,6 +427,7 @@ document.addEventListener('click', (ev) => {
   if (klickBoxen(el)) return;
   if (klickGaeste(el)) return;
   if (klickSachenApp(el)) return;
+  if (klickKochHinweis(el)) return;
   if (klickZiel(el)) return;
   if (klickSpeisekarte(el)) return;
   if (klickHaushalt(el)) return;

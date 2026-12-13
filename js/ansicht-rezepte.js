@@ -35,6 +35,7 @@ import { wiegeplan, naehrwerteGewogen, boxenNaehrwerte } from './wiegen.js';
 import { opGewogen, opGewogenWeg, genauZutaten } from './gewogen.js';
 import { opErsatz, opImmer, mitErsatz, ausgleich, umrechnung } from './ersatz.js';
 import { zutatLesen } from './amy.js';
+import { kochHinweisPruefen } from './ansicht-kochhinweis.js';
 import { opTopf, opTopfWeg, opTopfGewogen, topfZuGewicht, toepfeSortiert, neueTopfId } from './toepfe.js';
 
 const TOPF = 'boxenstopp.topf.v1';
@@ -873,6 +874,7 @@ export function oeffneRezept(rid, { still = false } = {}) {
   if (wach && 'wakeLock' in navigator) { wach.hidden = false; wach.setAttribute('aria-checked', String(!!wachSperre)); }
   // Das letzte Leergewicht: aus der Liste (gewogen auf irgendeinem Handy), sonst von diesem Gerät
   gewogenUmziehen(rid);
+  kochHinweisPruefen();
   const leerFeld = $('#pot-empty');
   const zuletzt = app.stand.topfZuletzt || {};
   const topf = lese(TOPF, '');

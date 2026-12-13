@@ -692,6 +692,10 @@ html[data-tab="amy"] .km-nav .km-los{border:0;background:var(--amy-verlauf);colo
 }
 
 /* Unter dem Portionsrechner: was die Waage gerade zeigt, und was sie gemessen hat (ansicht-rezepte.js) */
+/* Der Hinweis für Amy beim ersten Rezept (ansicht-kochhinweis.js) */
+.kh-waage{font-size:30px;line-height:1}
+.kh-liste{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;text-align:left}
+.kh-liste b{color:var(--ink)}
 /* Stattdessen genommen (ersatz.js): ⇄ an jeder Zutat, darunter was anders ist, oben die Werte damit */
 .ing-anders{min-width:32px;min-height:32px;border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer;border-radius:8px}
 .ing-anders:hover{color:var(--accent)}
