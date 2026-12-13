@@ -52,7 +52,7 @@
  * ändert, muss diese Datei nicht anfassen.
  */
 
-const VERSION = 'v103';
+const VERSION = 'v104';
 const CACHE = `boxenstopp-${VERSION}`;
 const BILDER = 'boxenstopp-bilder-v1';
 const DATEN = 'boxenstopp-daten-v1';
@@ -81,6 +81,7 @@ const SHELL = [
   './js/ansicht-boxen.js',
   './js/reste.js',
   './js/speisekammer.js',
+  './js/toepfe.js',
   './js/kammer-ki.js',
   './js/ansicht-reste.js',
   './js/katalog.js',

@@ -321,6 +321,17 @@ entscheidet `js/wiegen.js` (ohne DOM):
   oder „Nehmen wir so“ – die echten Gramm werden übernommen. Gewürze (EL,
   TL), Dosen, Milliliter, Knoblauchzehen und Schritte mit zwei Mengen werden
   nicht gewogen.
+- **Eure Töpfe** (v104, Tobi: „damit man die Töpfe vorher nicht jedes Mal
+  neu wiegen muss“): Steht im Rechner ein Leergewicht, das keinem Topf
+  gehört, kommt „Als Topf merken“ mit Namen. Danach steht der Topf unter
+  „Eure Töpfe“ zum Antippen statt Wiegen (× vergisst ihn, mit Rückgängig);
+  wiegt die Waage leer, erkennt die App ihn am Gewicht (± 1,5 %, mindestens
+  ± 15 g). In liste.json unter `toepfe`, also auf allen Handys der Liste
+  (js/toepfe.js, tests/test-toepfe.mjs). Ebenso `topfZuletzt`: das letzte
+  Leergewicht und das letzte „Mit Essen“ (mit Rezept), egal auf welchem
+  Handy gewogen – so kennt jedes Handy es, und Claude kann es in liste.json
+  nachlesen. Ein Leergewicht, das vor v104 nur auf einem Handy lag, kommt
+  beim nächsten Öffnen eines Rezepts dort in die Liste.
 - **Portionieren:** „Topf leer wiegen“ und „mit dem Essen wiegen“ zeigen
   das Gewicht mit **Übernehmen** – es landet im Rechner. „8 Boxen
   nacheinander auf die Waage“ zählt dann Box für Box bis zur Menge aus dem

@@ -32,6 +32,7 @@ import { istEigen } from './profil.js';
 import { resteRezeptZeichnen } from './ansicht-reste.js';
 import { waageAnfordern, waageFreigeben, waageBeobachten, waageStand } from './waage.js';
 import { wiegeplan, naehrwerteGewogen, boxenNaehrwerte } from './wiegen.js';
+import { opTopf, opTopfWeg, opTopfGewogen, topfZuGewicht, toepfeSortiert, neueTopfId } from './toepfe.js';
 
 const TOPF = 'boxenstopp.topf.v1';
 const TOPF_VOLL = 'boxenstopp.topf-voll.v1'; // { rid, g } – das letzte „Mit Essen“, damit es den Kochmodus überlebt
@@ -440,6 +441,7 @@ ${bereich('portionieren', '<h2 id="h-calc">Portionieren</h2>', `
     <div class="field"><label for="pot-full">Mit Essen</label><div class="inp"><input id="pot-full" type="number" inputmode="numeric" min="0" step="1" placeholder="5450"><span>g</span></div></div>
     <div class="calc-out"><span>Pro Box</span><output id="per-box" for="pot-empty pot-full"></output></div>
   </div>
+  <div class="toepfe" id="d-toepfe"></div>
   <div class="calc-waage" id="calc-waage" hidden></div>
   <div class="gewogen" id="d-gewogen" hidden></div>`)}
 
@@ -569,6 +571,7 @@ function zubereitungHTML(r) {
 
 export function detailAktualisieren() {
   if (!aktuell) return;
+  toepfeZeichnen();
   const r = app.nachId[aktuell];
   const st = rezeptStand(app.stand, r);
   const gesperrt = app.listeDa ? '' : ' disabled';
@@ -661,7 +664,39 @@ function rechnerZeichnen() {
   } else {
     out.innerHTML = '<b>– g</b><small>beide Gewichte eintragen</small>';
   }
+  toepfeZeichnen();
   gewogenZeichnen();
+}
+
+/*
+ * Eure Töpfe (toepfe.js): im Rechner zum Antippen statt Wiegen – der passende
+ * ist markiert. Steht ein Leergewicht drin, das keinem Topf gehört: „Als Topf
+ * merken“ mit Namen. Die Liste gilt für alle Handys der Liste.
+ */
+function toepfeZeichnen() {
+  const el = $('#d-toepfe');
+  if (!el) return;
+  const alle = toepfeSortiert(app.stand.toepfe);
+  const leerG = parseFloat($('#pot-empty')?.value);
+  const passt = topfZuGewicht(app.stand.toepfe, leerG);
+  const chips = alle.map((t) => `<span class="topf-chip${passt?.id === t.id ? ' is-on' : ''}"><button type="button" class="chip" data-act="topf-nehmen" data-id="${esc(t.id)}" aria-pressed="${passt?.id === t.id}">${esc(t.name)} <small>${nfi(t.g)} g</small></button><button type="button" class="topf-weg" data-act="topf-weg" data-id="${esc(t.id)}" aria-label="${esc(t.name)} vergessen">×</button></span>`).join('');
+  const merken = Number.isFinite(leerG) && leerG >= 20 && !passt
+    ? `<form class="topf-form" data-topf autocomplete="off"><label class="sr" for="topf-name">Name für diesen Topf</label><input id="topf-name" type="text" maxlength="40" placeholder="${alle.length ? 'Name, z. B. Bräter' : 'Name, z. B. Großer Topf'}" enterkeyhint="done"><button type="submit" class="btn">Als Topf merken</button></form>`
+    : '';
+  const h = alle.length || merken
+    ? `${alle.length ? `<div class="topf-chips" role="group" aria-label="Eure Töpfe"><span class="topf-k">Eure Töpfe:</span>${chips}</div>` : ''}${merken}`
+    : '';
+  // Nur neu zeichnen, wenn sich etwas geändert hat – sonst verliert das Namensfeld, was man tippt
+  if (el.dataset.stand !== h) { el.innerHTML = h; el.dataset.stand = h; }
+  el.hidden = !h;
+}
+
+/** Ein Leergewicht in den Rechner – und in die Liste (topfZuletzt), damit jedes Handy es kennt. */
+function leerSetzen(g, { teilen = true } = {}) {
+  const f = $('#pot-empty');
+  if (f) f.value = String(Math.round(g));
+  schreibe(TOPF, String(Math.round(g)));
+  if (teilen) app.aendern(opTopfGewogen('leer', Math.round(g), { by: app.name() }));
 }
 
 /* --------------------------------------------------------------- Waage */
@@ -694,17 +729,18 @@ function gewogenEintragen(i, plan, erg) {
   const rid = aktuell;
   if (!rid) return;
   if (plan.art === 'leer' && Number.isFinite(erg.leer)) {
-    const f = $('#pot-empty');
-    if (f) f.value = String(Math.round(erg.leer));
-    schreibe(TOPF, String(Math.round(erg.leer)));
+    leerSetzen(erg.leer);
     gewogenMerken(rid, { neu: true });
     rechnerZeichnen();
+    const t = topfZuGewicht(app.stand.toepfe, erg.leer);
+    if (t) melde(`Das ist „${t.name}“ (${nfi(t.g)} g).`);
     return;
   }
   if (plan.art === 'voll' && Number.isFinite(erg.voll)) {
     const f = $('#pot-full');
     if (f) f.value = String(Math.round(erg.voll));
     schreibe(TOPF_VOLL, { rid, g: Math.round(erg.voll) });
+    app.aendern(opTopfGewogen('voll', Math.round(erg.voll), { rid, by: app.name() }));
     rechnerZeichnen();
     return;
   }
@@ -775,13 +811,19 @@ export function oeffneRezept(rid, { still = false } = {}) {
   el.hidden = false;
   const wach = $('#wake');
   if (wach && 'wakeLock' in navigator) { wach.hidden = false; wach.setAttribute('aria-checked', String(!!wachSperre)); }
+  // Das letzte Leergewicht: aus der Liste (gewogen auf irgendeinem Handy), sonst von diesem Gerät
   const leerFeld = $('#pot-empty');
+  const zuletzt = app.stand.topfZuletzt || {};
   const topf = lese(TOPF, '');
-  if (leerFeld && topf) leerFeld.value = topf;
-  // „Mit Essen“ vom letzten Mal in diesem Rezept (der Kochmodus hat es eingetragen)
+  if (topf && !zuletzt.leer && Number.isFinite(parseFloat(topf))) app.aendern(opTopfGewogen('leer', Math.round(parseFloat(topf)), { by: app.name(), at: '' }));
+  const leerWert = app.stand.topfZuletzt?.leer?.g ?? topf;
+  if (leerFeld && leerWert !== '' && leerWert !== null && leerWert !== undefined) leerFeld.value = String(leerWert);
+  // „Mit Essen“ vom letzten Mal in diesem Rezept (der Kochmodus hat es eingetragen) – auch von einem anderen Handy
   const voll = lese(TOPF_VOLL, null);
   const vollFeld = $('#pot-full');
-  if (vollFeld && voll && voll.rid === rid && Number.isFinite(voll.g)) vollFeld.value = String(voll.g);
+  const vollListe = zuletzt.voll?.rid === rid ? zuletzt.voll.g : null;
+  if (vollFeld && Number.isFinite(vollListe)) vollFeld.value = String(vollListe);
+  else if (vollFeld && voll && voll.rid === rid && Number.isFinite(voll.g)) vollFeld.value = String(voll.g);
   detailAktualisieren();
   schritteZeichnen();
   rechnerZeichnen();
@@ -951,6 +993,21 @@ export function klickRezepte(el) {
       melde(`${d.act === 'waage-leer' ? 'Gefäß leer' : 'Mit Essen'}: ${nfi(s.g)} g von der Waage übernommen`);
       return true;
     }
+    case 'topf-nehmen': {
+      const t = app.stand.toepfe?.[d.id];
+      if (!t) return true;
+      leerSetzen(t.g);
+      rechnerZeichnen();
+      return true;
+    }
+    case 'topf-weg': {
+      const t = app.stand.toepfe?.[d.id];
+      if (!t) return true;
+      app.aendern(opTopfWeg(t.id));
+      rechnerZeichnen();
+      melde(`„${t.name}“ vergessen`, { knopf: 'Rückgängig', beiKnopf: () => { app.aendern(opTopf(t.id, t.name, t.g, t.by, t.at)); rechnerZeichnen(); } });
+      return true;
+    }
     case 'gewogen-weg': {
       if (!aktuell) return true;
       const alt = gewogenVon(aktuell);
@@ -1074,6 +1131,9 @@ function tempoNeu() {
 
 /** Preis und Reihenfolge im Raster (change an den beiden Auswahlfeldern). true, wenn es hierher gehörte. */
 export function aenderungRezepte(ziel) {
+  // Von Hand eingetragen: in die Liste, damit jedes Handy es kennt
+  if (ziel.id === 'pot-empty') { const g = parseFloat(ziel.value); if (Number.isFinite(g) && g >= 20) app.aendern(opTopfGewogen('leer', Math.round(g), { by: app.name() })); return true; }
+  if (ziel.id === 'pot-full') { const g = parseFloat(ziel.value); if (aktuell && Number.isFinite(g) && g >= 20) app.aendern(opTopfGewogen('voll', Math.round(g), { rid: aktuell, by: app.name() })); return true; }
   if (ziel.id === 'r-preis') { ansicht.preis = Number(ziel.value) || 0; ansichtMerken(); rasterZeichnen(); return true; }
   if (ziel.id === 'r-sort') { ansicht.sort = SORTIERUNG.some(([id]) => id === ziel.value) ? ziel.value : 'standard'; ansichtMerken(); rasterZeichnen(); return true; }
   return false;
@@ -1088,6 +1148,17 @@ export function eingabeRezepte(ziel) {
 
 /** true, wenn das Formular hierher gehörte. */
 export function absendenRezepte(ev) {
+  if (ev.target.matches?.('form[data-topf]')) {
+    ev.preventDefault();
+    const name = String($('#topf-name')?.value || '').replace(/\s+/g, ' ').trim();
+    const g = parseFloat($('#pot-empty')?.value);
+    if (!name) { $('#topf-name')?.focus(); return true; }
+    if (!Number.isFinite(g)) return true;
+    app.aendern(opTopf(neueTopfId(), name, Math.round(g), app.name()));
+    rechnerZeichnen();
+    melde(`„${name}“ gemerkt – ${nfi(g)} g. Nächstes Mal einfach antippen.`);
+    return true;
+  }
   if (ev.target.id !== 'notiz-form') return false;
   ev.preventDefault();
   const feld = $('#notiz-feld');
