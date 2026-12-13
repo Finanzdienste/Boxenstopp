@@ -33,6 +33,8 @@ import { resteRezeptZeichnen } from './ansicht-reste.js';
 import { waageAnfordern, waageFreigeben, waageBeobachten, waageStand } from './waage.js';
 import { wiegeplan, naehrwerteGewogen, boxenNaehrwerte } from './wiegen.js';
 import { opGewogen, opGewogenWeg, genauZutaten } from './gewogen.js';
+import { opErsatz, opImmer, mitErsatz, ausgleich, umrechnung } from './ersatz.js';
+import { zutatLesen } from './amy.js';
 import { opTopf, opTopfWeg, opTopfGewogen, topfZuGewicht, toepfeSortiert, neueTopfId } from './toepfe.js';
 
 const TOPF = 'boxenstopp.topf.v1';
@@ -384,7 +386,7 @@ let genau = new Set();
 function zutatZeile(z, i) {
   const vt = vtZeichen(vtStufe(vtRezept, { k: z.k, name: z.n }));
   const gn = z.k && genau.has(z.k) ? ' <span class="ing-genau" title="Bestimmt die Nährwerte – abwiegen">⚖ genau</span>' : '';
-  return `<li class="ing${gn ? ' is-genau' : ''}">${zutatImg(z.k, { name: z.n, cat: z.art === 'gewuerz' ? 'gewuerz' : '', katalog: app.katalog, groesse: 24 })}<div><span class="ing-name">${esc(z.n)}${vt}${gn}</span>${z.h ? `<span class="ing-hint">${esc(z.h)}</span>` : ''}</div><span class="ing-amt">${esc(z.a)}</span><button type="button" class="tog" data-tog="${i}" aria-pressed="false" aria-label="${esc(z.n)} auf die Einkaufsliste setzen">${ic('plus', 'i-plus')}${ic('check', 'i-check')}</button></li>`;
+  return `<li class="ing${gn ? ' is-genau' : ''}${z.k ? ' mit-anders' : ''}"${z.k ? ` data-ing-k="${esc(z.k)}"` : ''}>${zutatImg(z.k, { name: z.n, cat: z.art === 'gewuerz' ? 'gewuerz' : '', katalog: app.katalog, groesse: 24 })}<div><span class="ing-name">${esc(z.n)}${vt}${gn}</span>${z.h ? `<span class="ing-hint">${esc(z.h)}</span>` : ''}</div><span class="ing-amt">${esc(z.a)}</span>${z.k ? `<button type="button" class="ing-anders" data-act="ersatz-auf" data-k="${esc(z.k)}" aria-label="${esc(z.n)}: stattdessen etwas anderes genommen" title="Stattdessen genommen">⇄</button>` : ''}<button type="button" class="tog" data-tog="${i}" aria-pressed="false" aria-label="${esc(z.n)} auf die Einkaufsliste setzen">${ic('plus', 'i-plus')}${ic('check', 'i-check')}</button>${z.k ? `<div class="ing-ersatz" data-ersatz-k="${esc(z.k)}" hidden></div>` : ''}</li>`;
 }
 
 function detailHTML(r) {
@@ -427,7 +429,8 @@ ${bereich('notizen', `<h3 id="h-notizen" class="sub-h">Notizen <small>${istEigen
 
 ${bereich('zutaten', `<h2 id="h-ing">Zutaten <small>für ${boxen(r)} Boxen</small></h2>`, `
   <p class="sec-lead">Mit + setzt du einzelne Zutaten auf die Liste, mit ✓ nimmst du sie wieder runter.</p>
-  ${genau.size ? '<p class="genau-hinweis"><b>⚖ genau</b> bestimmt die Nährwerte – das abwiegen. Alles andere geht nach Gefühl, auch Ersatz wie Knoblauchgranulat statt Zehen oder mehr vom einen Gemüse statt des anderen.</p>' : ''}
+  <div class="ersatz-summe" id="d-ersatz" hidden></div>
+  ${genau.size ? '<p class="genau-hinweis"><b>⚖ genau</b> bestimmt die Nährwerte – das abwiegen. Alles andere geht nach Gefühl. Etwas anderes genommen? Mit ⇄ eintragen, dann rechnet die App die Nährwerte neu.</p>' : ''}
   ${ko.gesamt > 0 ? `<p class="kosten" id="d-kosten">Kostet ≈ <b>${esc(euro(ko.gesamt))}</b> für ${boxen(r)} Boxen, also ≈ ${esc(euro(ko.box))} pro Box${ko.luecken ? ` – mindestens, ${ko.luecken} Zutat${ko.luecken > 1 ? 'en' : ''} ohne Richtpreis` : ''}. <small>Richtpreise Discounter, ${esc(app.preiseStand || 'Stand unbekannt')}; verwendete Mengen, nicht ganze Packungen.</small></p>` : ''}
   ${gruppe('einkauf', 'Einkaufen')}
   <div class="reste" id="d-reste" hidden></div>
@@ -579,6 +582,7 @@ function zubereitungHTML(r) {
 export function detailAktualisieren() {
   if (!aktuell) return;
   toepfeZeichnen();
+  ersatzZeichnen();
   const r = app.nachId[aktuell];
   const st = rezeptStand(app.stand, r);
   const gesperrt = app.listeDa ? '' : ' disabled';
@@ -696,6 +700,53 @@ function toepfeZeichnen() {
   // Nur neu zeichnen, wenn sich etwas geändert hat – sonst verliert das Namensfeld, was man tippt
   if (el.dataset.stand !== h) { el.innerHTML = h; el.dataset.stand = h; }
   el.hidden = !h;
+}
+
+/*
+ * „Stattdessen genommen“ (ersatz.js): an jeder Zutat ⇄ – darunter, was diesmal
+ * oder bei euch immer stattdessen drin ist, und oben die Nährwerte pro Box
+ * damit, mit einem Tipp zum Ausgleichen. Gilt für alle Handys der Liste.
+ */
+let ersatzOffen = null;
+function ersatzZeichnen() {
+  const r = aktuell ? app.nachId[aktuell] : null;
+  if (!r) return;
+  const diesmal = app.stand.ersatz?.[aktuell] || {};
+  const immer = app.stand.immer || {};
+  for (const el of $$('#detail .ing-ersatz')) {
+    const k = el.dataset.ersatzK;
+    const it = r.items.find((x) => x.k === k) || r.spices?.find((x) => x.k === k) || { k };
+    const d = diesmal[k];
+    const im = immer[k];
+    const teile = [];
+    if (d) teile.push(`<span class="e-zeile"><b>Diesmal:</b> ${d.zeile ? esc(d.zeile) : 'weggelassen'}${d.by ? ` <small>(${esc(d.by)})</small>` : ''} <button type="button" class="linkbtn" data-act="ersatz-weg" data-k="${esc(k)}">zurück</button></span>`);
+    if (im) {
+      const u = umrechnung(it, im.name);
+      teile.push(`<span class="e-zeile${d ? ' is-aus' : ''}"><b>Bei euch immer:</b> ${esc(im.name)}${u ? ` – ${esc(u.text)}${u.menge ? `, hier ${esc(u.menge)}` : ''}` : ''} <button type="button" class="linkbtn" data-act="immer-weg" data-k="${esc(k)}">wie im Rezept</button></span>`);
+    }
+    if (ersatzOffen === k) {
+      teile.push(`<form class="ersatz-form" data-ersatz="${esc(k)}" autocomplete="off"><label class="sr" for="ersatz-feld">Stattdessen genommen</label><input id="ersatz-feld" type="text" maxlength="80" placeholder="Stattdessen, z. B. 200 g Skyr" enterkeyhint="done"><div class="ersatz-knoepfe"><button type="submit" class="btn">Diesmal</button><button type="button" class="btn btn-quiet" data-act="ersatz-immer" data-k="${esc(k)}">Immer so</button><button type="button" class="btn btn-quiet" data-act="ersatz-ohne" data-k="${esc(k)}">Weggelassen</button><button type="button" class="linkbtn" data-act="ersatz-zu">Abbrechen</button></div></form>`);
+    }
+    const h = teile.join('');
+    if (el.dataset.stand !== h) { el.innerHTML = h; el.dataset.stand = h; }
+    el.hidden = !h;
+  }
+  // Oben: die Nährwerte mit dem Ersatz – nur, wenn er etwas ausmacht
+  const box = $('#d-ersatz');
+  if (!box) return;
+  const e = mitErsatz(r, { diesmal, immer }, { katalog: app.katalog, naehrwerte: app.naehrwerte, boxen: boxen(r) });
+  const zaehlt = e.aenderungen.filter((a) => Math.abs(a.diff.kcal) >= 8 || Math.abs(a.diff.p) >= 2);
+  let h = '';
+  if (zaehlt.length || e.unbekannt.length) {
+    const b = e.proBox;
+    const tipps = zaehlt.length ? ausgleich(b, app.ziel, e.n) : [];
+    h = `<p><b>Mit euren Änderungen pro Box:</b> ${nfi(b.kcal)} kcal · ${nf1(b.p)} g Eiweiß · ${nf1(b.kh)} g KH · ${nf1(b.f)} g Fett <small>(Rezept: ${nfi(r.m.kcal)} kcal · ${nf1(r.m.p)} g Eiweiß)</small></p>${
+      tipps.map((t) => `<p class="e-tipp">→ ${esc(t.text)}</p>`).join('')}${
+      !tipps.length && zaehlt.length ? '<p class="e-tipp is-gut">Passt weiter zum Ziel.</p>' : ''}${
+      e.unbekannt.length ? `<p class="fine">Ohne Nährwerte, wie das Original gerechnet: ${esc(e.unbekannt.join(', '))} – mit Menge in g oder ml rechnet die App genauer.</p>` : ''}`;
+  }
+  if (box.dataset.stand !== h) { box.innerHTML = h; box.dataset.stand = h; }
+  box.hidden = !h;
 }
 
 /** Ein Leergewicht in den Rechner – und in die Liste (topfZuletzt), damit jedes Handy es kennt. */
@@ -1003,6 +1054,32 @@ export function klickRezepte(el) {
       melde(`${d.act === 'waage-leer' ? 'Gefäß leer' : 'Mit Essen'}: ${nfi(s.g)} g von der Waage übernommen`);
       return true;
     }
+    case 'ersatz-auf': {
+      ersatzOffen = ersatzOffen === d.k ? null : d.k;
+      ersatzZeichnen();
+      if (ersatzOffen) $('#ersatz-feld')?.focus();
+      return true;
+    }
+    case 'ersatz-zu': ersatzOffen = null; ersatzZeichnen(); return true;
+    case 'ersatz-ohne': {
+      if (!aktuell) return true;
+      ersatzOffen = null;
+      app.aendern(opErsatz(aktuell, d.k, '', app.name()));
+      ersatzZeichnen();
+      return true;
+    }
+    case 'ersatz-immer': {
+      const t = String($('#ersatz-feld')?.value || '').trim();
+      if (!t) { $('#ersatz-feld')?.focus(); melde('Erst eintragen, was ihr stattdessen nehmt.'); return true; }
+      const name = zutatLesen(t, app.katalog).name || t;
+      ersatzOffen = null;
+      app.aendern(opImmer(d.k, name, app.name()));
+      ersatzZeichnen();
+      melde(`Gemerkt: bei euch immer ${name} – in jedem Rezept.`);
+      return true;
+    }
+    case 'ersatz-weg': if (aktuell) { app.aendern(opErsatz(aktuell, d.k, null, app.name())); ersatzZeichnen(); } return true;
+    case 'immer-weg': app.aendern(opImmer(d.k, null, app.name())); ersatzZeichnen(); return true;
     case 'topf-nehmen': {
       const t = app.stand.toepfe?.[d.id];
       if (!t) return true;
@@ -1158,6 +1235,17 @@ export function eingabeRezepte(ziel) {
 
 /** true, wenn das Formular hierher gehörte. */
 export function absendenRezepte(ev) {
+  if (ev.target.matches?.('form[data-ersatz]')) {
+    ev.preventDefault();
+    const t = String($('#ersatz-feld')?.value || '').trim();
+    if (!t) { $('#ersatz-feld')?.focus(); return true; }
+    if (!aktuell) return true;
+    const k = ev.target.dataset.ersatz;
+    ersatzOffen = null;
+    app.aendern(opErsatz(aktuell, k, t, app.name()));
+    ersatzZeichnen();
+    return true;
+  }
   if (ev.target.matches?.('form[data-topf]')) {
     ev.preventDefault();
     const name = String($('#topf-name')?.value || '').replace(/\s+/g, ' ').trim();

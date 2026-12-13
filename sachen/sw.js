@@ -56,7 +56,7 @@
  * ../js/ ein Import dazu, gehört er auch hierher.
  */
 
-const VERSION = 'v18';
+const VERSION = 'v19';
 const CACHE = `sachen-${VERSION}`;
 /** So lange wartet die App aufs Netz, dann nimmt sie den Vorrat (die Antwort kommt trotzdem noch hinein). */
 const GEDULD = 4000;
@@ -97,6 +97,7 @@ const SHELL = [
   '../js/speisekammer.js',
   '../js/toepfe.js',
   '../js/gewogen.js',
+  '../js/ersatz.js',
   '../js/reste.js',
   '../js/notizbuch.js',
   '../js/profil.js',

@@ -349,6 +349,16 @@ entscheidet `js/wiegen.js` (ohne DOM):
   Fleisch, Reis/Nudeln, Sahne, Butter, Käse – nie Gewürze oder Knoblauch),
   steht „⚖ genau“: die abwiegen, der Rest geht nach Gefühl, auch Ersatz wie
   Knoblauchgranulat (`genauZutaten`, tests/test-genau.mjs).
+- **Stattdessen genommen** (v106, Amy macht vieles ungefähr): An jeder
+  Zutat ⇄ – eintragen, was stattdessen drin ist („400 g Skyr“), dann
+  **Diesmal** (nur dieses Rezept), **Immer so** (in jedem Rezept, z. B.
+  Knoblauchgranulat – mit Umrechnung „1 Zehe ≈ ¼ TL, hier 1 TL“) oder
+  **Weggelassen**. Oben bei den Zutaten stehen dann die Nährwerte pro Box
+  damit und, wenn es sich lohnt, ein Tipp zum Ausgleichen (Eiweiß > 3 g
+  unter dem Ziel: so viel Skyr oder Magerquark dazu; > 40 kcal drüber:
+  weniger Öl/Butter/Sahne oder Reis/Nudeln). Ersatz ohne bekannte
+  Nährwerte rechnet wie das Original und steht dabei. In liste.json unter
+  `ersatz` und `immer`, für alle Handys (js/ersatz.js, tests/test-ersatz.mjs).
 - Ohne Waage oder mit Waage aus (40 Sekunden kein Wert): ein kleiner
   Hinweis, der Schritt ist wie immer von Hand abhakbar. Die App hört nur zu,
   solange ein Rezept offen ist.

@@ -256,7 +256,7 @@ export const UMZUG_NACHRICHT = 'Umzug der Sachen nach sachen.json';
 function listeNachtrag(roh, stand, bekannt, { ohneInventar = false } = {}) {
   const fehlt = (k) => roh && typeof roh === 'object' && !(k in roh);
   const mehr = {};
-  for (const k of ['amy', 'amyTags', 'wege', 'abteilungen', 'gleich', 'kochen', 'fehlt', 'bons', 'preisalarm', 'profil', 'gemeint', 'notizbuch', 'vertraeglich', 'wuensche', 'amyWerte', 'speisekammer', 'toepfe', 'topfZuletzt', 'gewogen']) if (fehlt(k) && Object.keys(bekannt?.[k] || {}).length) mehr[k] = bekannt[k];
+  for (const k of ['amy', 'amyTags', 'wege', 'abteilungen', 'gleich', 'kochen', 'fehlt', 'bons', 'preisalarm', 'profil', 'gemeint', 'notizbuch', 'vertraeglich', 'wuensche', 'amyWerte', 'speisekammer', 'toepfe', 'topfZuletzt', 'gewogen', 'ersatz', 'immer']) if (fehlt(k) && Object.keys(bekannt?.[k] || {}).length) mehr[k] = bekannt[k];
   if (fehlt('essensplan') && Object.keys(bekannt?.essensplan?.tage || {}).length) mehr.essensplan = bekannt.essensplan;
   if (fehlt('ungleich') && bekannt?.ungleich?.length) mehr.ungleich = bekannt.ungleich;
   if (fehlt('haushalt') && hatHaushalt(bekannt?.haushalt)) mehr.haushalt = bekannt.haushalt;

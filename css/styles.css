@@ -294,6 +294,7 @@ html[data-tab="einstellungen"] .kopf-einst{border-color:var(--accent);color:var(
 .sub-h{margin:20px 0 2px;font:600 12px/1.2 var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .ings{list-style:none;margin:0;padding:0}
 .ing{display:grid;grid-template-columns:24px minmax(0,1.35fr) minmax(0,1fr) 38px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.ing.mit-anders{grid-template-columns:24px minmax(0,1.35fr) minmax(0,1fr) 32px 38px;gap:6px 10px}
 .ing .zb{width:24px;height:24px;margin:0}
 .ing-name{display:block;font-weight:600;line-height:1.3}
 .ing-hint{display:block;margin-top:1px;font-size:12.5px;color:var(--muted)}
@@ -691,6 +692,19 @@ html[data-tab="amy"] .km-nav .km-los{border:0;background:var(--amy-verlauf);colo
 }
 
 /* Unter dem Portionsrechner: was die Waage gerade zeigt, und was sie gemessen hat (ansicht-rezepte.js) */
+/* Stattdessen genommen (ersatz.js): ⇄ an jeder Zutat, darunter was anders ist, oben die Werte damit */
+.ing-anders{min-width:32px;min-height:32px;border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer;border-radius:8px}
+.ing-anders:hover{color:var(--accent)}
+.ing-ersatz{grid-column:2 / -1;margin:0 0 2px;font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.ing-ersatz b{color:var(--ink);font-weight:600}
+.ing-ersatz .e-zeile.is-aus{text-decoration:line-through;opacity:.7}
+.ing-ersatz .linkbtn{min-height:28px;padding:0 0 0 6px;font-size:13px}
+.ersatz-form input{width:100%;margin-top:4px}
+.ersatz-knoepfe{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.ersatz-summe{margin:6px 0 10px;padding:10px 12px;border-radius:12px;background:var(--accent-soft);font-size:14px}
+.ersatz-summe p{margin:2px 0}
+.ersatz-summe .e-tipp{font-weight:600}
+.ersatz-summe .e-tipp.is-gut{font-weight:400}
 /* ⚖ genau: die Zutaten, die die Nährwerte bestimmen (gewogen.js genauZutaten) */
 .ing-genau{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);white-space:nowrap;vertical-align:1px}
 .genau-hinweis{margin:6px 0 10px;font-size:14px;color:var(--muted)}
