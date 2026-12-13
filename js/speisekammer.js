@@ -30,7 +30,7 @@ export const KAMMER_SCHLUESSEL = /^[A-Za-z0-9_.~:@+-]{1,120}$/;
 /** Ab so vielen Tagen meldet sich Frisches (Fleisch, Kühlregal, Obst und Gemüse) von selbst als „muss bald weg“. */
 export const FRISCH_TAGE = 4;
 /** Was nicht in die Speisekammer gehört, auch wenn es auf der Einkaufsliste steht. */
-const NICHT_ESSEN = new Set(['haushalt', 'amazon']);
+const NICHT_ESSEN = new Set(['haushalt']);
 
 const istObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const istZahl = (v) => typeof v === 'number' && Number.isFinite(v);

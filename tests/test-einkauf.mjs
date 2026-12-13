@@ -216,19 +216,6 @@ await page.fill('#l-mehr form[data-extra] input[name="q"]', '6');
 await page.selectOption('#l-mehr form[data-extra] select[name="u"]', 'Stk');
 await page.click('#l-mehr form[data-extra] button[type="submit"]');
 check(await bis(async () => (await page.locator('#list-body li', { has: page.locator(`[data-mehr="${banane}"]`) }).locator('.item-qty').innerText()).startsWith('6 Stk')), 'Bananen: 6 Stk.');
-// Amazon: ein eigener Bereich ganz unten, immer da – mit eigenem Feld, oder „Amazon: …“ im Feld oben
-const amazon = page.locator('#list-body section[data-bereich="amazon"]');
-check(await amazon.count() === 1 && (await page.locator('#list-body section.grp').last().getAttribute('data-bereich')) === 'amazon', 'Der Bereich „Amazon“ steht ganz unten, auch leer');
-await page.fill('#amazon-input', 'Ladekabel USB-C');
-await page.press('#amazon-input', 'Enter');
-check(await bis(async () => (await amazon.locator('.item-name').allInnerTexts()).join() === 'Ladekabel USB-C') && (await page.inputValue('#amazon-input')) === '', 'Im Amazon-Feld eingetragen: steht unter Amazon, das Feld ist wieder leer');
-await page.fill('#add-input', 'Amazon: Druckerpapier');
-await page.press('#add-input', 'Enter');
-check(await bis(async () => (await amazon.locator('.item-name').allInnerTexts()).sort().join() === 'Druckerpapier,Ladekabel USB-C'), '„Amazon: Druckerpapier“ im Feld oben: auch unter Amazon, ohne „Amazon:“ im Namen');
-check(await page.locator('#list-body section:not([data-bereich="amazon"]) .item-name', { hasText: 'Druckerpapier' }).count() === 0, 'und nirgends sonst');
-const kabel = await amazon.locator('[data-check]').first().getAttribute('data-check');
-await amazon.locator(`[data-check="${kabel}"]`).click();
-check(await bis(async () => (await amazon.locator('.item-name').count()) === 1), 'Bestellt (abgehakt): raus aus dem Amazon-Bereich');
 // „Für“: nur Rezepte, für die noch etwas offen ist – ganz eingekauft, steht es nicht mehr oben
 await page.click('.tab[data-tab="rezepte"]');
 if (await page.locator('#detail:not([hidden]) [data-act="zurueck"]').count()) await page.click('#detail [data-act="zurueck"]');
