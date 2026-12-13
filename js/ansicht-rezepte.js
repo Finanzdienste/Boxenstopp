@@ -32,6 +32,7 @@ import { istEigen } from './profil.js';
 import { resteRezeptZeichnen } from './ansicht-reste.js';
 import { waageAnfordern, waageFreigeben, waageBeobachten, waageStand } from './waage.js';
 import { wiegeplan, naehrwerteGewogen, boxenNaehrwerte } from './wiegen.js';
+import { opGewogen, opGewogenWeg, genauZutaten } from './gewogen.js';
 import { opTopf, opTopfWeg, opTopfGewogen, topfZuGewicht, toepfeSortiert, neueTopfId } from './toepfe.js';
 
 const TOPF = 'boxenstopp.topf.v1';
@@ -377,14 +378,19 @@ export function abschnittGeklappt(el) {
 /** Was Amy verträgt, fürs offene Rezept (detailHTML) – für die Zeichen an den Zutaten. */
 let vtRezept = { nicht: [], wenig: [], geht: [] };
 
+/** Die Zutaten des offenen Rezepts, die die Nährwerte bestimmen (gewogen.js genauZutaten) – „⚖ genau“. */
+let genau = new Set();
+
 function zutatZeile(z, i) {
   const vt = vtZeichen(vtStufe(vtRezept, { k: z.k, name: z.n }));
-  return `<li class="ing">${zutatImg(z.k, { name: z.n, cat: z.art === 'gewuerz' ? 'gewuerz' : '', katalog: app.katalog, groesse: 24 })}<div><span class="ing-name">${esc(z.n)}${vt}</span>${z.h ? `<span class="ing-hint">${esc(z.h)}</span>` : ''}</div><span class="ing-amt">${esc(z.a)}</span><button type="button" class="tog" data-tog="${i}" aria-pressed="false" aria-label="${esc(z.n)} auf die Einkaufsliste setzen">${ic('plus', 'i-plus')}${ic('check', 'i-check')}</button></li>`;
+  const gn = z.k && genau.has(z.k) ? ' <span class="ing-genau" title="Bestimmt die Nährwerte – abwiegen">⚖ genau</span>' : '';
+  return `<li class="ing${gn ? ' is-genau' : ''}">${zutatImg(z.k, { name: z.n, cat: z.art === 'gewuerz' ? 'gewuerz' : '', katalog: app.katalog, groesse: 24 })}<div><span class="ing-name">${esc(z.n)}${vt}${gn}</span>${z.h ? `<span class="ing-hint">${esc(z.h)}</span>` : ''}</div><span class="ing-amt">${esc(z.a)}</span><button type="button" class="tog" data-tog="${i}" aria-pressed="false" aria-label="${esc(z.n)} auf die Einkaufsliste setzen">${ic('plus', 'i-plus')}${ic('check', 'i-check')}</button></li>`;
 }
 
 function detailHTML(r) {
   zeilen = zeilenVon(r);
   vtRezept = pruefeFest(r);
+  genau = genauZutaten(r);
   const gruppe = (art, titel) => {
     const idx = zeilen.map((z, i) => [z, i]).filter(([z]) => z.art === art);
     return idx.length ? `<h3 class="sub-h">${titel}</h3><ul class="ings">${idx.map(([z, i]) => zutatZeile(z, i)).join('')}</ul>` : '';
@@ -421,6 +427,7 @@ ${bereich('notizen', `<h3 id="h-notizen" class="sub-h">Notizen <small>${istEigen
 
 ${bereich('zutaten', `<h2 id="h-ing">Zutaten <small>für ${boxen(r)} Boxen</small></h2>`, `
   <p class="sec-lead">Mit + setzt du einzelne Zutaten auf die Liste, mit ✓ nimmst du sie wieder runter.</p>
+  ${genau.size ? '<p class="genau-hinweis"><b>⚖ genau</b> bestimmt die Nährwerte – das abwiegen. Alles andere geht nach Gefühl, auch Ersatz wie Knoblauchgranulat statt Zehen oder mehr vom einen Gemüse statt des anderen.</p>' : ''}
   ${ko.gesamt > 0 ? `<p class="kosten" id="d-kosten">Kostet ≈ <b>${esc(euro(ko.gesamt))}</b> für ${boxen(r)} Boxen, also ≈ ${esc(euro(ko.box))} pro Box${ko.luecken ? ` – mindestens, ${ko.luecken} Zutat${ko.luecken > 1 ? 'en' : ''} ohne Richtpreis` : ''}. <small>Richtpreise Discounter, ${esc(app.preiseStand || 'Stand unbekannt')}; verwendete Mengen, nicht ganze Packungen.</small></p>` : ''}
   ${gruppe('einkauf', 'Einkaufen')}
   <div class="reste" id="d-reste" hidden></div>
@@ -709,20 +716,22 @@ function topfStand() {
   return { leer: parseFloat($('#pot-empty')?.value), voll, n: r ? boxen(r) : 8 };
 }
 
-const gewogenAlle = () => { const x = lese(GEWOGEN, {}); return x && typeof x === 'object' ? x : {}; };
-export const gewogenVon = (rid) => gewogenAlle()[rid] || null;
-/** Die Waage hat gemessen: je Rezept die Gramm je Zutat und die Boxen – nur auf diesem Gerät. */
-function gewogenMerken(rid, { zutaten = null, boxen: bx = null, neu = false } = {}) {
-  const alle = gewogenAlle();
-  const alt = alle[rid] || { zutaten: {}, boxen: [] };
-  // Ein neuer Durchgang (der Topf wird leer gewogen): Die Boxen vom letzten Mal gelten nicht mehr
-  alle[rid] = { zutaten: { ...(alt.zutaten || {}), ...(zutaten || {}) }, boxen: bx || (neu ? [] : alt.boxen || []), at: heute() };
-  // Höchstens die letzten 30 Rezepte
-  const keys = Object.keys(alle);
-  if (keys.length > 30) for (const k of keys.sort((a, b) => String(alle[a].at || '').localeCompare(String(alle[b].at || ''))).slice(0, keys.length - 30)) delete alle[k];
-  schreibe(GEWOGEN, alle);
+// Bis v104 nur auf dem Handy, das gewogen hat – seit v105 in der Liste (gewogen.js); das Alte zieht beim Öffnen um
+const gewogenLokal = () => { const x = lese(GEWOGEN, {}); return x && typeof x === 'object' ? x : {}; };
+export const gewogenVon = (rid) => app.stand.gewogen?.[rid] || null;
+function gewogenUmziehen(rid) {
+  const lokal = gewogenLokal();
+  const alt = lokal[rid];
+  if (!alt) return;
+  if (!app.stand.gewogen?.[rid]) app.aendern(opGewogen(rid, { zutaten: alt.zutaten || {}, boxen: alt.boxen || [] }, app.name(), alt.at ? `${alt.at}T00:00:00.000Z` : ''));
+  delete lokal[rid];
+  schreibe(GEWOGEN, lokal);
 }
-export function gewogenLoeschen(rid) { const alle = gewogenAlle(); delete alle[rid]; schreibe(GEWOGEN, alle); }
+/** Die Waage hat gemessen: je Rezept die Gramm je Zutat und die Boxen – für die ganze Liste. */
+function gewogenMerken(rid, mehr = {}) {
+  app.aendern(opGewogen(rid, mehr, app.name()));
+}
+export function gewogenLoeschen(rid) { app.aendern(opGewogenWeg(rid)); }
 
 /** Was die Waage beim Kochmodus gemessen hat (kochmodus.js gewogen): in den Rechner und merken. */
 function gewogenEintragen(i, plan, erg) {
@@ -768,7 +777,7 @@ function gewogenZeichnen() {
     const je = boxenNaehrwerte(gesamt, bx);
     teile.push(`<p><b>Boxen:</b> ${je.map((b, k) => `<span class="gewogen-box">${k + 1}: ${nfi(b.g)} g <small>≈ ${nfi(b.kcal)} kcal</small></span>`).join(' ')}</p>`);
   }
-  teile.push(`<p class="fine">Von der Waage, ${gw.at ? esc(tagKurz(gw.at)) : 'heute'} – nur auf diesem Gerät. <button type="button" class="linkbtn" data-act="gewogen-weg">Vergessen</button></p>`);
+  teile.push(`<p class="fine">Von der Waage, ${gw.at ? esc(tagKurz(String(gw.at).slice(0, 10))) : 'heute'}${gw.by ? ` (${esc(gw.by)})` : ''} – auf allen Handys der Liste. <button type="button" class="linkbtn" data-act="gewogen-weg">Vergessen</button></p>`);
   el.innerHTML = teile.join('');
   el.hidden = false;
 }
@@ -812,6 +821,7 @@ export function oeffneRezept(rid, { still = false } = {}) {
   const wach = $('#wake');
   if (wach && 'wakeLock' in navigator) { wach.hidden = false; wach.setAttribute('aria-checked', String(!!wachSperre)); }
   // Das letzte Leergewicht: aus der Liste (gewogen auf irgendeinem Handy), sonst von diesem Gerät
+  gewogenUmziehen(rid);
   const leerFeld = $('#pot-empty');
   const zuletzt = app.stand.topfZuletzt || {};
   const topf = lese(TOPF, '');

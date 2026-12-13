@@ -182,7 +182,7 @@ await senden(381, 1700);
 check(await bis(async () => /\+11 g zu viel/.test(await wg.innerText()) && (await p.locator('#km-waage [data-km="so"]').count()) === 1), '81 g: „+11 g zu viel“ und „Nehmen wir so“');
 await p.click('#km-waage [data-km="so"]');
 check(await bis(async () => (await p.locator('.km-punkte button.f').count()) === 2 && !(await titel()).includes(`Schritt ${iTm + 1} von`)), '„Nehmen wir so“: abgehakt, weiter');
-check(await p.evaluate(() => JSON.parse(localStorage.getItem('boxenstopp.gewogen.v1'))?.chili?.zutaten?.tomatenmark === 81), 'gemerkt: 81 g Tomatenmark');
+check(await bis(() => p.evaluate(() => JSON.parse(localStorage.getItem('boxenstopp.liste.lokal.v1'))?.gewogen?.chili?.zutaten?.tomatenmark === 81)), 'gemerkt: 81 g Tomatenmark – in der Liste (gewogen), nicht nur im Handy');
 
 // Topf leer, mit Essen, Box für Box
 await p.click(`#kochmodus .km-punkte [data-km-zu="${nr(/leer wiegen/)}"]`);

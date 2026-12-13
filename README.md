@@ -339,8 +339,16 @@ entscheidet `js/wiegen.js` (ohne DOM):
   bekommt den Rest, bis der Topf leer ist) oder mit der Box auf der Waage
   (zählt hoch, Box runter → die nächste). Unter dem Rechner im Rezept: was
   die Waage gerade zeigt („Als Gefäß leer“), und **Gewogen** – die echten
-  Gramm je Zutat, daraus die Nährwerte pro Box, und je Box ihr Anteil
-  (`boxenstopp.gewogen.v1`, nur dieses Gerät).
+  Gramm je Zutat, daraus die Nährwerte pro Box, und je Box ihr Anteil.
+  Seit v105 in liste.json unter `gewogen` (js/gewogen.js), also auf allen
+  Handys der Liste, mit wer gewogen hat (Tobi: „dass meine Nährstoffziele
+  trotzdem eingehalten werden“, wenn Amy kocht); was vorher nur in
+  `boxenstopp.gewogen.v1` eines Handys lag, zieht beim Öffnen des Rezepts um.
+- **⚖ genau** (v105): An den Zutaten, die mindestens 15 % der Kalorien,
+  des Eiweißes, der Kohlenhydrate oder des Fetts bringen (meist 3–5:
+  Fleisch, Reis/Nudeln, Sahne, Butter, Käse – nie Gewürze oder Knoblauch),
+  steht „⚖ genau“: die abwiegen, der Rest geht nach Gefühl, auch Ersatz wie
+  Knoblauchgranulat (`genauZutaten`, tests/test-genau.mjs).
 - Ohne Waage oder mit Waage aus (40 Sekunden kein Wert): ein kleiner
   Hinweis, der Schritt ist wie immer von Hand abhakbar. Die App hört nur zu,
   solange ein Rezept offen ist.

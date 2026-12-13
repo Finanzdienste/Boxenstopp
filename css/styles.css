@@ -691,6 +691,10 @@ html[data-tab="amy"] .km-nav .km-los{border:0;background:var(--amy-verlauf);colo
 }
 
 /* Unter dem Portionsrechner: was die Waage gerade zeigt, und was sie gemessen hat (ansicht-rezepte.js) */
+/* ⚖ genau: die Zutaten, die die Nährwerte bestimmen (gewogen.js genauZutaten) */
+.ing-genau{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);white-space:nowrap;vertical-align:1px}
+.genau-hinweis{margin:6px 0 10px;font-size:14px;color:var(--muted)}
+.genau-hinweis b{color:var(--accent)}
 /* Eure Töpfe: antippen statt wiegen (toepfe.js) */
 .toepfe{margin-top:10px}
 .topf-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px}

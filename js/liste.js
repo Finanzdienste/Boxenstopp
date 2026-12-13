@@ -31,6 +31,7 @@
  *     speisekammer: { <Schlüssel>: { k, name, cat, q, u, bald, at, geaendert, by } },   was zu Hause da ist (speisekammer.js)
  *     toepfe:    { <t-…>: { id, name, g, at, by } },   eure Töpfe mit Leergewicht (toepfe.js)
  *     topfZuletzt: { leer: { g, at, by }, voll: { g, rid, at, by } },   was die Waage zuletzt gezeigt hat (toepfe.js)
+ *     gewogen:   { <rid>: { zutaten: { <k>: g }, boxen: [g…], at, by } },   was die Waage beim Kochen gemessen hat (gewogen.js)
  *     urlaub:    null | { an: true, seit, by, items, speisekammer }   im Urlaub: die Liste und die Speisekammer von zu Hause, beiseitegelegt (opUrlaub)
  *     inventar:  { listen: { <sl-…>: … }, dinge: { <sd-…>: … } } }   Sachen in eigenen Listen (inventar.js) – nur in der eigenen Liste
  *                eines Gasts; Amys Sachen liegen seit v83 in sachen.json (sachen.js), was hier noch steht, zieht dorthin um
@@ -101,9 +102,10 @@ import { vertraeglichBereinigen, vertraeglichAnwenden, vertraeglichZusammen } fr
 import { wuenscheBereinigen, wuenscheAnwenden, wuenscheZusammen } from './wuensche.js';
 import { speisekammerBereinigen, kammerAnwenden, kammerZusammen } from './speisekammer.js';
 import { toepfeBereinigen, topfAnwenden, toepfeZusammen, zuletztBereinigen, gewogenAnwenden } from './toepfe.js';
+import { gewogenBereinigen, gewogenAnwenden as waageAnwenden, gewogenZusammen } from './gewogen.js';
 
 export const leerHaushalt = () => ({ sachen: {}, plaene: {}, stand: {}, todoApp: '', todoWunsch: {}, todoAn: {}, todoZiel: {} });
-export const leer = () => ({ version: 1, rev: 0, items: {}, cooked: {}, bewertung: {}, ki: {}, notizen: {}, gepinnt: {}, angebote: { stand: '', von: null, eintraege: [] }, amy: {}, amyTags: {}, wege: {}, abteilungen: {}, gleich: {}, ungleich: [], kochen: {}, fehlt: {}, bons: {}, preisalarm: {}, haushalt: leerHaushalt(), leute: {}, profil: {}, gemeint: {}, notizbuch: {}, essensplan: { tage: {} }, vertraeglich: {}, wuensche: {}, amyWerte: {}, inventar: leerInventar(), speisekammer: {}, toepfe: {}, topfZuletzt: {}, urlaub: null });
+export const leer = () => ({ version: 1, rev: 0, items: {}, cooked: {}, bewertung: {}, ki: {}, notizen: {}, gepinnt: {}, angebote: { stand: '', von: null, eintraege: [] }, amy: {}, amyTags: {}, wege: {}, abteilungen: {}, gleich: {}, ungleich: [], kochen: {}, fehlt: {}, bons: {}, preisalarm: {}, haushalt: leerHaushalt(), leute: {}, profil: {}, gemeint: {}, notizbuch: {}, essensplan: { tage: {} }, vertraeglich: {}, wuensche: {}, amyWerte: {}, inventar: leerInventar(), speisekammer: {}, toepfe: {}, topfZuletzt: {}, gewogen: {}, urlaub: null });
 const MAX_KOCHEN = 6;
 const MAX_BONS_JE = 5;
 const MAX_BONS = 200;
@@ -545,6 +547,7 @@ export function bereinigen(roh) {
   s.speisekammer = speisekammerBereinigen(roh.speisekammer);
   s.toepfe = toepfeBereinigen(roh.toepfe);
   s.topfZuletzt = zuletztBereinigen(roh.topfZuletzt);
+  s.gewogen = gewogenBereinigen(roh.gewogen);
   s.urlaub = urlaubBereinigen(roh.urlaub);
   return s;
 }
@@ -858,7 +861,7 @@ export const opUrlaub = (an, by, at = jetzt()) => ({ typ: 'urlaub', an: !!an, by
  * Einträge und behaltene KI-Rezepte von einem anderen Stand dazunehmen, ohne
  * Vorhandenes zu überschreiben – dazu, was sonst noch fehlt:
  * mehr = { amy, amyTags, wege, abteilungen, gleich, ungleich, kochen, fehlt, bons, preisalarm,
- * haushalt, leute, profil, gemeint, notizbuch, essensplan, vertraeglich, wuensche, amyWerte, inventar, speisekammer, toepfe, topfZuletzt }.
+ * haushalt, leute, profil, gemeint, notizbuch, essensplan, vertraeglich, wuensche, amyWerte, inventar, speisekammer, toepfe, topfZuletzt, gewogen }.
  */
 export const opZusammen = (items, ki = {}, mehr = {}) => ({
   typ: 'zusammen', items: klon(items), ki: klon(ki || {}),
@@ -866,7 +869,7 @@ export const opZusammen = (items, ki = {}, mehr = {}) => ({
   fehlt: klon(mehr.fehlt || {}), bons: klon(mehr.bons || {}), preisalarm: klon(mehr.preisalarm || {}), haushalt: klon(mehr.haushalt || {}), leute: klon(mehr.leute || {}), profil: klon(mehr.profil || {}),
   gemeint: klon(mehr.gemeint || {}), notizbuch: klon(mehr.notizbuch || {}), essensplan: klon(mehr.essensplan || {}), vertraeglich: klon(mehr.vertraeglich || {}), wuensche: klon(mehr.wuensche || {}),
   amyWerte: klon(mehr.amyWerte || {}), inventar: klon(mehr.inventar || {}), speisekammer: klon(mehr.speisekammer || {}),
-  ...(mehr.toepfe ? { toepfe: klon(mehr.toepfe) } : {}), ...(mehr.topfZuletzt ? { topfZuletzt: klon(mehr.topfZuletzt) } : {}),
+  ...(mehr.toepfe ? { toepfe: klon(mehr.toepfe) } : {}), ...(mehr.topfZuletzt ? { topfZuletzt: klon(mehr.topfZuletzt) } : {}), ...(mehr.gewogen ? { gewogen: klon(mehr.gewogen) } : {}),
   ...(mehr.urlaub ? { urlaub: klon(mehr.urlaub) } : {}),
 });
 /**
@@ -1299,6 +1302,7 @@ function aendere(s, op) {
       if (istObj(op.wuensche)) wuenscheZusammen(s, op.wuensche);
       if (istObj(op.speisekammer)) kammerZusammen(s, op.speisekammer);
       if (istObj(op.toepfe)) toepfeZusammen(s, op.toepfe);
+      if (istObj(op.gewogen)) gewogenZusammen(s, op.gewogen);
       if (istObj(op.topfZuletzt)) for (const [art, m] of Object.entries(zuletztBereinigen(op.topfZuletzt))) gewogenAnwenden(s, { ...m, art });
       // Eine ältere Fassung hat den Urlaub weggelassen: was dieses Handy davon kannte, kommt zurück
       if (istObj(op.urlaub) && !s.urlaub) s.urlaub = urlaubBereinigen(op.urlaub);
@@ -1527,6 +1531,7 @@ function aendere(s, op) {
     }
     case 'topf': case 'topfWeg': topfAnwenden(s, op); return;
     case 'topfGewogen': gewogenAnwenden(s, op); return;
+    case 'gewogen': case 'gewogenWeg': waageAnwenden(s, op); return;
     case 'gemeintWeg':
       if (istObj(s.gemeint)) delete s.gemeint[op.von];
       return;
