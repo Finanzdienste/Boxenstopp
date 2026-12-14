@@ -71,6 +71,7 @@ export const KARTE_SCHEMA = {
 const zahl1 = (x) => String(Math.round(x * 10) / 10).replace('.', ',');
 const REGEL_ENTHAELT = '- enthaelt: fisch (auch Meeresfrüchte, Hering, Sardellen, Fischsauce), putenhack – wenn es drin ist oder sehr wahrscheinlich drin ist. Schwein und Hüttenkäse sind kein Problem. Das Gericht bleibt trotzdem in der Liste.';
 // Tobi, 1.12.2026: „Ich will nie was an der Bestellung ändern. Extrawünsche wie doppelt Hähnchen gibt’s bei mir nicht.“
+// Tobi, 14.12.2026: Zusätze, die die Karte selbst anbietet („Hähnchen extra“ zum Salat), sind so gedacht – die zählen als Wahl.
 const REGEL_TIPP = '- Bewertet wird jedes Gericht genau so, wie es auf der Karte steht. Schlag nie vor, an der Bestellung etwas zu ändern – nichts extra oder doppelt, nichts weglassen, keine halbe Portion, keine Sauce extra, keine andere Beilage.';
 const zielSatz = (ziel) => `${Math.round(ziel.kcal)} kcal, ${zahl1(ziel.p)} g Protein, ${zahl1(ziel.kh)} g Kohlenhydrate, ${zahl1(ziel.f)} g Fett`;
 
@@ -83,6 +84,7 @@ So geht es:
 - Jedes Gericht, das man essen kann: Hauptgänge, Salate, Suppen, Vorspeisen, Snacks, Beilagen, Desserts. Keine Getränke. Gibt es ein Gericht mit wählbaren Toppings (Salat mit Hähnchen oder mit Falafel), wird jede Variante ein eigener Eintrag.
 - Die Werte gelten für die ganze Portion, so wie sie im Restaurant auf den Tisch kommt – mit allem, was laut Karte dazugehört (Beilage, Sauce, Dressing, Brot). Restaurants kochen mit mehr Fett als zu Hause: Butter im Püree und in den Spätzle, Öl in der Pfanne, Paniertes und Frittiertes saugt Fett. Lieber realistisch als schöngerechnet.
 - Lässt die Karte selbst zwischen Beilagen wählen, wird jede Wahl ein eigener Eintrag (wie bei den Toppings).
+- Bietet die Karte selbst Zusätze zu bestimmten Gerichten an (z. B. „Level up your protein: Grilled Chicken +2,90 €“ bei den Salaten), ist das eine Wahl auf der Karte und kein Extrawunsch: Gericht mit jedem Zusatz wird ein eigener Eintrag, mit dem Aufpreis im Preis.
 - sicher: gut, wenn die Karte Mengen nennt oder es ein Standardgericht ist; mittel normalerweise; grob, wenn man wenig weiß.
 ${REGEL_ENTHAELT}
 ${REGEL_TIPP}

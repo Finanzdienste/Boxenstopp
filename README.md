@@ -1548,7 +1548,9 @@ schätzt je Portion kcal, Protein, KH und Fett, so wie sie im Restaurant kommt
 (mit Beilage und Sauce, Restaurantfett ehrlich mitgerechnet) – bewertet wird
 jedes Gericht genau so, wie es auf der Karte steht: Seit v102 gibt es keinen
 Tipp zum Bestellen mehr (Tobi: „Ich will nie was an der Bestellung ändern“);
-bietet die Karte selbst eine Wahl, ist jede Wahl ein eigener Eintrag. Was am nächsten
+bietet die Karte selbst eine Wahl, ist jede Wahl ein eigener Eintrag – auch
+Zusätze, die die Karte zu einem Gericht anbietet („Level up your protein:
+Grilled Chicken +2,90 €“ beim Salat, seit v108). Was am nächsten
 am Ziel pro Box liegt, rechnet die App (`js/speisekarte.js`, dieselbe
 Abweichung wie beim Anpassen) – oben das Gericht, darunter die nächsten zwei,
 dann alle; Desserts und Beilagen nie oben, Fisch und Putenhack für sich

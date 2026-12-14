@@ -155,7 +155,10 @@ doppelt Hähnchen gibt’s bei mir nicht.“ Bei Empfehlungen für Restaurant,
 Kantine, Imbiss oder Bahnhof (im Chat wie in der App-Speisekarte) nur
 Gerichte so, wie sie auf der Karte stehen – nichts extra oder doppelt, nichts
 weglassen, keine halbe Portion, keine Sauce extra, keine andere Beilage.
-Bietet die Karte selbst eine Wahl (Beilage, Topping), darf man sie nennen.
+Bietet die Karte selbst eine Wahl (Beilage, Topping), darf man sie nennen –
+auch Zusätze, die die Karte zu einem Gericht anbietet (Tobi, 14.12.2026, zu
+„Level up your protein: Grilled Chicken +2,90 €“ bei den Salaten: „Das ist
+doch so gedacht“). Nicht erlaubt bleibt, was man selbst dazuerfindet.
 
 ## Rezepte
 - 8 Boxen, ordentlich gewürzt, Mengen in handelsüblichen Packungsgrößen.
