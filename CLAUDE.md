@@ -158,7 +158,10 @@ weglassen, keine halbe Portion, keine Sauce extra, keine andere Beilage.
 Bietet die Karte selbst eine Wahl (Beilage, Topping), darf man sie nennen –
 auch Zusätze, die die Karte zu einem Gericht anbietet (Tobi, 14.12.2026, zu
 „Level up your protein: Grilled Chicken +2,90 €“ bei den Salaten: „Das ist
-doch so gedacht“). Nicht erlaubt bleibt, was man selbst dazuerfindet.
+doch so gedacht“). Einen solchen Zusatz darf man auch zweimal nehmen, wenn
+es das Beste ist (Tobi, 14.12.2026: „Ich kann auch 2x 100g bestellen oder so
+wenn dus für optimal hälst“) – das ist dann eine eigene Variante in der
+Rangliste. Nicht erlaubt bleibt, was man selbst dazuerfindet.
 - **Nicht zu fleischig** (Tobi, 14.12.2026: „Ich mags nicht wenn mehr als 50%
   des Volumens Fleisch sind“): höchstens die Hälfte auf dem Teller ist
   Fleisch – also kein Steak, kein halbes Hähnchen und kein Fleischspieß als
