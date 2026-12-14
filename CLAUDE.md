@@ -159,6 +159,18 @@ Bietet die Karte selbst eine Wahl (Beilage, Topping), darf man sie nennen –
 auch Zusätze, die die Karte zu einem Gericht anbietet (Tobi, 14.12.2026, zu
 „Level up your protein: Grilled Chicken +2,90 €“ bei den Salaten: „Das ist
 doch so gedacht“). Nicht erlaubt bleibt, was man selbst dazuerfindet.
+- **Nicht zu fleischig** (Tobi, 14.12.2026: „Ich mags nicht wenn mehr als 50%
+  des Volumens Fleisch sind“): höchstens die Hälfte auf dem Teller ist
+  Fleisch – also kein Steak, kein halbes Hähnchen und kein Fleischspieß als
+  Empfehlung.
+- **Ranglisten** (Tobi, 14.12.2026: „Ich brauch keinen Tipp. Wenn Sättigung
+  ein relevantes Kriterium ist dann soll das ja einfach bei der Rangfolge
+  berücksichtigt werden“): eine Liste, Platz 1 ist die Empfehlung – kein
+  „Mein Tipp“ daneben. Kalorien, Eiweiß und Sättigung stecken alle in der
+  Rangfolge. Erst alle Gerichte der Karte durchrechnen (Zutat für Zutat
+  schätzen), dann nach einer festen Regel sortieren und die Regel in einem
+  Satz nennen – nicht nach Gefühl, und danach keine einzelnen Plätze
+  umschieben.
 
 ## Rezepte
 - 8 Boxen, ordentlich gewürzt, Mengen in handelsüblichen Packungsgrößen.
