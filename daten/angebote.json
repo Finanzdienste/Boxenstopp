@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-14T01:05:17.375Z",
+ "stand": "2026-12-14T21:09:31.877Z",
  "woche": "2026-51",
  "gesperrt": [
   "Rewe",
@@ -9,20 +9,20 @@
   {
    "laden": "Aldi",
    "ok": true,
-   "anzahl": 254,
-   "hinweis": "Aldi Nord, bundesweit, mit Vorschau auf nächste Woche (119)",
-   "stand": "2026-12-14T01:04:32.263Z"
+   "anzahl": 256,
+   "hinweis": "Aldi Nord, bundesweit, mit Vorschau auf nächste Woche (122)",
+   "stand": "2026-12-14T21:08:45.359Z"
   },
   {
    "laden": "Lidl",
    "ok": true,
    "anzahl": 68,
    "hinweis": "aus dem Aktionsprospekt gelesen (14.12.–19.12.), Lesefehler möglich",
-   "stand": "2026-12-14T01:05:10.724Z",
+   "stand": "2026-12-14T21:09:25.886Z",
    "modell": "claude-opus-5-5",
    "prospekte": [
     {
-     "id": "aktionsprospekt-14-12-2026-19-12-2026-96b48e",
+     "id": "aktionsprospekt-14-12-2026-19-12-2026-c6980b",
      "von": "2026-12-14",
      "bis": "2026-12-19",
      "seiten": 32,
@@ -36,14 +36,14 @@
    "ok": true,
    "anzahl": 257,
    "hinweis": "bundesweite Angebote, regional kann es abweichen; nächste Woche 9",
-   "stand": "2026-12-14T01:05:12.948Z"
+   "stand": "2026-12-14T21:09:27.435Z"
   },
   {
    "laden": "Penny",
    "ok": true,
    "anzahl": 52,
    "hinweis": "KW 51, bundesweit",
-   "stand": "2026-12-14T01:05:17.356Z"
+   "stand": "2026-12-14T21:09:31.847Z"
   }
  ],
  "angebote": [
@@ -280,8 +280,8 @@
    "laden": "Aldi",
    "name": "Heinz Tomato-Ketchup",
    "preis": 2.99,
-   "menge": 1168,
-   "einheit": "ml",
+   "menge": 1.17,
+   "einheit": "l",
    "bis": "2026-12-26",
    "von": "2026-12-21",
    "k": "ketchup",
@@ -996,9 +996,9 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4063367400919_DE_V_0825-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
-   "id": "a-10mx5fd",
+   "id": "a-0hlef07",
    "laden": "Lidl",
-   "name": "Bärenmarke Haltbare Milch",
+   "name": "Bärenmarke Haltbare Milch 1,5/3,5 %",
    "preis": 0.79,
    "menge": 1,
    "einheit": "l",
@@ -1095,9 +1095,9 @@
    "k": "haehnchenbrust"
   },
   {
-   "id": "a-0zqapzc",
+   "id": "a-1tmwu4k",
    "laden": "Lidl",
-   "name": "Metzgerfrisch Frische Puten-Ministeaks",
+   "name": "Metzgerfrisch Frische Puten-Ministeaks XXL",
    "preis": 6.99,
    "menge": 800,
    "einheit": "g",
@@ -1150,9 +1150,9 @@
    "k": "frischkaese"
   },
   {
-   "id": "a-1ar7exx",
+   "id": "a-0e9t51d",
    "laden": "Lidl",
-   "name": "Milbona Haltbare Schlagsahne",
+   "name": "Milbona Haltbare Schlagsahne 30 %",
    "preis": 0.89,
    "menge": 200,
    "einheit": "g",
@@ -1176,16 +1176,16 @@
    "laden": "Lidl",
    "name": "Patros Hirtenkäse",
    "preis": 3.29,
-   "menge": 150,
+   "menge": 180,
    "einheit": "g",
    "bis": "2026-12-19",
    "von": "2026-12-14",
    "k": "feta"
   },
   {
-   "id": "a-1a0ehaq",
+   "id": "a-1iuf948",
    "laden": "Lidl",
-   "name": "Philadelphia",
+   "name": "Philadelphia Frischkäse",
    "preis": 0.85,
    "menge": 175,
    "einheit": "g",
@@ -1257,7 +1257,7 @@
    "einheit": "g",
    "bis": "2026-12-19",
    "von": "2026-12-14",
-   "k": "tomaten"
+   "k": "kirschtomaten"
   },
   {
    "id": "a-15xtrg0",
@@ -1269,17 +1269,6 @@
    "bis": "2026-12-19",
    "von": "2026-12-14",
    "k": "erdnuesse"
-  },
-  {
-   "id": "a-1gk69t2",
-   "laden": "Lidl",
-   "name": "Vita D'or Reines Rapsöl",
-   "preis": 1.69,
-   "menge": 1,
-   "einheit": "l",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": "oel"
   },
   {
    "id": "a-0bdvu60",
@@ -1411,7 +1400,7 @@
    "bis": "2026-12-19",
    "von": "2026-12-14",
    "k": "mandeln",
-   "bild": "https://cdn.penny.de/dam/jcr:8dc0596e-2a3a-4284-adeb-ab6fa1eaf0bc/47967940.png?impolicy=penny&imwidth=120"
+   "bild": "https://cdn.penny.de/.resources/penny/webresources/media/placeholders/placeholder-square.png?impolicy=penny&imwidth=120"
   },
   {
    "id": "a-1ciwmvl",
@@ -2434,6 +2423,18 @@
    "bild": "https://s7g10.scene7.com/is/image/aldinord/1026657_51_2026_gourmet_stern_broetchen_315_g_2_on_comp?wid=200&hei=200"
   },
   {
+   "id": "a-1kiixdf",
+   "laden": "Aldi",
+   "name": "Gourmet Finest Cuisine Tiramisu / Tartufo",
+   "preis": 0.99,
+   "menge": 90,
+   "einheit": "g",
+   "bis": "2026-12-26",
+   "von": "2026-12-21",
+   "k": "",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/1022996_52_2026_gourmet_tiramisu_u_tartufo_mix_90g_2_on_comp?wid=200&hei=200"
+  },
+  {
    "id": "a-109w1ua",
    "laden": "Aldi",
    "name": "Gourmet Finest Cuisine Wild-Leberwurst",
@@ -3356,6 +3357,30 @@
    "von": "2026-12-14",
    "k": "",
    "bild": "https://s7g10.scene7.com/is/image/aldinord/1043650_51_2026_chardonnay_sparkling_15_l_3_on?wid=200&hei=200"
+  },
+  {
+   "id": "a-1261qn3",
+   "laden": "Aldi",
+   "name": "Raclette-Platte vom Rind",
+   "preis": 6.79,
+   "menge": 400,
+   "einheit": "g",
+   "bis": "2026-12-26",
+   "von": "2026-12-21",
+   "k": "",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/1034904_53_2026_rindraclette_ps_on_301126_160031?wid=200&hei=200"
+  },
+  {
+   "id": "a-1dtu0b5",
+   "laden": "Aldi",
+   "name": "Raclette-Platte vom Schwein",
+   "preis": 3.69,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2026-12-26",
+   "von": "2026-12-21",
+   "k": "",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/1034902_52_2026_schweinracletteplatte_fs_on?wid=200&hei=200"
   },
   {
    "id": "a-1ihhie7",
@@ -5766,9 +5791,9 @@
    "k": ""
   },
   {
-   "id": "a-0x3svoe",
+   "id": "a-13s0i6c",
    "laden": "Lidl",
-   "name": "Brombeeren/Himbeeren/Heidelbeeren, 3 für 5 € (je 125 g)",
+   "name": "Brombeeren, 3 Packungen à 125 g (Mix & Match)",
    "preis": 5,
    "menge": 375,
    "einheit": "g",
@@ -5810,9 +5835,9 @@
    "k": ""
   },
   {
-   "id": "a-0za4kqi",
+   "id": "a-1cf0hlf",
    "laden": "Lidl",
-   "name": "Deluxe Frisches Kalbskotelett (kg-Preis)",
+   "name": "Deluxe Frisches Kalbskotelett",
    "preis": 22.99,
    "menge": 1,
    "einheit": "kg",
@@ -5832,20 +5857,9 @@
    "k": ""
   },
   {
-   "id": "a-0nyqfd8",
+   "id": "a-124t4zz",
    "laden": "Lidl",
-   "name": "Deluxe Käsefondue",
-   "preis": 4.49,
-   "menge": 400,
-   "einheit": "g",
-   "bis": "2026-12-19",
-   "von": "2026-12-14",
-   "k": ""
-  },
-  {
-   "id": "a-1j2618e",
-   "laden": "Lidl",
-   "name": "Deluxe Lammfilets (kg-Preis)",
+   "name": "Deluxe Lammfilets",
    "preis": 35.99,
    "menge": 1,
    "einheit": "kg",
@@ -5865,9 +5879,9 @@
    "k": ""
   },
   {
-   "id": "a-1p8yfs3",
+   "id": "a-1blc58k",
    "laden": "Lidl",
-   "name": "Deluxe Rehkeule (kg-Preis)",
+   "name": "Deluxe Rehkeule",
    "preis": 19.99,
    "menge": 1,
    "einheit": "kg",
@@ -5942,9 +5956,9 @@
    "k": ""
   },
   {
-   "id": "a-1sc2vvn",
+   "id": "a-1jtqc53",
    "laden": "Lidl",
-   "name": "Frischer Schweinebauch (kg-Preis)",
+   "name": "Frischer Schweinebauch mit Schwarte",
    "preis": 3.99,
    "menge": 1,
    "einheit": "kg",
@@ -6019,12 +6033,34 @@
    "k": ""
   },
   {
+   "id": "a-1gc9cfj",
+   "laden": "Lidl",
+   "name": "Heidelbeeren, 3 Packungen à 125 g (Mix & Match)",
+   "preis": 5,
+   "menge": 375,
+   "einheit": "g",
+   "bis": "2026-12-19",
+   "von": "2026-12-14",
+   "k": ""
+  },
+  {
    "id": "a-0kl4xuz",
    "laden": "Lidl",
    "name": "Heinz Sauce",
    "preis": 1.49,
    "menge": 220,
    "einheit": "ml",
+   "bis": "2026-12-19",
+   "von": "2026-12-14",
+   "k": ""
+  },
+  {
+   "id": "a-11v2d9q",
+   "laden": "Lidl",
+   "name": "Himbeeren, 3 Packungen à 125 g (Mix & Match)",
+   "preis": 5,
+   "menge": 375,
+   "einheit": "g",
    "bis": "2026-12-19",
    "von": "2026-12-14",
    "k": ""
@@ -6052,9 +6088,9 @@
    "k": ""
   },
   {
-   "id": "a-1ydnfmt",
+   "id": "a-1ylvowh",
    "laden": "Lidl",
-   "name": "Metzgerfrisch Frische Schweine-Koteletts",
+   "name": "Metzgerfrisch Frische Schweine-Koteletts XXL",
    "preis": 5.49,
    "menge": 1,
    "einheit": "kg",
@@ -6063,9 +6099,9 @@
    "k": ""
   },
   {
-   "id": "a-0z9yp0w",
+   "id": "a-1wdlu6k",
    "laden": "Lidl",
-   "name": "Metzgerfrisch Frisches Rinder-Cevapcici",
+   "name": "Metzgerfrisch Frisches Rinder-Cevapcici XXL",
    "preis": 8.99,
    "menge": 800,
    "einheit": "g",
@@ -6140,10 +6176,10 @@
    "k": ""
   },
   {
-   "id": "a-0cey7h2",
+   "id": "a-1tkjzth",
    "laden": "Lidl",
    "name": "Orangen",
-   "preis": 2.22,
+   "preis": 1.99,
    "menge": 2,
    "einheit": "kg",
    "bis": "2026-12-19",
