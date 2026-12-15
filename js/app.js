@@ -61,6 +61,7 @@ import { bildschirmzeitStart, klickBildschirmzeit } from './ansicht-bildschirmze
 import { aktivMelden } from './aktiv-melden.js';
 import { klickSachenApp, sachenHinweisPruefen } from './ansicht-sachen-app.js';
 import { klickKochHinweis } from './ansicht-kochhinweis.js';
+import { klickNachricht, nachrichtPruefen } from './ansicht-nachricht.js';
 
 /*
  * Als Erstes nach den Importen, vor allem, was die Adresse liest (start()
@@ -297,6 +298,8 @@ function beiStatus(s) {
     setTimeout(pushHinweisPruefen, 2500);
     setTimeout(dashboardHinweisPruefen, 2500);
     setTimeout(sachenHinweisPruefen, 2500);
+    // Eine Nachricht an diese Person (nachrichten.js): einmal als Pop-up
+    setTimeout(() => sicher('Nachricht', nachrichtPruefen), Number(lese('__nachricht', 3500)) || 3500);
     sicher('Umzug der Sachen', sachenUmzug);
     // Für Tobis „Meine Apps“: wer an welchem Tag etwas geändert hat (nur auf Tobis Gerät, höchstens stündlich)
     setTimeout(() => aktivMelden(), aktivPause());
@@ -428,6 +431,7 @@ document.addEventListener('click', (ev) => {
   if (klickGaeste(el)) return;
   if (klickSachenApp(el)) return;
   if (klickKochHinweis(el)) return;
+  if (klickNachricht(el)) return;
   if (klickZiel(el)) return;
   if (klickSpeisekarte(el)) return;
   if (klickHaushalt(el)) return;

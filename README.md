@@ -364,6 +364,16 @@ entscheidet `js/wiegen.js` (ohne DOM):
   einmal je Gerät ein Fenster, das ⚖ genau, ⇄ und das geteilte Gewogene
   erklärt – mit dem Knopf „Knoblauch: immer Granulat“ (js/ansicht-kochhinweis.js,
   `boxenstopp.kochhinweis.v1`).
+- **Nachrichten als Pop-up** (v110, Tobi: „Ne machs doch als Pop up bei
+  ihr“): In liste.json unter `nachrichten` steht, was jemand einer Person
+  sagen will – an wen, Titel, Text (Absätze, „- “ für Punkte, `**fett**`) und
+  wohin der Knopf führt (etwa „Zu ‚Verträglich‘“). Nach dem Abgleich kommt sie
+  bei dieser Person einmal als Fenster; „Verstanden“ oder der Knopf markiert
+  sie gelesen (für alle Geräte, ohne Netz nachgeschickt), × schließt nur bis
+  zum nächsten Start. Der Text steht nur in der privaten Liste, nie im Code –
+  so geht auch etwas zu Amys Verträglichkeiten (js/nachrichten.js,
+  js/ansicht-nachricht.js, tests/test-nachricht.mjs). Eine App-Oberfläche zum
+  Schreiben gibt es nicht; Claude trägt sie mit `opNachricht` ein.
 - Ohne Waage oder mit Waage aus (40 Sekunden kein Wert): ein kleiner
   Hinweis, der Schritt ist wie immer von Hand abhakbar. Die App hört nur zu,
   solange ein Rezept offen ist.
