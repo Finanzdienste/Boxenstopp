@@ -141,6 +141,17 @@ export function pruefen(zutaten, eintraege) {
   return out;
 }
 
+/*
+ * Trifft ein Eintrag überhaupt eine Zutat, die die App kennt? Sonst warnt sie
+ * nirgends (Amy, 12/2026: „Knobi“ traf keinen Knoblauch). Für ein paar kurze
+ * Wörter schlägt die App den Namen vor, unter dem die Zutat in den Rezepten steht.
+ */
+const KURZWORT = { knobi: 'Knoblauch', knofi: 'Knoblauch', zwibel: 'Zwiebeln', tomate: 'Tomaten', paprikas: 'Paprika', moehre: 'Möhren', karotte: 'Möhren', karotten: 'Möhren' };
+export function trifftEtwas(k, e, zutaten) {
+  return (zutaten || []).some((z) => treffer(k, e, z) > 0);
+}
+export const nameVorschlag = (name) => KURZWORT[normal(name)] || '';
+
 /** Kurz fürs Anzeigen: „Zwiebeln, Knoblauch“ – höchstens n Namen, dann „…“. */
 export function namenKurz(treffer, n = 3) {
   const namen = [...new Set(treffer.map((t) => t.zutat.name))];

@@ -216,6 +216,7 @@ NORM = {
  'zucchini-scheiben': 2,   # je Zucchini: Scheiben oder Halbmonde
  'moehre-scheiben': 1.5,   # je Möhre (100 g): schälen, Scheiben
  'moehre-fein': 3,         # je Möhre: schälen, fein würfeln oder Stifte
+ 'moehre-baender': 1,      # je Möhre: schälen, mit dem Sparschäler in Bänder ziehen (Amy, 29.10.: Stifte dauern ewig)
  'sellerie-fein': 1.5,     # je Stange
  'brokkoli': 1,            # je 100 g: Röschen, Strunk schälen und würfeln
  'champignons': 1.5,       # je 100 g: putzen, Scheiben
@@ -1119,7 +1120,7 @@ R.append(dict(
    X('In Schale 4 dazu und glatt rühren, bis es dickflüssig ist:', 4, liste=['140 g Erdnussbutter', '100 ml Sojasauce', '40 g Honig',
      '1–2 TL Sriracha', 'wer mag: ½ TL Chiliflocken', '150 ml heißes Wasser']),
    X('3 Paprika (480 g) in Streifen schneiden → Schale 2', Z('paprika-streifen', 3)),
-   X('3 Möhren (300 g) schälen und in feine Stifte schneiden → Schale 2', Z('moehre-fein', 3)),
+   X('3 Möhren (300 g) schälen und mit dem Sparschäler in dünne Bänder ziehen → Schale 2', Z('moehre-baender', 3)),
    X('400 g Spitzkohl in feine Streifen schneiden → Schale 3', Z('spitzkohl', 4)),
    X('1 Bund Frühlingszwiebeln in Ringe schneiden → Schale 5', Z('fruehlingszwiebeln')),
    leer_wiegen('Den großen Topf'),
@@ -1794,7 +1795,7 @@ R.append(dict(
    leer_wiegen('Den großen Topf'),
    reis_vorbereiten(200, 300),
    X('500 g Brokkoli in kleine Röschen teilen, den Strunk schälen und würfeln → Schale 2', Z('brokkoli', 5)),
-   X('2 Möhren (200 g) schälen und in dünne Stifte schneiden → Schale 2', Z('moehre-fein', 2)),
+   X('2 Möhren (200 g) schälen und mit dem Sparschäler in dünne Bänder ziehen → Schale 2', Z('moehre-baender', 2)),
    X('3 Paprika (480 g) waschen, entkernen und in Streifen schneiden → Schale 3', Z('paprika-streifen', 3)),
    X('3 Knoblauchzehen schälen und fein hacken → Schale 4', Z('knoblauch', 3)),
    X('20 g Ingwer schälen und fein reiben → Schale 4', Z('ingwer')),

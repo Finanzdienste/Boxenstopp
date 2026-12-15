@@ -139,6 +139,20 @@ const ko0 = amyKosten(MAC, daten);
 check(ko0.luecken >= 3 && !ko1.luecken && ko1.geschaetzt === 4 && Math.abs(ko1.gesamt - (ko0.gesamt + 2.2 + D.preise.parmesan.je_g * 25 + 1.4 + 3.5)) < 0.01, `Kosten mit Schätzung: Gouda, Feta, Nuggies geschätzt, Parmesan zum Richtpreis mal 25 g (${ko1.gesamt.toFixed(2)} €)`);
 check(!offeneZeilen(MAC, mitW).length, 'geschätzt: nichts mehr offen');
 check(wertBereinigen({ gramm: 100, kcal: 200, p: 10, kh: 20, f: 5, eur: 1 })?.g === 100 && wertBereinigen({ g: 100, kcal: 2000, p: 1, kh: 1, f: 1, eur: 1 }) === null && wertBereinigen({ g: 100, kcal: 500, p: 60, kh: 60, f: 10, eur: 1 }) === null && wertBereinigen({ g: 100, kcal: 100, p: 1, kh: 1, f: 1 }) === null, 'Schätzungen prüfen: Gramm, kcal bis 950, P+KH+F höchstens 100 g, Preis nötig');
+// Werte von der Packung (gescannt): gehen vor den Katalog, ohne Preis erlaubt, keine spätere Schätzung überschreibt sie
+check(wertBereinigen({ g: 100, kcal: 100, p: 1, kh: 1, f: 1, pk: 'Marke Gouda' })?.pk === 'Marke Gouda', 'von der Packung: ohne Preis erlaubt');
+const PK = { ...W, [zeileSchluessel('1 Handvoll Parmesan')]: { g: 25, kcal: 300, p: 30, kh: 0, f: 20, eur: null, pk: 'Testkäse' } };
+const nwPk = amyNaehrwerte(MAC, { ...daten, werte: PK });
+check(Math.abs(nwPk.kcal - (nw1.kcal - parmesanKatalog / 4 + 300 * 0.25 / 4)) <= 1.5 && nwPk.geschaetzt === 3, `Parmesan mit den Werten von der Packung statt aus dem Katalog – und nicht mehr „geschätzt“ (${nwPk.kcal} kcal)`);
+{
+  let sp = anwenden(leer(), opAmy(MAC, 'Amy'));
+  const kp = zeileSchluessel('200 g Gouda');
+  sp = anwenden(sp, opAmyWerte('amy-mac', { [kp]: { g: 200, kcal: 380, p: 27, kh: 0, f: 30, pk: 'Testgouda' } }, 'Marielle'));
+  sp = anwenden(sp, opAmyWerte('amy-mac', { [kp]: W[kp] }, 'Amy'));
+  check(sp.amyWerte['amy-mac'].z[kp].pk === 'Testgouda', 'eine Schätzung der KI überschreibt die Packung nicht');
+  sp = anwenden(sp, opAmyWerte('amy-mac', { [kp]: null }, 'Amy'));
+  check(!sp.amyWerte['amy-mac'], 'null vergisst die Packung (und ohne Werte ist der Eintrag ganz weg)');
+}
 const wb = amyWertBereinigen({ at: 'x', z: { ...W, 'gibt es nicht mehr': W[zeileSchluessel('Feta')] } }, MAC);
 check(Object.keys(wb.z).length === 3 && !wb.z['gibt es nicht mehr'] && !wb.z[zeileSchluessel('1 Handvoll Parmesan')], 'in der Liste: nur Zeilen, die das Rezept noch hat, und nur stimmige Werte');
 // Die Anfrage an die KI
@@ -285,6 +299,39 @@ await a.click('#timerleiste .tm');
 check(await bis(async () => (await a.locator('#amy-d-titel').isVisible())) && await a.evaluate(() => document.documentElement.dataset.tab) === 'amy', 'Tipp auf den Timer: zurück zu ihrem Rezept');
 await a.click('#timerleiste [data-timer-stopp]');
 
+// Strichcode an einer Zutat: Nährwerte von der Packung statt Schätzung (Marielle, 7.11.2026) – erst ohne Netz, dann mit
+{
+  const KOKOS = '4000000000111';
+  const off = { aus: true, fragen: [] };
+  await amy.ctx.route('https://world.openfoodfacts.org/**', async (r) => {
+    const req = r.request();
+    const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'X-User-Agent', 'access-control-allow-methods': 'GET, OPTIONS' };
+    if (req.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
+    if (off.aus) return r.abort('internetdisconnected');
+    off.fragen.push(req.url());
+    return r.fulfill({ status: 200, headers: { ...cors, 'content-type': 'application/json' }, body: JSON.stringify({ code: KOKOS, status: 'success', product: { code: KOKOS, product_name: 'Kokosmilch light', brands: 'testmarke', product_type: 'food', product_quantity: 400, product_quantity_unit: 'ml', nutriments: { 'energy-kcal_100g': 70, proteins_100g: 0.9, carbohydrates_100g: 1.6, fat_100g: 6.8 } } }) });
+  });
+  await a.evaluate((c) => { window.__code = c; window.BarcodeDetector = class { static async getSupportedFormats() { return ['ean_13']; } async detect() { return [{ rawValue: window.__code || '', format: 'ean_13' }]; } }; }, KOKOS);
+  const BILD = { name: 'code.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAEElEQVR4nGM4UaEBRwzEcQBTUhaBGaoOzwAAAABJRU5ErkJggg==', 'base64') };
+  const zeile = a.locator('#view-amy li.ing', { hasText: 'Kokosmilch' });
+  const scanne = async () => { await zeile.locator('.ing-scan').click(); await a.waitForSelector('#scan-dlg[open]'); await a.setInputFiles('#scan-datei', BILD); };
+  check(await a.locator('#view-amy .ing-scan').count() === 4 && await zeile.locator('.ing-scan').count() === 1, 'an jeder Zutat zum Einkaufen ein Strichcode-Knopf – nicht an Gewürzen und Salz');
+  const kcalVorher = await a.locator('.amy-etikett b').innerText();
+  await scanne();
+  check(await bis(async () => (await a.locator('#toast').innerText()).includes('braucht Netz')) && !gh.liste()?.amyWerte?.[amyId], 'ohne Netz: ein Satz, dass es Netz braucht – nichts geändert');
+  off.aus = false;
+  await scanne();
+  const k = '1 dose kokosmilch';
+  check(await bis(() => gh.liste()?.amyWerte?.[amyId]?.z?.[k]?.pk === 'Testmarke Kokosmilch light', 8000) && gh.liste().amyWerte[amyId].z[k].kcal === 70, 'mit Netz: Open Food Facts gefragt – die Werte von der Packung liegen in der Liste, mit dem Produkt');
+  check(off.fragen.length === 1 && off.fragen[0].includes(`/product/${KOKOS}`) && off.fragen[0].includes('nutriments'), 'gefragt: einmal Open Food Facts, mit den Nährwerten');
+  check(await bis(async () => (await zeile.locator('.ing-packung').innerText().catch(() => '')).includes('Werte von der Packung: Testmarke Kokosmilch light')) && await bis(async () => (await a.locator('.amy-etikett b').innerText()) !== kcalVorher), `die Zutat zeigt es, und die Nährwerte rechnen damit (${kcalVorher} → ${await a.locator('.amy-etikett b').innerText()} kcal)`);
+  check(await bis(async () => (await t.locator('#view-amy li.ing', { hasText: 'Kokosmilch' }).locator('.ing-packung').count()) === 1, 10000), 'Tobi sieht die Werte von der Packung auch');
+  await zeile.locator('[data-amy-packung-weg]').click();
+  check(await bis(() => !gh.liste()?.amyWerte?.[amyId]?.z?.[k]) && await bis(async () => (await zeile.locator('.ing-scan').count()) === 1), '„vergessen“: wieder ohne Packung');
+  await a.locator('#toast button').click();
+  check(await bis(() => gh.liste()?.amyWerte?.[amyId]?.z?.[k]?.pk === 'Testmarke Kokosmilch light'), 'Rückgängig: die Packung ist wieder da');
+}
+
 // Bearbeiten (mit Tags), löschen, rückgängig
 await a.click('[data-act="amy-bearbeiten"]');
 await a.fill('#amy-name', 'Kokos-Curry deluxe');
@@ -401,6 +448,15 @@ await a.click('[data-vt-stufe="nicht"]');
 await a.click('#vt-form button[type="submit"]');
 check(await bis(() => gh.liste()?.vertraeglich?.amy?.['n:zwiebel']?.stufe === 'nicht'), 'Zwiebel: geht nicht – unter Amy in der Liste');
 check(await a.locator('.vt-gruppe.vt-nicht .vt-e:has-text("Zwiebel")').count() === 1, 'steht unter „Geht nicht“');
+check(await a.locator('.vt-e:has-text("Zwiebel") .vt-leer').count() === 0, 'Zwiebel trifft Zutaten – kein Hinweis');
+// Ein Name, den keine Zutat trägt („Knobi“): die App sagt es und schlägt „Knoblauch“ vor
+await a.fill('#vt-name', 'Knobi');
+await a.click('[data-vt-stufe="nicht"]');
+await a.click('#vt-form button[type="submit"]');
+check(await bis(async () => (await a.locator('.vt-e:has-text("Knobi") .vt-leer').count()) === 1), 'Knobi: „Steht so in keinem Rezept“');
+check((await a.locator('.vt-e:has-text("Knobi") .vt-leer').innerText()).includes('Knoblauch'), '… mit dem Vorschlag „Knoblauch“');
+await a.click('.vt-e:has-text("Knobi") + .vt-x');
+check(await bis(() => !gh.liste()?.vertraeglich?.amy?.['n:knobi']), 'Knobi wieder weg');
 await a.click('.tab[data-tab="rezepte"]');
 check(await bis(async () => (await a.locator('[data-open="chili"] .pill-vt.vt-nicht').count()) === 1), 'Chili hat Zwiebeln: an der Karte ✗');
 check((await a.locator('[data-open="chili"] .pill-vt').innerText()).includes('für dich'), 'für Amy heißt es „für dich“');

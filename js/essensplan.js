@@ -11,6 +11,11 @@
  *                     diesem Kochtag
  *   K  ein Kochtag    { id: 'ek-…', rid, boxen, by, at } – „Chili kochen, 8 Boxen“
  *
+ * Dazu je Woche eine lose Liste ohne festen Tag, am Montag der Woche:
+ * tage[montag].woche = [E, …] – „Diese Woche futtern“, wie Amy es in ihren
+ * Notizen plant (Amy, 11.11.2026); was ein Rezept ist, geht mit der Woche
+ * auf die Einkaufsliste.
+ *
  * Eine Mahlzeit hat mehrere Einträge, damit Tobi seine Box isst und Amy
  * etwas anderes. Boxen verteilen (boxenVerteilen) füllt die Tage nach dem
  * Kochtag mit Boxen dieses Rezepts – für beide zwei je Mahlzeit, sonst eine.
@@ -19,7 +24,9 @@
  */
 
 export const MAHLZEITEN = ['mittag', 'abend'];
-export const MAHLZEIT_NAME = { mittag: 'Mittag', abend: 'Abend', kochen: 'Kochen' };
+export const MAHLZEIT_NAME = { mittag: 'Mittag', abend: 'Abend', kochen: 'Kochen', woche: 'Diese Woche' };
+/** Die lose Liste einer Woche (am Montag), ohne festen Tag. */
+export const WOCHE = 'woche';
 export const EINTRAG_ID = /^ep-[a-z0-9]{4,24}$/;
 export const KOCH_ID = /^ek-[a-z0-9]{4,24}$/;
 const SCHLUESSEL = /^[A-Za-z0-9_.~:@+-]{1,120}$/;
@@ -27,6 +34,7 @@ const PERSON = /^[\p{L}\p{N} ._-]{1,40}$/u;
 const TAG = /^\d{4}-\d{2}-\d{2}$/;
 export const MAX_JE_MAHLZEIT = 6;
 export const MAX_KOCHEN_JE_TAG = 3;
+export const MAX_WOCHE = 20;
 export const ZURUECK_TAGE = 21;
 export const VORAUS_TAGE = 183;
 export const MAX_BOXEN = 16;
@@ -83,6 +91,8 @@ function tagBereinigen(t) {
   }
   const k = Array.isArray(t.kochen) ? t.kochen.map(kochBereinigen).filter(Boolean).slice(0, MAX_KOCHEN_JE_TAG) : [];
   if (k.length) out.kochen = k;
+  const w = Array.isArray(t[WOCHE]) ? t[WOCHE].map(eintragBereinigen).filter(Boolean).slice(0, MAX_WOCHE) : [];
+  if (w.length) out[WOCHE] = w;
   return Object.keys(out).length ? out : null;
 }
 
@@ -108,7 +118,8 @@ export function essensplanBereinigen(x, heute = heuteTag()) {
  */
 export const opEssensplan = ({ setzen = [], weg = [] } = {}, by, at = jetzt()) => ({ typ: 'essensplan', setzen: JSON.parse(JSON.stringify(setzen)), weg: JSON.parse(JSON.stringify(weg)), by: by || null, at });
 
-const fach = (m) => (m === 'kochen' || MAHLZEITEN.includes(m) ? m : '');
+const fach = (m) => (m === 'kochen' || m === WOCHE || MAHLZEITEN.includes(m) ? m : '');
+const maxVon = (m) => (m === 'kochen' ? MAX_KOCHEN_JE_TAG : m === WOCHE ? MAX_WOCHE : MAX_JE_MAHLZEIT);
 
 export function essensplanAnwenden(s, op) {
   if (!istObj(s.essensplan) || !istObj(s.essensplan.tage)) s.essensplan = { tage: {} };
@@ -129,7 +140,7 @@ export function essensplanAnwenden(s, op) {
     const l = Array.isArray(t[m]) ? t[m] : [];
     const i = l.findIndex((e) => e.id === b.id);
     if (i >= 0) l[i] = b;
-    else if (l.length < (m === 'kochen' ? MAX_KOCHEN_JE_TAG : MAX_JE_MAHLZEIT)) l.push(b);
+    else if (l.length < maxVon(m)) l.push(b);
     else continue;
     t[m] = l;
     tage[x.tag] = t;
@@ -144,7 +155,7 @@ export function essensplanZusammen(s, x) {
     const da = s.essensplan.tage[tag] || {};
     for (const [m, l] of Object.entries(t)) {
       const liste = Array.isArray(da[m]) ? da[m] : [];
-      for (const e of l) if (!liste.some((x) => x.id === e.id) && liste.length < (m === 'kochen' ? MAX_KOCHEN_JE_TAG : MAX_JE_MAHLZEIT)) liste.push(e);
+      for (const e of l) if (!liste.some((x) => x.id === e.id) && liste.length < maxVon(m)) liste.push(e);
       da[m] = liste;
     }
     s.essensplan.tage[tag] = da;
@@ -201,9 +212,13 @@ export function boxenVon(plan, kochId) {
   return out;
 }
 
+/** Die lose Liste einer Woche (ohne festen Tag): [E, …]. */
+export const wocheListe = (plan, montag) => plan?.tage?.[montag]?.[WOCHE] || [];
+
 /**
- * Was für eine Woche einzukaufen ist: die Rezepte der Kochtage (mit Boxen)
- * und die, die frisch zu einer Mahlzeit gekocht werden (ein Rezept ohne Box).
+ * Was für eine Woche einzukaufen ist: die Rezepte der Kochtage (mit Boxen),
+ * die, die frisch zu einer Mahlzeit gekocht werden (ein Rezept ohne Box), und
+ * die Rezepte der losen Liste der Woche.
  * → [{ rid, boxen?, tage: [...] }] je Rezept einmal.
  */
 export function einkaufDerWoche(plan, montag) {
@@ -217,7 +232,7 @@ export function einkaufDerWoche(plan, montag) {
       x.tage.push(tag);
       je.set(k.rid, x);
     }
-    for (const m of MAHLZEITEN) {
+    for (const m of [...MAHLZEITEN, WOCHE]) {
       for (const e of t[m] || []) {
         if (!e.rid || e.box) continue;
         const x = je.get(e.rid) || { rid: e.rid, tage: [] };

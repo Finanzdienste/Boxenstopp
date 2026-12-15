@@ -3,8 +3,8 @@
  * Setzen und Wegnehmen, Boxen verteilen, was einzukaufen ist), dann im
  * Browser: ein Kochtag, Boxen verteilen, etwas eintragen (Rezept, Text, Idee
  * aus Amys Notizen), wer isst mit, was Amy nicht verträgt, die Woche auf die
- * Einkaufsliste, Austragen mit Rückgängig, Wochen blättern – und Tobi sieht
- * alles.
+ * Einkaufsliste (auch was ohne festen Tag geplant ist, ohne Netz eingetragen),
+ * Austragen mit Rückgängig, Wochen blättern – und Tobi sieht alles.
  */
 import { pruefer, starteBrowser, handy, bis, githubAttrappe, SCHLUESSEL } from './hilfe.mjs';
 import { leer, anwenden, beschreibung } from '../js/liste.js';
@@ -74,6 +74,10 @@ const ek = einkaufDerWoche(s.essensplan, '2026-11-02');
 check(ek.length === 1 && ek[0].rid === 'chili' && ek[0].boxen === 8, 'Woche mit dem Kochtag (So 8.11.): Chili, 8 Boxen');
 const ek2 = einkaufDerWoche(s.essensplan, '2026-11-09');
 check(ek2.map((x) => x.rid).join() === 'amy-lasagne-1', 'Woche danach: nur, was frisch gekocht wird – keine Boxen, kein Text');
+// Die lose Liste der Woche (ohne festen Tag): am Montag, Rezepte gehen mit der Woche auf die Einkaufsliste
+s = anwenden(s, opEssensplan({ setzen: [{ tag: '2026-11-09', mahlzeit: 'woche', e: E('ep-lose01', { rid: 'butter-chicken', wer: 'beide' }) }, { tag: '2026-11-09', mahlzeit: 'woche', e: E('ep-lose02', { text: 'Egg Bites', wer: 'beide' }) }] }, 'Amy'));
+check(s.essensplan.tage['2026-11-09'].woche.length === 2 && !s.essensplan.tage['2026-11-09'].mittag, 'lose Liste: zwei Einträge am Montag, ohne Mittag oder Abend');
+check(einkaufDerWoche(s.essensplan, '2026-11-09').map((x) => x.rid).join() === 'butter-chicken,amy-lasagne-1', 'eingekauft wird auch, was ohne Tag geplant ist – Text nicht');
 // Bereinigen nach dem Ändern (wie beim Lesen aus GitHub) und Beschreibung im Commit
 // Mit dem Tag der Testdaten (HEUTE) – sonst fallen die festen Novembertage nach 21 Tagen heraus (ZURUECK_TAGE)
 check(JSON.stringify(essensplanBereinigen(JSON.parse(JSON.stringify(s.essensplan)), HEUTE)) === JSON.stringify(s.essensplan), 'bereinigt bleibt der Plan, wie er ist');
@@ -153,12 +157,26 @@ await a.click('[data-act="plan-oeffnen"]');
 check(await bis(async () => await a.evaluate(() => document.documentElement.dataset.tab) === 'rezepte' && (await a.locator('#d-title').count()) === 1), 'Rezept öffnen: das Chili');
 await a.click('[data-act="zurueck"]');
 
-// Die Woche auf die Einkaufsliste (der Kochtag ist heute, also diese Woche)
+// Diese Woche ohne festen Tag: eine Idee aus den Notizen und ein Rezept – ohne Netz gemerkt, kommt danach an
 await a.click('.tab[data-tab="plan"]');
+check(await a.locator('.plan-lose-leer').count() === 1 && (await a.locator('#plan-lose-k').innerText()).startsWith('Diese Woche essen'), 'oben: „Diese Woche essen – ohne festen Tag“, noch leer');
+await a.click(`[data-plan-neu="${montag}|woche"]`);
+check((await a.locator('.plan-editor-k').innerText()).includes('ohne festen Tag') && await a.locator('.plan-idee:has-text("Linsensuppe mit Kokos")').count() === 1, 'eintragen ohne Tag – mit den Ideen aus Amys Notizen');
+gh.zustand.netzWeg = true;
+await a.click('.plan-idee:has-text("Linsensuppe mit Kokos")');
+await a.click(`[data-plan-neu="${montag}|woche"]`);
+await a.fill('#plan-suche', 'butter');
+await a.click('[data-plan-wahl="rid:butter-chicken"]');
+check(await bis(async () => (await a.locator('.plan-lose .plan-e').count()) === 2) && !(gh.liste()?.essensplan?.tage?.[montag]?.woche || []).length, 'ohne Netz: beide stehen schon in der Liste der Woche – in GitHub noch nicht');
+gh.zustand.netzWeg = false;
+await a.evaluate(() => window.dispatchEvent(new window.Event('online')));
+check(await bis(() => (gh.liste()?.essensplan?.tage?.[montag]?.woche || []).map((e) => e.rid || e.text).sort().join() === 'Linsensuppe mit Kokos,butter-chicken', 12000), 'Netz wieder da: beide kommen in GitHub an, am Montag der Woche');
+
+// Die Woche auf die Einkaufsliste (der Kochtag ist heute, also diese Woche)
 const n = Number(await a.locator('.plan-einkauf .btn-n').innerText());
 check(n > 5, `„Woche auf die Einkaufsliste“ mit ${n} Zutaten`);
 await a.click('[data-act="plan-liste"]');
-check(await bis(() => Object.values(gh.liste()?.items || {}).some((d) => d.parts?.chili)), 'die Zutaten vom Chili stehen auf der Liste');
+check(await bis(() => Object.values(gh.liste()?.items || {}).some((d) => d.parts?.chili) && Object.values(gh.liste()?.items || {}).some((d) => d.parts?.['butter-chicken'])), 'die Zutaten vom Chili stehen auf der Liste – und die vom Butter Chicken ohne Tag');
 check(await bis(async () => (await a.locator('.plan-einkauf-fertig').count()) === 1), 'danach: „Alles für diese Woche steht auf der Liste“');
 
 // Austragen mit Rückgängig, den Kochtag samt Boxen

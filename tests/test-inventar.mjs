@@ -23,7 +23,7 @@ import {
   sortiert, tagsVon, mitTag, suchen, mitCode, verschieben, dingLeer, dingName, naechsteReihe, MAX_DINGE, neueDingId, neueListeId, LISTE_ID, DING_ID, quelleBereinigen, wertungBereinigen, WERTUNG_MAX,
 } from '../js/inventar.js';
 import { rumpfErkennen, erkanntBereinigen, ERKENNEN_SCHEMA } from '../js/inventar-ki.js';
-import { nachschlagen, nachschlagenAdresse, produktSeite, bildAdresse, produktAus, andereDatenbank, rumpfNachschlagen, gesuchtBereinigen, shopBild, DATENBANKEN, KENNUNG, PRODUKT_BILD } from '../js/inventar-netz.js';
+import { nachschlagen, naehrwerteAus, naehrwerteNachschlagen, nachschlagenAdresse, produktSeite, bildAdresse, produktAus, andereDatenbank, rumpfNachschlagen, gesuchtBereinigen, shopBild, DATENBANKEN, KENNUNG, PRODUKT_BILD } from '../js/inventar-netz.js';
 import { ANBIETER } from '../js/ki.js';
 import { dateiHochladen, dateiHolen, dateiLoeschen } from '../js/speicher.js';
 import { INVENTAR_BILDER, ALLE_BILDER } from '../js/bilder.js';
@@ -135,7 +135,18 @@ check(erkanntBereinigen({ code: '4006381333932', liste: 'Bücher' }, listen).cod
 // Nachschlagen (inventar-netz.js): Open Beauty Facts & Co. – gegen ein nachgebautes Netz
 const LIPPEN = '4000000000013';
 const BUCH = '4000000000020';
-check(nachschlagenAdresse(LIPPEN) === `https://world.openbeautyfacts.org/api/v3/product/${LIPPEN}?fields=code,product_name,product_name_de,generic_name,generic_name_de,brands,image_front_url,product_type,quantity,periods_after_opening,periods_after_opening_tags,labels_tags,categories_tags,ingredients_text,ingredients_text_de&lc=de` && produktSeite(BUCH, 'product') === `https://world.openproductsfacts.org/product/${BUCH}`, 'Adressen: zuerst Open Beauty Facts (API v3, die Felder, die die App nimmt), dazu die Seite zum Anschauen');
+// Nährwerte von der Packung (für Zutaten in eigenen Rezepten): je 100 g, kcal notfalls aus kJ, dazu die Packungsgröße
+{
+  const mit = (n, mehr = {}) => ({ status: 'success', product: { nutriments: n, ...mehr } });
+  const nw = naehrwerteAus(mit({ 'energy-kcal_100g': 70, proteins_100g: 0.9, carbohydrates_100g: 1.6, fat_100g: 6.8 }, { product_quantity: '400', product_quantity_unit: 'ml' }));
+  check(nw?.kcal === 70 && nw.p === 0.9 && nw.f === 6.8 && nw.menge === 400, 'Nährwerte: kcal, P, KH, F je 100 g und 400 ml Packung');
+  check(naehrwerteAus(mit({ energy_100g: 1046, proteins_100g: 10, carbohydrates_100g: 20, fat_100g: 5 }))?.kcal === 250 && naehrwerteAus(mit({ 'energy-kcal_100g': 70, proteins_100g: 1 })) === null && naehrwerteAus(mit({ 'energy-kcal_100g': 70, proteins_100g: 60, carbohydrates_100g: 60, fat_100g: 1 })) === null && naehrwerteAus({ status: 'failure' }) === null, 'ohne kcal aus kJ gerechnet; fehlt etwas oder passt es nicht zusammen: null');
+  const fragen = [];
+  const holen = async (url) => { fragen.push(url); return { ok: true, status: 200, json: async () => ({ status: 'success', product: { code: '4000000000111', product_name: 'Kokosmilch', brands: 'x', product_type: 'food', nutriments: { 'energy-kcal_100g': 70, proteins_100g: 1, carbohydrates_100g: 2, fat_100g: 7 } } }) }; };
+  const t = await naehrwerteNachschlagen('4000000000111', { holen });
+  check(t?.name === 'Kokosmilch' && t.kcal === 70 && fragen.length === 1 && fragen[0].startsWith('https://world.openfoodfacts.org/'), 'für Zutaten fragt die App zuerst Open Food Facts');
+}
+check(nachschlagenAdresse(LIPPEN) === `https://world.openbeautyfacts.org/api/v3/product/${LIPPEN}?fields=code,product_name,product_name_de,generic_name,generic_name_de,brands,image_front_url,product_type,quantity,periods_after_opening,periods_after_opening_tags,labels_tags,categories_tags,ingredients_text,ingredients_text_de,nutriments,product_quantity,product_quantity_unit&lc=de` && produktSeite(BUCH, 'product') === `https://world.openproductsfacts.org/product/${BUCH}`, 'Adressen: zuerst Open Beauty Facts (API v3, die Felder, die die App nimmt), dazu die Seite zum Anschauen');
 const BILD_URL = `https://images.openbeautyfacts.org/images/products/${LIPPEN}/front_de.3.400.jpg`;
 check(bildAdresse(BILD_URL) === BILD_URL.replace('.400.jpg', '.full.jpg') && bildAdresse(BILD_URL, { sparen: true }) === BILD_URL && bildAdresse(BILD_URL.replace('https:', 'http:')) === '' && bildAdresse('https://boese.example/x.400.jpg') === '' && bildAdresse('https://images.openbeautyfacts.org/x.png') === '' && bildAdresse('') === '', 'Bilder: groß (full) oder klein (400) – nur https, nur von den Datenbanken, nur JPEG');
 const treffer = produktAus({ status: 'success', product: { product_name: 'lippenstift testrot', brands: 'testmarke,testkonzern', image_front_url: BILD_URL, product_type: 'beauty' } }, LIPPEN);

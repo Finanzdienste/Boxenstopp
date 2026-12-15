@@ -3,8 +3,10 @@
  * teilen (Daten und Rechnen: essensplan.js). Je Woche Montag bis Sonntag,
  * je Tag Mittag und Abend – mehrere Einträge, je mit „wer“ (beide, Tobi,
  * Amy) – und Kochtage: „Chili kochen, 8 Boxen“ mit „Verteilen“ auf die Tage
- * danach (für beide zwei Boxen je Mahlzeit). Oben „Woche auf die
- * Einkaufsliste“: die Rezepte der Kochtage und was frisch gekocht wird.
+ * danach (für beide zwei Boxen je Mahlzeit). Oben die lose Liste der Woche,
+ * ohne festen Tag („Diese Woche futtern“, wie in Amys Notizen), und „Woche
+ * auf die Einkaufsliste“: die Rezepte der Kochtage, der losen Liste und was
+ * frisch gekocht wird.
  *
  * Eintragen: ein Suchfeld mit Vorschlägen – Boxen von Kochtagen, Rezepte
  * (feste, neue, Amys), Ideen aus Amys Notizen – oder einfach Text („Pizza
@@ -14,7 +16,7 @@ import { app, $, melde, lese, schreibe, zeigeReiter, ansicht, istSchmal } from '
 import { esc } from './format.js';
 import { person, istEigen } from './profil.js';
 import { hatTeil, einkaufsZutaten, opTeil } from './liste.js';
-import { opEssensplan, neueId, heuteTag, tagPlus, montagVon, wocheVon, tagName, tagKurzName, tagDatum, tageZwischen, MAHLZEITEN, MAHLZEIT_NAME, kochtagVon, kochtage, verplant, boxenVerteilen, boxenVon, einkaufDerWoche, geplanteMahlzeiten, MAX_BOXEN } from './essensplan.js';
+import { opEssensplan, neueId, heuteTag, tagPlus, montagVon, wocheVon, tagName, tagKurzName, tagDatum, tageZwischen, MAHLZEITEN, MAHLZEIT_NAME, kochtagVon, kochtage, verplant, boxenVerteilen, boxenVon, einkaufDerWoche, geplanteMahlzeiten, wocheListe, WOCHE, MAX_BOXEN } from './essensplan.js';
 import { ideenAus } from './notizbuch.js';
 import { amyEinkauf, zutatenVon } from './amy.js';
 import { bildPfad, fotoVon } from './bilder.js';
@@ -114,7 +116,7 @@ function einkaufFuer(m) {
 
 function einkaufHTML() {
   const e = einkaufFuer(montag);
-  if (!e.rezepte.length) return '<p class="plan-einkauf-leer">Für diese Woche ist noch nichts zum Einkaufen geplant – ein Kochtag oder ein Rezept, und es geht mit einem Tipp auf die Liste.</p>';
+  if (!e.rezepte.length) return '<p class="plan-einkauf-leer">Für diese Woche ist noch nichts zum Einkaufen geplant – ein Kochtag oder ein Rezept (an einem Tag oder ohne Tag), und es geht mit einem Tipp auf die Liste.</p>';
   if (!e.ops.length) return `<p class="onlist plan-einkauf-fertig">${LISTE_IC}Alles für diese Woche steht auf der Liste</p>`;
   return `<button type="button" class="btn btn-primary plan-einkauf" data-act="plan-liste"${app.listeDa ? '' : ' disabled'}>${LISTE_IC}Woche auf die Einkaufsliste<span class="btn-n">${e.ops.length}</span></button><small class="plan-einkauf-was">${esc(e.rezepte.slice(0, 4).join(', '))}${e.rezepte.length > 4 ? ' …' : ''}</small>`;
 }
@@ -184,7 +186,7 @@ function vorschlaegeHTML() {
 function neuEditorHTML(tag, mz) {
   const kochen = mz === 'kochen';
   return `<div class="plan-editor" id="plan-editor">
-<p class="plan-editor-k">${esc(tagName(tag))} · ${kochen ? 'Kochtag' : MAHLZEIT_NAME[mz]}</p>
+<p class="plan-editor-k">${mz === WOCHE ? `${esc(wocheText())}, ohne festen Tag` : `${esc(tagName(tag))} · ${kochen ? 'Kochtag' : MAHLZEIT_NAME[mz]}`}</p>
 ${kochen ? '' : werChips(werNeu, 'data-plan-wer')}
 <input class="plan-suche" id="plan-suche" type="search" value="${esc(suche)}" placeholder="${kochen ? 'Welches Rezept wird gekocht?' : 'Rezept suchen – oder eintippen, was es gibt'}" autocomplete="off" enterkeyhint="done" aria-label="${kochen ? 'Rezept für den Kochtag' : 'Was es gibt'}">
 <div class="plan-vorschlaege" id="plan-vorschlaege">${vorschlaegeHTML()}</div>
@@ -199,7 +201,7 @@ function eintragEditorHTML(tag, mz, e) {
   const vt = v.nicht.length ? `<p class="vt-hinweis vt-ist-nicht"><b>✗ Für ${esc(fuer)}:</b> ${esc(v.nicht.map((t) => t.zutat.name).slice(0, 4).join(', '))} geht nicht</p>` : v.wenig.length ? `<p class="vt-hinweis vt-ist-wenig"><b>~ Für ${esc(fuer)}:</b> ${esc(v.wenig.map((t) => t.zutat.name).slice(0, 4).join(', '))} nur wenig</p>` : '';
   const k = e.box ? kochtagVon(plan(), e.box) : null;
   return `<div class="plan-editor" id="plan-editor">
-<p class="plan-editor-k">${esc(tagName(tag))} · ${MAHLZEIT_NAME[mz]}: <b>${esc(x ? x.name : e.text)}</b>${k ? ` <small>(Box vom ${esc(tagKurzName(k.tag))} ${esc(tagDatum(k.tag))})</small>` : ''}</p>
+<p class="plan-editor-k">${mz === WOCHE ? `${esc(wocheText())}, ohne Tag` : `${esc(tagName(tag))} · ${MAHLZEIT_NAME[mz]}`}: <b>${esc(x ? x.name : e.text)}</b>${k ? ` <small>(Box vom ${esc(tagKurzName(k.tag))} ${esc(tagDatum(k.tag))})</small>` : ''}</p>
 ${vt}${werChips(e.wer, 'data-plan-wer-e')}
 <div class="plan-editor-btns">${x ? '<button type="button" class="btn" data-act="plan-oeffnen">Rezept öffnen</button>' : ''}<button type="button" class="btn btn-quiet" data-act="plan-e-weg">Austragen</button><button type="button" class="btn btn-quiet" data-act="plan-zu">Fertig</button></div>
 </div>`;
@@ -274,6 +276,17 @@ ${!offen || offen.tag !== tag || offen.mz !== 'kochen' || offen.id ? `<button ty
 </li>`;
 }
 
+/** Die lose Liste der Woche, ohne festen Tag. */
+function loseHTML() {
+  const l = wocheListe(plan(), montag);
+  const auf = offen && offen.tag === montag && offen.mz === WOCHE;
+  return `<section class="plan-lose" aria-labelledby="plan-lose-k">
+<h2 class="plan-lose-k" id="plan-lose-k">${esc(wocheText())} essen <small>ohne festen Tag</small></h2>
+<div class="plan-es">${l.map((e) => eintragHTML(montag, WOCHE, e)).join('')}<button type="button" class="plan-plus" data-plan-neu="${montag}|${WOCHE}" aria-label="${esc(wocheText())}: etwas ohne festen Tag eintragen">+</button></div>
+${editorFuer(montag, WOCHE)}${l.length || auf ? '' : '<p class="plan-lose-leer">Was ihr essen wollt, ohne euch auf einen Tag festzulegen. Rezepte darin gehen mit der Woche auf die Einkaufsliste.</p>'}
+</section>`;
+}
+
 function planHTML() {
   const tage = wocheVon(montag);
   const jetzt = montagVon(heuteTag());
@@ -290,6 +303,7 @@ function planHTML() {
 <button type="button" class="btn plan-pfeil" data-plan-woche="1" aria-label="Nächste Woche"${montag >= tagPlus(jetzt, 7 * VORAUS_WOCHEN) ? ' disabled' : ''}>${RECHTS}</button>
 ${montag !== jetzt ? '<button type="button" class="linkbtn plan-heute" data-plan-woche="0">Zu heute</button>' : ''}
 </div>
+${app.listeDa ? loseHTML() : ''}
 <div class="plan-einkauf-zeile" id="plan-einkauf">${app.listeDa ? einkaufHTML() : ''}</div>
 ${app.listeDa ? `<ol class="plan-tage">${tage.map(tagHTML).join('')}</ol>` : '<p class="loading">Wird geladen…</p>'}`;
 }

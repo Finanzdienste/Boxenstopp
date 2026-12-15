@@ -553,6 +553,9 @@ Die Teile:
   geht und warum) und als ✗/~ an der Zutat, in Amys eigenen Rezepten, im
   Essensplan bei allem, was sie mitisst, und als Filter „Passt für Amy“ (bei
   ihr „Passt für mich“) – der erscheint erst, wenn sie etwas eingetragen hat.
+  Trifft ein Eintrag keine Zutat, die die App kennt („Knobi“), steht dabei
+  „Steht so in keinem Rezept – die App warnt hier nirgends“, bei bekannten
+  Kurzwörtern mit Vorschlag („Gemeint ist „Knoblauch“?“).
 - **Vorschläge** (`js/wuensche.js`, `js/ansicht-wuensche.js`, nur in der
   gemeinsamen Liste): Amy schreibt, was Tobi besser machen soll; er sieht es
   in seiner App, hakt ab, was erledigt ist, und antwortet kurz. Offen oben,
@@ -739,6 +742,17 @@ in Pflaume und Rosa.
   höchstens einmal in sieben Tagen; eben auf einem anderen Gerät Gespeichertes
   fragt das andere Gerät selbst. Auf der Karte stehen kcal und Preis nur, wenn
   nichts fehlt – sonst wären sie viel zu klein.
+- **Werte von der Packung** (Marielle rechnete die Werte ihrer Edeka-Produkte
+  von Hand nach): Neben jeder Zutat zum Einkaufen ein kleiner Strichcode-Knopf
+  – derselbe Scanner wie bei den Sachen. Die App fragt Open Food Facts
+  (zuerst diese Datenbank, `naehrwerteNachschlagen` in
+  `js/inventar-netz.js`) nach kcal, Eiweiß, Kohlenhydraten und Fett je 100 g
+  und rechnet damit statt mit Katalog oder Schätzung; die Gramm kommen aus
+  der Zeile, sonst aus der Schätzung, sonst aus der Packungsgröße. Das liegt
+  wie die Schätzungen in `amyWerte` (mit `pk`, dem Produkt), also auf allen
+  Geräten; eine spätere Schätzung der KI überschreibt es nicht. An der Zutat
+  steht „Werte von der Packung: …“ mit „vergessen“ (Rückgängig). Ohne Netz
+  sagt ein Satz, dass das Nachschlagen Netz braucht.
 - **Im Rezept:** Portionen, Zeit, ≈ Kosten pro Portion, ≈ kcal/P/KH/F pro
   Portion („teils von der KI geschätzt“; was noch fehlt, steht dabei),
   Zutaten mit +, Schritte zum Abhaken mit Timern wie bei den festen Rezepten
@@ -823,8 +837,13 @@ geplant ist, darunter Montag bis Sonntag, heute markiert, vorbei blasser.
   Tag danach oder schon am selben – mit Vorschau („Di, Mi, Do, Fr · Mittag für
   euch beide“). Was schon belegt ist, bleibt; der Kochtag zeigt, wie viele
   verplant sind. Austragen nimmt seine Boxen mit (Rückgängig bringt beides).
-- **Die Woche auf die Einkaufsliste:** die Rezepte der Kochtage dieser Woche
-  und was frisch gekocht wird (ein Rezept ohne Box, etwa Amys) – nur, was
+- **Ohne festen Tag:** Über den Tagen „Diese Woche essen – ohne festen
+  Tag“, so wie Amy in ihren Notizen plant („Diese Woche futtern“): Rezepte,
+  Text oder Ideen aus ihren Notizen, ohne sich auf einen Tag festzulegen. Liegt
+  am Montag der Woche (`essensplan.tage[montag].woche`).
+- **Die Woche auf die Einkaufsliste:** die Rezepte der Kochtage dieser Woche,
+  der Liste ohne festen Tag und was frisch gekocht wird (ein Rezept ohne Box,
+  etwa Amys) – nur, was
   noch fehlt, mit Zahl am Knopf; danach „Alles für diese Woche steht auf der
   Liste“.
 - **Was Amy nicht verträgt:** ✗ bzw. ~ an jedem Eintrag, den sie mitisst,

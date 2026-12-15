@@ -294,7 +294,12 @@ const zahlIn = (x, min, max) => {
   return Number.isFinite(n) && n >= min && n <= max ? Math.round(n * 10) / 10 : null;
 };
 
-/** Eine Schätzung der KI für eine Zeile: { g, kcal, p, kh, f, eur } (Werte pro 100 g) – oder null, wenn etwas nicht passt. */
+/**
+ * Eine Schätzung der KI für eine Zeile: { g, kcal, p, kh, f, eur } (Werte pro
+ * 100 g) – oder null, wenn etwas nicht passt. Mit pk kommen die Werte von der
+ * Packung (gescannt, pk = das Produkt): Sie gehen vor den Katalog, und eur
+ * darf fehlen (null).
+ */
 export function wertBereinigen(w) {
   if (!w || typeof w !== 'object') return null;
   const g = zahlIn(w.g ?? w.gramm, 0, 10000);
@@ -303,8 +308,9 @@ export function wertBereinigen(w) {
   const kh = zahlIn(w.kh, 0, 100);
   const f = zahlIn(w.f, 0, 100);
   const eur = zahlIn(w.eur, 0, 100);
-  if ([g, kcal, p, kh, f, eur].some((x) => x === null) || p + kh + f > 105) return null;
-  return { g, kcal, p, kh, f, eur };
+  const pk = typeof w.pk === 'string' ? w.pk.replace(/\s+/g, ' ').trim().slice(0, 80) : '';
+  if ([g, kcal, p, kh, f].some((x) => x === null) || (eur === null && !pk) || p + kh + f > 105) return null;
+  return pk ? { g, kcal, p, kh, f, eur, pk } : { g, kcal, p, kh, f, eur };
 }
 
 export const MAX_WERTE = 60;
@@ -329,11 +335,14 @@ export function amyWertBereinigen(roh, r) {
 /** Was die KI für eine Zeile geschätzt hat (daten.werte: { [zeileSchluessel]: { g, kcal, p, kh, f, eur } }) – oder null. */
 const schaetzungVon = (daten, z) => daten?.werte?.[zeileSchluessel(z.roh)] || null;
 
-/** Werte pro 100 g aus dem Katalog – sonst aus der Schätzung. */
+/** Die Werte von der Packung (gescannt) für eine Zeile – oder null. */
+export const packungVon = (daten, z) => { const w = schaetzungVon(daten, z); return w?.pk ? w : null; };
+
+/** Werte pro 100 g: von der Packung, sonst aus dem Katalog, sonst aus der Schätzung. */
 function pro100Von(z, daten) {
-  const n = daten.naehrwerte?.[z.k];
-  if (n?.pro100) return n.pro100;
   const w = schaetzungVon(daten, z);
+  const n = daten.naehrwerte?.[z.k];
+  if (n?.pro100 && !w?.pk) return n.pro100;
   return w ? { kcal: w.kcal, p: w.p, kh: w.kh, f: w.f } : null;
 }
 
@@ -360,7 +369,7 @@ export function amyNaehrwerte(r, daten = {}) {
     if (p100 && g !== null) {
       for (const x of ['kcal', 'p', 'kh', 'f']) s[x] += (p100[x] || 0) * g / 100;
       bekannt++;
-      if (!daten.naehrwerte?.[z.k]?.pro100 || gramm(z, daten) === null) geschaetzt++;
+      if (!packungVon(daten, z) && (!daten.naehrwerte?.[z.k]?.pro100 || gramm(z, daten) === null)) geschaetzt++;
     } else if (zaehlt(z)) unbekannt.push(z.name);
   }
   const n = r?.portionen || 4;

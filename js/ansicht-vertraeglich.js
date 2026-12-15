@@ -12,7 +12,7 @@ import { app, $, melde, zeigeReiter, ansicht } from './kern.js';
 import { esc } from './format.js';
 import { nameSchluessel } from './format.js';
 import { person, wessen } from './profil.js';
-import { STUFEN, STUFE_TEXT, STUFE_ZEICHEN, opVertraeglich, eintraegeVon, pruefen, namenKurz, zutatenFest, personSchluessel } from './vertraeglich.js';
+import { STUFEN, STUFE_TEXT, STUFE_ZEICHEN, opVertraeglich, eintraegeVon, pruefen, namenKurz, zutatenFest, personSchluessel, trifftEtwas, nameVorschlag } from './vertraeglich.js';
 
 let stufe = 'nicht'; // was im Formular gewählt ist
 let bearbeiten = null; // Schlüssel des Eintrags, der gerade im Formular steht
@@ -92,10 +92,17 @@ function gruppenHTML() {
   const alle = eintraege();
   if (!alle.length) return '';
   const KOPF = { nicht: '✗ Geht nicht', wenig: '~ Nur wenig', geht: '✓ Geht gut' };
+  // Alle Zutaten, die die App kennt (aus allen Rezepten) – trifft ein Eintrag keine, sagt sie es.
+  const bekannt = Object.entries(app.katalog || {}).map(([k, x]) => ({ k, name: x.n || k }));
+  const leer = (k, e) => {
+    if (!bekannt.length || e.stufe === 'geht' || trifftEtwas(k, e, bekannt)) return '';
+    const v = nameVorschlag(e.name);
+    return `<small class="vt-leer">Steht so in keinem Rezept – die App warnt hier nirgends.${v ? ` Gemeint ist „${esc(v)}“? Dann so neu eintragen.` : ' Anderer Name?'}</small>`;
+  };
   return `<div class="vt-gruppen">${['nicht', 'wenig', 'geht'].map((s) => {
     const l = alle.filter(([, e]) => e.stufe === s);
     if (!l.length) return '';
-    return `<section class="vt-gruppe vt-${s}"><h3 class="vt-gruppe-k">${KOPF[s]}<span class="n">${l.length}</span></h3><ul>${l.map(([k, e]) => `<li><button type="button" class="vt-e" data-vt-bearbeiten="${esc(k)}" aria-label="„${esc(e.name)}“ ändern"><b>${esc(e.name)}</b>${e.notiz ? `<small>${esc(e.notiz)}</small>` : ''}</button><button type="button" class="vt-x" data-vt-weg="${esc(k)}" aria-label="„${esc(e.name)}“ entfernen">×</button></li>`).join('')}</ul></section>`;
+    return `<section class="vt-gruppe vt-${s}"><h3 class="vt-gruppe-k">${KOPF[s]}<span class="n">${l.length}</span></h3><ul>${l.map(([k, e]) => `<li><button type="button" class="vt-e" data-vt-bearbeiten="${esc(k)}" aria-label="„${esc(e.name)}“ ändern"><b>${esc(e.name)}</b>${e.notiz ? `<small>${esc(e.notiz)}</small>` : ''}${leer(k, e)}</button><button type="button" class="vt-x" data-vt-weg="${esc(k)}" aria-label="„${esc(e.name)}“ entfernen">×</button></li>`).join('')}</ul></section>`;
   }).join('')}</div>`;
 }
 

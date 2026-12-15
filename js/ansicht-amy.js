@@ -38,7 +38,7 @@ import { istEigen, person, wessen } from './profil.js';
 import { esc, nf1, nfi } from './format.js';
 import { dauer } from './zeiten.js';
 import { euro } from './kosten.js';
-import { zutatenVon, zutatLesen, amyNaehrwerte, amyKosten, offeneZeilen, amyEinkauf, teilFuer, alsRezept, amySchaetzung, neueAmyId, AMY_ID, tagsBereinigen, tagsAusText, alleTags, hatTags, tagFarbe, TAG_VORSCHLAEGE, MAX_TAGS } from './amy.js';
+import { zutatenVon, zutatLesen, gramm, zeileSchluessel, packungVon, amyNaehrwerte, amyKosten, offeneZeilen, amyEinkauf, teilFuer, alsRezept, amySchaetzung, neueAmyId, AMY_ID, tagsBereinigen, tagsAusText, alleTags, hatTags, tagFarbe, TAG_VORSCHLAEGE, MAX_TAGS } from './amy.js';
 import { AMY_BILDER, bildPfad, zutatImg, fotoVon } from './bilder.js';
 import { opAmy, opAmyWeg, opAmyTags, opAmyWerte, opTeil, opTeilWeg, hatTeil } from './liste.js';
 import { rumpfWerte, werteBereinigen, zeilenAbdruck } from './amy-werte.js';
@@ -54,7 +54,9 @@ import { kiAnfragen, kiMitWerkzeugen, anbieterVon, claudeLeer } from './ki.js';
 import { ladeKi } from './zugang.js';
 import { fotoVorbereiten, oeffneEinrichten } from './ansicht-ki.js';
 import { notizenHTML, notizenAktualisieren, klickNotizen, eingabeNotizen, tasteNotizen, notizenZahl, notizJetztSpeichern } from './ansicht-notizen.js';
-import { inventarHTML, inventarAktualisieren, klickInventar, eingabeInventar, aenderungInventar, tasteInventar, absendenInventar, inventarZahl, inventarJetztSpeichern } from './ansicht-inventar.js';
+import { inventarHTML, inventarAktualisieren, klickInventar, eingabeInventar, aenderungInventar, tasteInventar, absendenInventar, inventarZahl, inventarJetztSpeichern, codeLesen } from './ansicht-inventar.js';
+import { scannen } from './scanner.js';
+import { naehrwerteNachschlagen } from './inventar-netz.js';
 import { wuenscheHTML, wuenscheAktualisieren, klickWuensche, absendenWuensche, wuenscheOffen } from './ansicht-wuensche.js';
 import { sachenAppHTML } from './ansicht-sachen-app.js';
 import { vertraeglichHTML, vertraeglichAktualisieren, klickVertraeglich, absendenVertraeglich, vertraeglichZahl, pruefeZutaten, hinweisHTML as vtHinweisHTML, zeichenHTML as vtZeichenHTML, stufeVon as vtStufeVon, wem } from './ansicht-vertraeglich.js';
@@ -257,11 +259,50 @@ ${app.zugang && !istIpad() ? `<button type="button" class="linkbtn amy-ipad" dat
 let vtJetzt = { nicht: [], wenig: [], geht: [] };
 const zumPruefen = (z) => ({ k: String(z.k || '').startsWith('amyz-') ? '' : z.k, name: z.name });
 
+const STRICHCODE = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6v12M7 6v12M10.5 6v12M13 6v12M16.5 6v12M20 6v12"/></svg>';
+
+/**
+ * Strichcode an einer Zutat (Marielle, 7.11.2026: Werte der Edeka-Produkte
+ * von Hand nachgerechnet): Wer die Packung scannt, bekommt die Nährwerte von
+ * der Packung (Open Food Facts) statt der Schätzung – für alle Handys.
+ */
+function packungHTML(z, i, rid) {
+  if (!z.kaufen || z.gewuerz || !app.listeDa) return '';
+  const pk = packungVon({ werte: app.stand.amyWerte?.[rid]?.z || null }, z);
+  if (pk) return `<span class="ing-hint ing-packung">Werte von der Packung: ${esc(pk.pk)} <button type="button" class="linkbtn" data-amy-packung-weg="${i}">vergessen</button></span>`;
+  return `<button type="button" class="ing-scan" data-amy-scan="${i}" aria-label="${esc(z.name)}: Nährwerte von der Packung scannen" title="Nährwerte von der Packung scannen">${STRICHCODE}</button>`;
+}
+
+let scanLaeuft = false;
+async function packungScannen(r, i) {
+  const z = zutatenVon(r, app.katalog, daten())[i];
+  if (!z || scanLaeuft) return;
+  const quelle = await scannen({ titel: `${z.name}: Strichcode der Packung` });
+  if (!quelle) return;
+  scanLaeuft = true;
+  try {
+    const code = quelle.code ? String(quelle.code).replace(/\D/g, '') : await codeLesen(quelle.datei);
+    if (!code) { melde('Kein Strichcode erkannt – näher ran und gerade halten.'); return; }
+    let t = null;
+    try { t = await naehrwerteNachschlagen(code); } catch { melde('Nachschlagen braucht Netz – scann die Packung nochmal, wenn du online bist.'); return; }
+    if (!t) { melde(`${code}: Zu der Nummer kennt Open Food Facts keine Nährwerte – es bleibt bei der Schätzung.`); return; }
+    const dat = datenFuer(r);
+    const alt = dat.werte?.[zeileSchluessel(z.roh)];
+    const g = gramm(z, dat) ?? alt?.g ?? t.menge;
+    if (!g) { melde(`Wie viel ${z.name}? Schreib die Menge vorne in die Zeile, dann nochmal scannen.`); return; }
+    const pk = [t.marke, t.name].filter(Boolean).join(' ').slice(0, 80) || code;
+    app.aendern(opAmyWerte(r.id, { [zeileSchluessel(z.roh)]: { g, kcal: t.kcal, p: t.p, kh: t.kh, f: t.f, eur: alt?.eur ?? null, pk } }, app.name()));
+    melde(`${z.name}: jetzt mit den Werten von „${pk}“ ♡`);
+  } finally { scanLaeuft = false; }
+}
+
 function zutatZeile(z, i, rid) {
   const drauf = hatTeil(app.stand, z.k, rid);
+  const pk = packungVon({ werte: app.stand.amyWerte?.[rid]?.z || null }, z);
+  const packung = packungHTML(z, i, rid);
   const vt = vtZeichenHTML(vtStufeVon(vtJetzt, zumPruefen(z)));
   const knopf = z.kaufen ? `<button type="button" class="tog" data-amy-tog="${i}" aria-pressed="${drauf}" aria-label="${esc(z.name)} ${drauf ? 'von der Einkaufsliste nehmen' : 'auf die Einkaufsliste setzen'}"${app.listeDa ? '' : ' disabled'}>${PLUS.replace('class="ic"', 'class="ic i-plus"')}${HAKEN.replace('class="ic"', 'class="ic i-check"')}</button>` : '<span></span>';
-  return `<li class="ing">${zutatImg(z.k.startsWith('amyz-') ? '' : z.k, { name: z.name, cat: z.kat.c, katalog: app.katalog, groesse: 24 })}<div><span class="ing-name">${esc(z.name)}${vt}</span>${z.h ? `<span class="ing-hint">${esc(z.h)}</span>` : ''}</div><span class="ing-amt">${esc(z.a)}</span>${knopf}</li>`;
+  return `<li class="ing">${zutatImg(z.k.startsWith('amyz-') ? '' : z.k, { name: z.name, cat: z.kat.c, katalog: app.katalog, groesse: 24 })}<div><span class="ing-name">${esc(z.name)}${vt}${pk ? '' : packung}</span>${z.h ? `<span class="ing-hint">${esc(z.h)}</span>` : ''}${pk ? packung : ''}</div><span class="ing-amt">${esc(z.a)}</span>${knopf}</li>`;
 }
 
 function schrittZeile(x, s, i) {
@@ -822,6 +863,17 @@ export function klickAmy(el) {
     const [f] = importFotos.splice(Number(d.amyImportWeg), 1);
     if (f) URL.revokeObjectURL(f.url);
     importZeichnen();
+    return true;
+  }
+  if ('amyScan' in d) { if (r) packungScannen(r, Number(d.amyScan)); return true; }
+  if ('amyPackungWeg' in d) {
+    if (!r) return true;
+    const z = zutatenVon(r, app.katalog, daten())[Number(d.amyPackungWeg)];
+    const k = z ? zeileSchluessel(z.roh) : '';
+    const alt = k ? app.stand.amyWerte?.[r.id]?.z?.[k] : null;
+    if (!alt) return true;
+    app.aendern(opAmyWerte(r.id, { [k]: null }, app.name()));
+    melde(`${z.name}: wieder geschätzt`, { knopf: 'Rückgängig', beiKnopf: () => app.aendern(opAmyWerte(r.id, { [k]: alt }, app.name())) });
     return true;
   }
   if ('amyTog' in d) {

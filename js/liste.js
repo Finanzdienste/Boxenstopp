@@ -1500,8 +1500,13 @@ function aendere(s, op) {
       const r = AMY_ID.test(String(op.id)) && istObj(s.amy) ? s.amy[op.id] : null;
       if (!r || !istObj(op.z)) return;
       if (!istObj(s.amyWerte)) s.amyWerte = {};
-      const b = amyWertBereinigen({ at: op.at, z: { ...(s.amyWerte[op.id]?.z || {}), ...op.z } }, r);
+      // Werte von der Packung (pk) überschreibt keine spätere Schätzung der KI – nur eine andere Packung oder null (vergessen)
+      const alt = s.amyWerte[op.id]?.z || {};
+      const z = { ...alt };
+      for (const [k, w] of Object.entries(op.z)) if (!(alt[k]?.pk && istObj(w) && !w.pk)) z[k] = w;
+      const b = amyWertBereinigen({ at: op.at, z }, r);
       if (b) s.amyWerte[op.id] = b;
+      else delete s.amyWerte[op.id];
       return;
     }
     case 'amyWeg':

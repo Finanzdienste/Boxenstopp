@@ -44,7 +44,7 @@ export const DATENBANKEN = {
 export const ZUERST = 'beauty';
 /** So nennt sich die App den Datenbanken (Open Food Facts bittet darum). */
 export const KENNUNG = 'Boxenstopp (https://github.com/Finanzdienste/Boxenstopp)';
-const FELDER = ['code', 'product_name', 'product_name_de', 'generic_name', 'generic_name_de', 'brands', 'image_front_url', 'product_type', 'quantity', 'periods_after_opening', 'periods_after_opening_tags', 'labels_tags', 'categories_tags', 'ingredients_text', 'ingredients_text_de'];
+const FELDER = ['code', 'product_name', 'product_name_de', 'generic_name', 'generic_name_de', 'brands', 'image_front_url', 'product_type', 'quantity', 'periods_after_opening', 'periods_after_opening_tags', 'labels_tags', 'categories_tags', 'ingredients_text', 'ingredients_text_de', 'nutriments', 'product_quantity', 'product_quantity_unit'];
 const INHALT = 700; // so viel von den Inhaltsstoffen kommt in die Notiz
 
 /** Siegel der Datenbanken → Tags. */
@@ -170,7 +170,7 @@ const zeitlimit = (ms = WARTEN) => (typeof globalThis.AbortSignal?.timeout === '
  * oder null, wenn keine sie kennt. Ohne Netz, oder wenn eine nicht richtig
  * antwortet, ein Fehler. holen ist fetch (die Tests geben ihr eigenes).
  */
-export async function nachschlagen(code, { holen = (...a) => fetch(...a), signal } = {}) {
+export async function nachschlagen(code, { holen = (...a) => fetch(...a), signal, zuerst = ZUERST } = {}) {
   const c = codeBereinigen(code);
   if (!/^\d{8,14}$/.test(c)) return null;
   const frage = async (art) => {
@@ -179,14 +179,51 @@ export async function nachschlagen(code, { holen = (...a) => fetch(...a), signal
     if (!res.ok && res.status !== 404) throw new Error(`HTTP ${res.status}`);
     return res.json().catch(() => null);
   };
-  let art = ZUERST;
+  let art = DATENBANKEN[zuerst] ? zuerst : ZUERST;
   let json = await frage(art);
   const dort = andereDatenbank(json);
   if (dort && dort !== art) {
     art = dort;
     json = await frage(art);
   }
-  return produktAus(json, c, art);
+  const t = produktAus(json, c, art);
+  if (t) Object.defineProperty(t, 'naehrwerte', { value: naehrwerteAus(json), enumerable: false });
+  return t;
+}
+
+const zahl100 = (x, max) => {
+  const n = Number(x);
+  return Number.isFinite(n) && n >= 0 && n <= max ? Math.round(n * 10) / 10 : null;
+};
+
+/**
+ * Die Nährwerte von der Packung (Open Food Facts, je 100 g oder 100 ml):
+ * { kcal, p, kh, f, menge } – menge die Packung in g oder ml, sonst null.
+ * null, wenn kcal, Eiweiß, Kohlenhydrate oder Fett fehlen.
+ */
+export function naehrwerteAus(json) {
+  const p = json && json.status === 'success' ? json.product : null;
+  const n = p && typeof p.nutriments === 'object' ? p.nutriments : null;
+  if (!n) return null;
+  const kj = zahl100(n['energy-kj_100g'] ?? n.energy_100g, 4000); // energy_100g steht immer in kJ
+  const kcal = zahl100(n['energy-kcal_100g'], 950) ?? (kj !== null ? Math.round(kj / 4.184) : null);
+  const w = { kcal, p: zahl100(n.proteins_100g, 100), kh: zahl100(n.carbohydrates_100g, 100), f: zahl100(n.fat_100g, 100) };
+  if (Object.values(w).some((x) => x === null) || w.kcal > 950 || w.p + w.kh + w.f > 105) return null;
+  const m = Number(p.product_quantity);
+  const einheit = String(p.product_quantity_unit || 'g').toLowerCase();
+  w.menge = Number.isFinite(m) && m > 0 && m <= 10000 && (einheit === 'g' || einheit === 'ml') ? Math.round(m) : null;
+  return w;
+}
+
+/**
+ * Für eine Zutat im Rezept: die Nummer erst in Open Food Facts nachschlagen
+ * und die Nährwerte von der Packung holen – { name, marke, kcal, p, kh, f,
+ * menge } oder null (unbekannt oder ohne Nährwerte). Ohne Netz ein Fehler.
+ */
+export async function naehrwerteNachschlagen(code, opt = {}) {
+  const t = await nachschlagen(code, { ...opt, zuerst: 'food' });
+  if (!t?.naehrwerte) return null;
+  return { name: t.name, marke: t.marke, ...t.naehrwerte };
 }
 
 /* ------------------------------------------- Kennt sie keine: Claude sucht */

@@ -8658,8 +8658,8 @@
        "min": 6
       },
       {
-       "d": "3 Möhren ({moehren}) schälen und in feine Stifte schneiden → Schale 2",
-       "min": 9
+       "d": "3 Möhren ({moehren}) schälen und mit dem Sparschäler in dünne Bänder ziehen → Schale 2",
+       "min": 3
       },
       {
        "d": "{spitzkohl} Spitzkohl in feine Streifen schneiden → Schale 3",
@@ -8900,13 +8900,13 @@
    },
    "zeit": {
     "phasen": [
-     50,
+     40,
      25,
      10
     ],
-    "gesamt": 85
+    "gesamt": 75
    },
-   "time": 85,
+   "time": 75,
    "bild": "bilder/rezepte/erdnuss-nudeln.webp?v=38c6dc51"
   },
   {
@@ -15473,8 +15473,8 @@
        "min": 5
       },
       {
-       "d": "2 Möhren ({moehren}) schälen und in dünne Stifte schneiden → Schale 2",
-       "min": 6
+       "d": "2 Möhren ({moehren}) schälen und mit dem Sparschäler in dünne Bänder ziehen → Schale 2",
+       "min": 2
       },
       {
        "d": "3 Paprika (480 g) waschen, entkernen und in Streifen schneiden → Schale 3",
@@ -15715,13 +15715,13 @@
    },
    "zeit": {
     "phasen": [
-     45,
+     40,
      25,
      10
     ],
-    "gesamt": 80
+    "gesamt": 75
    },
-   "time": 80,
+   "time": 75,
    "bild": "bilder/rezepte/sweet-chili.webp?v=39e3c7e8"
   },
   {
