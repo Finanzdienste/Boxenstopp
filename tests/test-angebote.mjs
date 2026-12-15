@@ -428,6 +428,15 @@ const anfragenMock = (zuViel) => {
   const schon = lidlSchonGelesen(alt, passende);
   check(Object.keys(schon).join() === 'aktionsprospekt-a' && schon['aktionsprospekt-a'].angebote.length === 1 && schon['aktionsprospekt-a'].angebote[0].name === 'Skyr' && schon['aktionsprospekt-a'].eintrag.komplett === true, 'Schon gelesen: nur der ganz gelesene Prospekt mit seinen Lidl-Angeboten, der halbe nicht, Aldi nicht');
   check(Object.keys(lidlSchonGelesen({ ...alt, angebote: [] }, passende)).length === 0 && Object.keys(lidlSchonGelesen(null, passende)).length === 0 && Object.keys(lidlSchonGelesen(alt, [{ id: 'aktionsprospekt-c', von: '2026-11-16', bis: '2026-11-21' }])).length === 0, 'Schon gelesen: ohne alte Angebote, ohne alte Datei oder bei einem neuen Prospekt nichts');
+  // Lidl lädt denselben Prospekt mit neuer Kennung hoch: nicht noch einmal lesen (und bezahlen)
+  const altK = { quellen: [{ laden: 'Lidl', prospekte: [{ id: 'aktionsprospekt-14-12-2026-19-12-2026-96b48e', von: '2026-12-14', bis: '2026-12-19', seiten: 32, gelesen: 32, komplett: true }] }], angebote: [{ laden: 'Lidl', name: 'Skyr', preis: 0.99, von: '2026-12-14', bis: '2026-12-19' }] };
+  const neuK = { id: 'aktionsprospekt-14-12-2026-19-12-2026-c6980b', von: '2026-12-14', bis: '2026-12-19' };
+  const schonK = lidlSchonGelesen(altK, [neuK]);
+  check(schonK[neuK.id]?.angebote.length === 1, 'Schon gelesen: derselbe Prospekt mit neuer Kennung wird übernommen');
+  check(Object.keys(lidlSchonGelesen(altK, [{ ...neuK, bis: '2026-12-20' }])).length === 0
+    && Object.keys(lidlSchonGelesen(altK, [{ id: 'aktionsprospekt-21-12-2026-24-12-2026-c6980b', von: '2026-12-21', bis: '2026-12-24' }])).length === 0
+    && Object.keys(lidlSchonGelesen({ ...altK, quellen: [{ laden: 'Lidl', prospekte: [{ ...altK.quellen[0].prospekte[0], komplett: false }] }] }, [neuK])).length === 0,
+  'Schon gelesen: anderer Zeitraum, andere Woche oder halb gelesen – neu lesen');
 }
 
 // --- Diese und nächste Woche (Mo–Sa); sonntags gilt schon die neue Woche als „diese“

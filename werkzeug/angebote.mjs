@@ -539,12 +539,19 @@ export function lidlKi({ anthropic = ANTHROPIC_KEY, gemini = GEMINI_KEY, zuletzt
  * Welche Prospekte von vorher übernommen werden können: die, die der letzte
  * Lauf ganz gelesen hat (quellen[].prospekte) und deren Angebote noch in der
  * alten Datei stehen. Gibt je Prospekt-id die alten Angebote zurück.
+ * Lädt Lidl denselben Prospekt neu hoch, hängt nur eine andere Kennung an
+ * („…-19-12-2026-96b48e“ → „…-c6980b“, 14.12.2026: zweimal gelesen, doppelt
+ * bezahlt) – gleicher Name ohne die Kennung und gleicher Zeitraum gilt darum
+ * als derselbe Prospekt.
  */
+const lidlName = (id) => String(id || '').replace(/-[0-9a-f]{6}$/i, '');
+const gleicherProspekt = (x, p) => x.id === p.id
+  || (lidlName(x.id) === lidlName(p.id) && lidlName(p.id) !== String(p.id) && !!p.von && !!p.bis && x.von === p.von && x.bis === p.bis);
 export function lidlSchonGelesen(alt, passende) {
   const vorher = (alt?.quellen || []).find((q) => q.laden === 'Lidl');
   const aus = {};
   for (const p of passende) {
-    const schon = (vorher?.prospekte || []).find((x) => x.id === p.id && x.komplett);
+    const schon = (vorher?.prospekte || []).find((x) => x.komplett && gleicherProspekt(x, p));
     if (!schon) continue;
     const alte = (alt?.angebote || []).filter((a) => a.laden === 'Lidl' && a.von === schon.von);
     if (alte.length) aus[p.id] = { eintrag: schon, angebote: alte };
@@ -604,7 +611,7 @@ async function lidl(alt) {
     if (schon[p.id]) {
       melde(`${p.id}: beim letzten Lauf schon ganz gelesen, ${schon[p.id].angebote.length} Angebote übernommen`);
       angebote.push(...schon[p.id].angebote);
-      prospekte.push({ ...schon[p.id].eintrag, uebernommen: true });
+      prospekte.push({ ...schon[p.id].eintrag, id: p.id, uebernommen: true });
       continue;
     }
     const f = (await hole(`https://endpoints.leaflets.schwarz/v4/flyer?flyer_identifier=${p.id}&region_id=0&region_code=0`, { json: true })).flyer;
