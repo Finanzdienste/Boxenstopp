@@ -181,6 +181,10 @@ Rangliste. Nicht erlaubt bleibt, was man selbst dazuerfindet.
   schätzen), dann nach einer festen Regel sortieren und die Regel in einem
   Satz nennen – nicht nach Gefühl, und danach keine einzelnen Plätze
   umschieben.
+  Gibt es keine Karte (Weihnachtsmarkt, Stadtfest), von Anfang an alles
+  durchrechnen, was es dort üblicherweise geben kann, deftig wie süß (Tobi,
+  16.12.2026: „Du sollst selbstverständlich alles berücksichtigen“) – nicht
+  erst nach und nach Gerichte nachschieben, sonst ändert sich die Rangfolge.
 
 ## Rezepte
 - 8 Boxen, ordentlich gewürzt, Mengen in handelsüblichen Packungsgrößen.
