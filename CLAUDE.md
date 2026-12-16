@@ -165,6 +165,8 @@ Rangliste. Nicht erlaubt bleibt, was man selbst dazuerfindet.
 - **Mehrere Gerichte nacheinander** gehen (Tobi, 16.12.2026: „Ich kann ja
   auch mehrere Sachen nacheinander essen“) – aber nie zweimal dasselbe
   Gericht („Ich möchte nicht zwei mal das gleiche essen“).
+- **Keine Kohlwurst** (Tobi, 16.12.2026) – ein Gericht, zu dem sie laut
+  Karte gehört, fällt raus (weglassen geht ja nicht).
 - **Nicht zu fleischig** (Tobi, 14.12.2026: „Ich mags nicht wenn mehr als 50%
   des Volumens Fleisch sind“): höchstens die Hälfte auf dem Teller ist
   Fleisch – also kein Steak, kein halbes Hähnchen und kein Fleischspieß als
