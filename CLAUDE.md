@@ -162,6 +162,9 @@ doch so gedacht“). Einen solchen Zusatz darf man auch zweimal nehmen, wenn
 es das Beste ist (Tobi, 14.12.2026: „Ich kann auch 2x 100g bestellen oder so
 wenn dus für optimal hälst“) – das ist dann eine eigene Variante in der
 Rangliste. Nicht erlaubt bleibt, was man selbst dazuerfindet.
+- **Mehrere Gerichte nacheinander** gehen (Tobi, 16.12.2026: „Ich kann ja
+  auch mehrere Sachen nacheinander essen“) – aber nie zweimal dasselbe
+  Gericht („Ich möchte nicht zwei mal das gleiche essen“).
 - **Nicht zu fleischig** (Tobi, 14.12.2026: „Ich mags nicht wenn mehr als 50%
   des Volumens Fleisch sind“): höchstens die Hälfte auf dem Teller ist
   Fleisch – also kein Steak, kein halbes Hähnchen und kein Fleischspieß als
