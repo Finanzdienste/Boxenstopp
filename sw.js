@@ -52,7 +52,7 @@
  * ändert, muss diese Datei nicht anfassen.
  */
 
-const VERSION = 'v113';
+const VERSION = 'v114';
 const CACHE = `boxenstopp-${VERSION}`;
 const BILDER = 'boxenstopp-bilder-v1';
 const DATEN = 'boxenstopp-daten-v1';
@@ -133,6 +133,7 @@ const SHELL = [
   './js/sachen.js',
   './js/foto.js',
   './js/bildzoom.js',
+  './js/freistellen.js',
   './js/ansicht-sachen-app.js',
   './js/ansicht-kochhinweis.js',
   './js/ansicht-nachricht.js',
@@ -192,6 +193,18 @@ self.addEventListener('install', (event) => {
   const holen = (cache, url) => frisch(url)
     .then((res) => (res && res.ok ? cache.put(url, res) : null))
     .catch(() => null);
+  // Die Bildchen ändern sich selten: Liegt eins schon in einem Vorrat (die Fassung davor), nur
+  // nachfragen, ob es noch dasselbe ist (If-None-Match mit seinem ETag – „304“ kostet keine Daten); hat es
+  // sich geändert, kommt das neue. Ohne ETag ganz laden, ohne Netz das alte behalten.
+  const bildchen = (cache, url) => caches.match(url)
+    .then((alt) => {
+      const etag = alt && alt.headers.get('etag');
+      if (!etag) return holen(cache, url);
+      return fetch(new Request(url, { cache: 'no-store', headers: { 'If-None-Match': etag } }))
+        .then((res) => (res.status !== 304 && res.ok ? cache.put(url, res) : cache.put(url, alt)))
+        .catch(() => cache.put(url, alt));
+    })
+    .catch(() => holen(cache, url));
   // Die App selbst muss ganz da sein: Fehlt eine Datei (schlechtes Netz), gilt das Update nicht –
   // sonst flöge beim Aktivieren die alte, vollständige Fassung weg, und ohne Netz fehlte ein Stück
   const streng = (cache, url) => frisch(url).then((res) => {
@@ -207,7 +220,7 @@ self.addEventListener('install', (event) => {
           .then((res) => (res.ok ? res.json() : []))
           .then((namen) => Promise.all(namen
             .filter((n) => /^[a-z0-9-]+$/.test(n))
-            .map((n) => holen(cache, `./bilder/zutaten/${n}.svg`))))
+            .map((n) => bildchen(cache, `./bilder/zutaten/${n}.svg`))))
           .catch(() => null),
       ]))
       .then(() => self.skipWaiting()),

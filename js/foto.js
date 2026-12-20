@@ -39,7 +39,11 @@ export async function fotoVorbereiten(datei, kante = KANTE) {
   const c = document.createElement('canvas');
   c.width = Math.max(1, Math.round(b * s));
   c.height = Math.max(1, Math.round(h * s));
-  c.getContext('2d').drawImage(bild, 0, 0, c.width, c.height);
+  const ctx = c.getContext('2d');
+  // Weiß darunter: Ein freigestelltes PNG (durchsichtig) würde als JPEG sonst schwarz
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.drawImage(bild, 0, 0, c.width, c.height);
   if (typeof bild.close === 'function') bild.close();
   const blob = await new Promise((ok) => { c.toBlob(ok, 'image/jpeg', 0.82); });
   if (!blob) throw new Error('kein Bild');

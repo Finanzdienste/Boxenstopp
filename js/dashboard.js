@@ -4,8 +4,9 @@
  * tests/test-gaeste.mjs prüft es in Node.
  *
  *   inhaltVon(stand, { hilfe, heute }) → {
- *     sachen:   { anzahl, listen: [{ id, name, bild, dinge: [{ id, name, marke, tags, notiz, foto, code, quelle, wertung }] }] }
- *               (eigene Reihenfolge; Sachen ohne Liste zuletzt unter „Ohne Liste“)
+ *     sachen:   { anzahl, listen: [{ id, name, bild, dinge: [{ id, name, marke, farbe, tags, notiz, foto, code, quelle, wertung }] }] }
+ *               (eigene Reihenfolge, Unterlisten unter ihrer Liste mit dem Weg als Namen
+ *               – „Make-up › Lippen“; Sachen ohne Liste zuletzt unter „Ohne Liste“)
  *     einkauf:  { offen: [Name], erledigt: n }     die Einkaufsliste (offen nach Namen)
  *     rezepte:  [{ name, tags }]                   eigene Rezepte (amy), nach Namen
  *     notizen:  [{ titel, tags, geaendert }]       Notizblätter, das neueste zuerst
@@ -17,7 +18,7 @@
  * geschrieben hat – das Dashboard zeigt, was jemand in der App hat, nicht mehr.
  * hilfe: { rezeptName(rid), zutatName(k) } wie bei einzelheiten.js.
  */
-import { inventarBereinigen, listenVon, dingeIn, sortiert, dingName } from './inventar.js';
+import { inventarBereinigen, listenBaum, listenPfad, dingeIn, sortiert, dingName } from './inventar.js';
 import { erledigt } from './liste.js';
 import { tagsBereinigen } from './amy.js';
 
@@ -35,6 +36,7 @@ const dingKurz = (d) => ({
   id: d.id,
   name: dingName(d),
   marke: String(d.name || '').trim() ? d.marke : '',
+  farbe: d.farbe || '',
   tags: d.tags || [],
   notiz: d.notiz || '',
   foto: d.foto?.pfad || '',
@@ -48,7 +50,8 @@ export function inhaltVon(stand, { hilfe = {}, heute = new Date() } = {}) {
 
   // Sachen – in ihren Listen, in der eigenen Reihenfolge
   const inv = inventarBereinigen(s.inventar);
-  const listen = listenVon(inv).map((l) => ({ id: l.id, name: String(l.name || '').trim() || 'Ohne Namen', bild: l.bild, dinge: sortiert(dingeIn(inv, l.id), 'eigen').map(dingKurz) }));
+  const listenName = (l) => String(l.name || '').trim() || 'Ohne Namen';
+  const listen = listenBaum(inv).map(({ l }) => ({ id: l.id, name: listenPfad(inv, l.id).map(listenName).join(' › '), bild: l.bild, dinge: sortiert(dingeIn(inv, l.id), 'eigen').map(dingKurz) }));
   const ohne = dingeIn(inv, null);
   if (ohne.length) listen.push({ id: '', name: 'Ohne Liste', bild: 'package', dinge: sortiert(ohne, 'eigen').map(dingKurz) });
 

@@ -124,7 +124,15 @@ export const AMY_DEKO = ['sparkles', 'ribbon', 'pink-heart'];
 /* Für den Haushalt: Räume und Bereiche (js/haushalt.js). */
 export const HAUS_BILDER = ['fork-and-knife-with-plate', 'bathtub', 'couch-and-lamp', 'bed', 'door', 'books', 't-shirt', 'potted-plant', 'house', 'sparkles', 'lotion-bottle', 'bucket', 'light-bulb'];
 /* Für die Listen der Sachen (js/inventar.js): ein Bildchen je Liste zum Aussuchen. */
-export const INVENTAR_BILDER = ['womans-clothes', 'dress', 't-shirt', 'jeans', 'coat', 'high-heeled-shoe', 'running-shoe', 'lipstick', 'nail-polish', 'lotion-bottle', 'ring', 'gem-stone', 'handbag', 'sunglasses', 'books', 'package'];
+export const INVENTAR_BILDER = [
+  'womans-clothes', 'dress', 't-shirt', 'jeans', 'shorts', 'coat', 'scarf', 'gloves', 'socks', 'bikini', 'one-piece-swimsuit', 'kimono', 'necktie', 'billed-cap', 'womans-hat',
+  'high-heeled-shoe', 'running-shoe', 'flat-shoe', 'womans-sandal', 'womans-boot',
+  'lipstick', 'kiss-mark', 'mouth', 'eye', 'nail-polish', 'sparkles', 'mirror', 'lotion-bottle', 'sponge', 'soap', 'bubbles', 'droplet', 'toothbrush', 'razor', 'scissors',
+  'ring', 'gem-stone', 'prayer-beads', 'crown', 'ribbon', 'watch', 'handbag', 'purse', 'clutch-bag', 'backpack', 'luggage', 'shopping-bags', 'sunglasses',
+  'teacup-without-handle', 'hot-beverage', 'bubble-tea', 'cup-with-straw', 'glass-of-milk', 'beverage-box', 'tropical-drink', 'wine-glass', 'chocolate-bar', 'candy',
+  'pill', 'herb', 'potted-plant', 'tulip', 'candle', 'wrapped-gift', 'teddy-bear', 'artist-palette', 'paintbrush', 'notebook', 'books',
+  'video-game', 'headphone', 'mobile-phone', 'camera', 'musical-note', 'pink-heart', 'star', 'sun', 'package',
+];
 
 /** Alle Bildchen, die die App braucht – für werkzeug/zutaten-bilder.mjs und die Tests. */
 export const ALLE_BILDER = [...new Set([...Object.values(ZUTAT_BILD), ...Object.values(KAT_BILD), ...WORTE.map(([, b]) => b), ...AMY_BILDER, ...AMY_DEKO, ...HAUS_BILDER, ...INVENTAR_BILDER])].sort();

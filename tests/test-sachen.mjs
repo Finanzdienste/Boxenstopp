@@ -499,6 +499,14 @@ check(zA?.token === SCHLUESSEL && zA.name === 'Amy' && (await amy.evaluate(() =>
 check((await gespeichert(amy, 'boxenstopp.ki.v1'))?.schluessel === AKEY, 'der KI-Schlüssel aus dem Link steht in boxenstopp.ki.v1');
 check(await vorschlaege(amy) && await amy.isHidden('#s-karte') && await bis(async () => (await amy.textContent('#sync-text')) === 'Geteilt') && /nur für dich/i.test(await amy.innerText('#s-kopf')) && await amy.isHidden('#s-ios-dlg'), 'danach: die Sachen (noch leer, mit Vorschlägen), keine Karte, oben „Geteilt“, im Kopf „nur für dich“ – auf Android kein iPhone-Popup');
 
+/** Welche Sache offen ist – als Blatt (Lesen) oder als Formular. */
+const offen = async (p) => ((await p.locator('#inv-name').count()) ? p.inputValue('#inv-name') : (await p.locator('.inv-blatt-name').count()) ? p.locator('.inv-blatt-name').innerText() : '');
+/** Vom Blatt ins Formular („Bearbeiten“). */
+async function bearbeiten(p) {
+  await p.click('[data-act="inv-aendern"]');
+  await p.waitForSelector('#inv-name');
+}
+
 // Liste aus dem Vorschlag, eine Sache mit allem
 await amy.click('#inv [data-inv-vorschlag="Kleidung"]');
 check(await bis(() => !!listeId('Kleidung')) && (await amy.innerText('#inv-titel')) === 'Kleidung', 'Liste aus dem Vorschlag: „Kleidung“ steht in sachen.json und ist gleich offen');
@@ -536,9 +544,10 @@ await amy.fill('#inv-suche', '');
 await amy.click('[data-act="inv-scannen"][data-zweck="finden"]');
 await amy.waitForSelector('#scan-dlg[open]');
 await amy.setInputFiles('#scan-datei', BILD);
-check(await bis(async () => (await amy.locator('#inv-name').count()) === 1 && (await amy.inputValue('#inv-name')) === 'Blümchenbluse') && await bis(async () => (await amy.innerText('#toast')).includes('Hast du schon')), '„Hab ich das schon?“ mit einem Strichcode, den es gibt: öffnet die Sache – „Hast du schon“');
+check(await bis(async () => (await amy.locator('#inv-blatt').count()) === 1 && (await offen(amy)) === 'Blümchenbluse') && await bis(async () => (await amy.innerText('#toast')).includes('Hast du schon')), '„Hab ich das schon?“ mit einem Strichcode, den es gibt: öffnet die Sache – „Hast du schon“');
 
 // Ein Foto: ins Daten-Repo, in sachen.json nur pfad und sha
+await bearbeiten(amy);
 await amy.setInputFiles('#inv-foto-datei', BILD);
 const fotoPfad = () => sache('Blümchenbluse')?.foto?.pfad || '';
 check(await bis(() => FOTO_PFAD.test(fotoPfad()) && !!gh.zustand.roh[fotoPfad()], 8000) && gh.zustand.roh[fotoPfad()].subarray(0, 3).toString('hex') === 'ffd8ff', `Foto: als JPEG ins Daten-Repo unter sachen/sd-…jpg (${fotoPfad()})`);
@@ -613,7 +622,7 @@ check(await bis(() => amy.evaluate(() => !document.querySelector('#zoom-dlg[open
 
 // Neu laden: was die Seite lädt – nur aus sachen/, ../js, ../css, ../schrift, ../bilder, alles da
 await amy.click('[data-act="inv-ding-zu"]');
-await amy.click('[data-act="inv-zu"]');
+check(await bis(async () => (await amy.locator('#inv .inv-liste-k').count()) > 0), 'Zurück: wieder bei allen Listen, wo gescannt wurde');
 const angefragt = [];
 const anfragen = [];
 const merkeAnfrage = (r) => { const x = new URL(r.url()); if (x.origin === ORIGIN) angefragt.push(x.pathname); };
@@ -648,11 +657,14 @@ check(await bis(async () => (await tobi.locator('.inv-ding-k').count()) === 2) &
 const rockId = sache('Abendrock').id;
 await amy.click(`[data-inv-liste="${kleidungId}"]`);
 await amy.click('[data-inv-ding]:has-text("Abendrock")');
+await bearbeiten(amy);
 await amy.click('[data-act="inv-ding-weg"]');
 check(await bis(async () => (await amy.innerText('#toast')).includes('„Abendrock“ gelöscht')) && await bis(() => !sache('Abendrock') && !!sachen()?.weg?.[rockId]), 'Löschen: weg aus sachen.json, in weg steht sie – unten „Rückgängig“');
+check(await bis(async () => (await amy.locator('#inv-titel').innerText()).includes('Kleidung') && (await amy.locator('#inv-blatt, #inv-ding').count()) === 0), 'nach dem Löschen steht man in ihrer Liste (Kleidung), nicht in einer leeren Sache');
 await amy.click('#toast button');
 check(await bis(() => !!sache('Abendrock') && !(rockId in (sachen()?.weg || {}))), 'Rückgängig: wieder da, nicht mehr in weg');
-await bis(async () => (await amy.locator('#inv-name').count()) === 1 && (await amy.inputValue('#inv-name')) === 'Abendrock');
+await bis(async () => (await offen(amy)) === 'Abendrock');
+await bearbeiten(amy);
 await amy.click('[data-act="inv-ding-weg"]');
 check(await bis(() => !sache('Abendrock') && !!sachen()?.weg?.[rockId]), 'noch einmal gelöscht: gelöscht steht in weg');
 check(await bis(async () => (await tobi.locator('.inv-ding-k').count()) === 1, 8000), 'und auf Tobis Handy ist sie auch weg');
@@ -729,7 +741,7 @@ await sc.click('[data-scan="licht"]');
 check(await bis(async () => (await sc.locator('[data-scan="licht"]').getAttribute('aria-pressed')) === 'false') && JSON.stringify(await sc.evaluate(() => window.__kamera.licht)) === '[true,false]', 'und wieder aus');
 await sc.evaluate((c) => { window.__code = c; window.__still = false; }, LIPPEN);
 check(await bis(async () => (await sc.locator('#scan-dlg[open]').count()) === 0) && await bis(() => { const d = mitNummer(LIPPEN); return d?.name === 'Lippenstift testrot' && d.marke === 'Testmarke' && d.liste === makeupId; }, 8000), 'Das Handy liest den Code im Live-Bild, der Scanner geht zu: in Open Beauty Facts nachgeschlagen und gleich angelegt – Name, Marke, in „Make-up“');
-check(await bis(() => FOTO_PFAD.test(mitNummer(LIPPEN)?.foto?.pfad || '') && gh.zustand.roh[mitNummer(LIPPEN).foto.pfad]?.subarray(0, 3).toString('hex') === 'ffd8ff', 8000) && db.bilder >= 1 && db.anfragen[0]?.host === 'world.openbeautyfacts.org', 'das Bild der Datenbank ist ihr Foto – als JPEG ins Daten-Repo');
+check(await bis(() => FOTO_PFAD.test(mitNummer(LIPPEN)?.foto?.pfad || '') && /\.png$/.test(mitNummer(LIPPEN).foto.pfad) && gh.zustand.roh[mitNummer(LIPPEN).foto.pfad]?.subarray(0, 4).toString('hex') === '89504e47', 8000) && db.bilder >= 1 && db.anfragen[0]?.host === 'world.openbeautyfacts.org', 'das Bild der Datenbank ist ihr Foto – ohne Hintergrund als PNG ins Daten-Repo');
 check(await sc.evaluate(() => window.__kamera.gestoppt >= 1), 'danach ist die Kamera aus');
 
 claude.antwort = claudeFindet({ gefunden: true, name: 'Wanderschuhe Grau', marke: 'Bergfest', liste: 'Make-up', tags: ['grau'], url: SEITE, seite: 'beispiel-shop.de' }, SEITE);
@@ -737,7 +749,7 @@ await sc.click('[data-act="inv-ding-zu"]');
 await sc.evaluate((c) => { window.__code = c; }, SCHUHE);
 await sc.click('[data-act="inv-scannen"][data-zweck="neu"]');
 check(await bis(() => { const d = mitNummer(SCHUHE); return d?.name === 'Wanderschuhe Grau' && d.marke === 'Bergfest' && d.quelle?.url === SEITE && d.liste === makeupId; }, 10000), 'Kennt keine Datenbank die Nummer: mit dem Schlüssel von Anthropic sucht Claude (nachgebaut) – Name, Marke, die Seite als Quelle');
-check(await bis(() => FOTO_PFAD.test(mitNummer(SCHUHE)?.foto?.pfad || '') && gh.zustand.roh[mitNummer(SCHUHE).foto.pfad]?.subarray(0, 3).toString('hex') === 'ffd8ff', 8000) && shop.anfragen.length === 1 && shop.anfragen[0].rumpf.seite === SEITE && shop.anfragen[0].kopf['x-schluessel-hash'] === createHash('sha256').update(AKEY).digest('hex') && !JSON.stringify(shop.anfragen[0]).includes(AKEY), 'das Bild der Shopseite (Funktion produkt-bild, nachgebaut) ist ihr Foto – an die Funktion nur die Seite und die Prüfsumme');
+check(await bis(() => FOTO_PFAD.test(mitNummer(SCHUHE)?.foto?.pfad || '') && /\.png$/.test(mitNummer(SCHUHE).foto.pfad) && gh.zustand.roh[mitNummer(SCHUHE).foto.pfad]?.subarray(0, 4).toString('hex') === '89504e47', 8000) && shop.anfragen.length === 1 && shop.anfragen[0].rumpf.seite === SEITE && shop.anfragen[0].kopf['x-schluessel-hash'] === createHash('sha256').update(AKEY).digest('hex') && !JSON.stringify(shop.anfragen[0]).includes(AKEY), 'das Bild der Shopseite (Funktion produkt-bild, nachgebaut) ist ihr Foto – an die Funktion nur die Seite und die Prüfsumme');
 const suche = claude.anfragen.find((x) => Array.isArray(x.rumpf.tools));
 check(suche?.kopf['x-api-key'] === AKEY && suche.rumpf.messages[0].content[0].text.endsWith(SCHUHE) && !JSON.stringify(suche.rumpf).includes('Blümchenbluse'), 'an Claude nur die Nummer (und die Namen der Listen) – nichts von den Sachen');
 

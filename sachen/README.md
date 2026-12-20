@@ -7,7 +7,13 @@ Tags, Notiz und Strichcode. Sortieren, Suchen, „Hab ich das schon?“, Scannen
 mit Nachschlagen (Open Beauty Facts & Co., Claude im Internet, das Bild der
 Shopseite über die Supabase-Funktion `produkt-bild`), Scanner mit
 Taschenlampe und Kamera-Suche, das Foto an die KI; ein Foto antippen zeigt
-es groß zum Hineinzoomen (`../js/bildzoom.js`, seit Sachen v3). Bis v82 war das der Teil
+es groß zum Hineinzoomen (`../js/bildzoom.js`, seit Sachen v3). Seit Sachen
+v25 (Boxenstopp v114) nach Marielles Skizze: Unterlisten (Make-up › Lippen ›
+Lipgloss), eine Sache als Blatt mit Marke, Farbe, Liste, Sternen, Tags,
+Verbrauch, „Passt dazu“ und „Erhältlich bei“ – Marke, Tags, Läden und die
+Liste zum Antippen –, Felder je Liste ausblenden (das orange ×), Produktbilder
+ohne Hintergrund (`../js/freistellen.js`) und 78 Bildchen; Einzelheiten im
+README von Boxenstopp unter „Nach Marielles Skizze“. Bis v82 war das der Teil
 „Sachen“ in Amys Bereich von Boxenstopp (Daten in `liste.json` unter
 `inventar`); seit v83 ist es diese App, weil Amy die Sachen als eigene App
 wollte. Tobi, als Marielle dazukam: „ich will auch ne Sachen und Listen app
@@ -143,9 +149,14 @@ Deploy, solange der alte Worker lief, ein gemischter Stand im Vorrat, etwa
 eine neue `../js/bilder.js` neben einer alten `app.js`. Andere Adressen unter
 `sachen/`: erst Netz (höchstens 4 s), sonst der Vorrat, als Ersatz immer
 `./index.html` dieser App; abgelegt ohne den Teil hinter `#` (darin steht der
-Zugang). Die Bildchen (`BILDCHEN`, nicht in `SHELL`) kommen aus dem Vorrat
-und werden parallel erneuert. GitHub, Datenbanken und Supabase gehen am
-Worker vorbei.
+Zugang). Die Bildchen (`BILDCHEN`, nicht in `SHELL`, alle aus
+`INVENTAR_BILDER` und der Glitzer – `test-sachen.mjs` prüft das) kommen aus dem
+Vorrat und werden parallel erneuert. Ein neuer Worker lädt sie beim
+Installieren nicht alle 78 neu (seit v25, ebenso Boxenstopps `sw.js` seit
+v114): Liegt eins schon im Vorrat, fragt er mit dessen ETag nach
+(`If-None-Match`) – „304“ heißt unverändert, dann nimmt er das alte; nur ein
+geändertes kommt neu, ohne Netz bleibt das alte. GitHub, Datenbanken und
+Supabase gehen am Worker vorbei.
 
 **Updates** kommen nur mit einer neuen `VERSION`: Der Browser schaut bei
 Seitenaufrufen nach `sw.js`, die App beim Start (`registration.update()`,
@@ -203,3 +214,12 @@ Repo, Lila, ohne Netz). Die Seite öffnet dort
 `html[data-bereit]`). Den Umzug von Boxenstopps Seite aus – ältere
 Fassungen, Fehlschlag, Gast, Sachen nur auf dem Gerät, Knopf und Hinweis in
 Amys Bereich – prüft `tests/test-umzug.mjs`.
+
+`tests/test-sachen-blatt.mjs` prüft, was nach Marielles Skizze dazukam
+(Sachen v25): Unterlisten, das Blatt, Marke/Tags/Läden/Liste antippen,
+Verbrauch (auch ohne Netz), „Passt dazu“ in beide Richtungen, das × je Liste,
+Zurück auf dem gekommenen Weg, Löschen mit Unterlisten und Rückgängig, ein
+Bild aus der Datenbank ohne Hintergrund, „Hintergrund weg“ mit Rückgängig und
+auf unruhigem Grund, Dashboard und Aktivität. `tests/test-freistellen.mjs`
+prüft `../js/freistellen.js` allein (in Node und im Browser, mit erfundenen
+Bildern).

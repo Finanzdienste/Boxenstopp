@@ -32,7 +32,7 @@
  * Fassung sie wieder um. Die Sachen-App führt nur zusammen (liest liste.json,
  * schreibt sie nie); aus liste.json nimmt sie Boxenstopp (app.js).
  */
-import { inventarBereinigen, inventarAnwenden, inventarZusammen, leerInventar, hatInventar, LISTE_ID, DING_ID, MAX_LISTEN, MAX_DINGE } from './inventar.js';
+import { inventarBereinigen, inventarAnwenden, inventarZusammen, leerInventar, hatInventar, opDing, opInvListe, LISTE_ID, DING_ID, MAX_LISTEN, MAX_DINGE } from './inventar.js';
 import { API, DATEN, privatLesen, privatSchreiben } from './speicher.js';
 
 export const SACHEN_PFAD = 'sachen.json';
@@ -133,6 +133,50 @@ export function sachenNachricht(paket, vorher, nachher, { name = '' } = {}) {
   return `${wer}Sachen, ${n} ${n === 1 ? 'Änderung' : 'Änderungen'}`;
 }
 
+/*
+ * Eine ältere Fassung (vor Boxenstopp v114 / Sachen v25) kennt Unterlisten,
+ * ausgeblendete Felder, Farbe, Läden, „Passt dazu“, Verbrauch und PNG-Fotos
+ * nicht: Schreibt sie sachen.json (etwa ein Handy, das offline Gemerktes
+ * schickt, bevor die neue Fassung da ist), fehlen diese Schlüssel in der
+ * Datei – die neue Fassung schreibt sie immer, auch leer. Dann kommt, was
+ * dieses Handy davon kannte (bekannt), wieder dazu: als Änderungen mit der
+ * Zeit der Sache (eine spätere Änderung gewinnt weiter), die gleich mitgehen –
+ * wie listeNachtrag in speicher.js. Ebenso Listen, die sie über ihre Grenze
+ * von 30 hinaus weggelassen hat (ohne sie zu löschen: nicht in weg).
+ */
+const LISTE_NEU = ['eltern', 'aus'];
+const DING_NEU = ['farbe', 'laeden', 'passt', 'verbrauch'];
+export function sachenNachtrag(roh, stand, bekannt) {
+  const teil = (x, k) => (istObj(x?.inventar?.[k]) ? x.inventar[k] : {});
+  const [rl, rd, bl, bd, sl, sd] = [teil(roh, 'listen'), teil(roh, 'dinge'), teil(bekannt, 'listen'), teil(bekannt, 'dinge'), teil(stand, 'listen'), teil(stand, 'dinge')];
+  const veraltet = (x, keys) => istObj(x) && keys.some((k) => !(k in x));
+  const gleich = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+  const ops = [];
+  const alteFassung = Object.values(rl).some((l) => veraltet(l, LISTE_NEU)) || Object.values(rd).some((d) => veraltet(d, DING_NEU));
+  if (!alteFassung) return ops;
+  for (const [id, b] of Object.entries(bl)) {
+    const l = sl[id];
+    if (!l) {
+      if (!stand?.weg?.[id] && !rl[id]) ops.push(opInvListe(b, b.by, b.geaendert));
+      continue;
+    }
+    if (!veraltet(rl[id], LISTE_NEU)) continue;
+    const neu = { ...l };
+    for (const k of LISTE_NEU) if (!(k in rl[id])) neu[k] = b[k];
+    if (!gleich(neu.eltern, l.eltern) || !gleich(neu.aus, l.aus)) ops.push(opInvListe(neu, l.by, l.geaendert));
+  }
+  for (const [id, b] of Object.entries(bd)) {
+    const d = sd[id];
+    if (!d || !veraltet(rd[id], DING_NEU)) continue;
+    const neu = { ...d };
+    for (const k of DING_NEU) if (!(k in rd[id])) neu[k] = b[k];
+    // Ein freigestelltes Foto (PNG) kannte sie nicht und ließ es weg
+    if (!d.foto && /\.png$/.test(String(b.foto?.pfad || ''))) neu.foto = b.foto;
+    if ([...DING_NEU, 'foto'].some((k) => !gleich(neu[k], d[k]))) ops.push(opDing(neu, d.by, d.geaendert));
+  }
+  return ops;
+}
+
 /** sachen.json für speicher.js github() – eigene Schlüssel im Speicher des Geräts, getrennt von liste.json. */
 export const ART_SACHEN = {
   pfad: SACHEN_PFAD,
@@ -140,7 +184,7 @@ export const ART_SACHEN = {
   bereinigen: sachenBereinigen,
   anwenden: sachenAnwenden,
   nachricht: sachenNachricht,
-  nachtrag: () => [],
+  nachtrag: sachenNachtrag,
   speicher: { github: 'boxenstopp.sachen.github.v1', offen: 'boxenstopp.sachen.offen.v1' },
 };
 

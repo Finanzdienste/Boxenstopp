@@ -352,6 +352,14 @@ async function geraet({ leser = false, schluessel = '', kamera = false } = {}) {
 }
 
 /** Scannen über den Scanner: Der Test-Browser hat keine Kamera – das Foto geht über „Mit der Kamera-App“ hinein. */
+/** Welche Sache offen ist – als Blatt (Lesen) oder als Formular. */
+const offen = async (p) => ((await p.locator('#inv-name').count()) ? p.inputValue('#inv-name') : (await p.locator('.inv-blatt-name').count()) ? p.locator('.inv-blatt-name').innerText() : '');
+/** Vom Blatt ins Formular („Bearbeiten“). */
+async function bearbeiten(p) {
+  await p.click('[data-act="inv-aendern"]');
+  await p.waitForSelector('#inv-name');
+}
+
 async function scanne(p, zweck) {
   await p.click(`[data-act="inv-scannen"][data-zweck="${zweck}"]`);
   await p.waitForSelector('#scan-dlg[open]');
@@ -439,13 +447,17 @@ await m.fill('#inv-suche', 'zara');
 check(await bis(async () => (await m.locator('#inv-inhalt .inv-ding-k b').allInnerTexts()).join() === 'Lederjacke') && (await m.locator('#inv-inhalt .inv-ding-k').innerText()).includes('Kleidung'), 'Suche „zara“ findet die Lederjacke – mit ihrer Liste');
 await m.fill('#inv-suche', '');
 await scanne(m, 'finden');
-check(await bis(async () => (await m.locator('#inv-name').count()) === 1 && (await m.inputValue('#inv-name')) === 'Lederjacke') && (await m.locator('#toast').innerText()).includes('Hast du schon'), 'Hab ich das schon? – scannen öffnet die Lederjacke: „Hast du schon“');
+check(await bis(async () => (await m.locator('#inv-blatt').count()) === 1 && (await offen(m)) === 'Lederjacke') && (await m.locator('#toast').innerText()).includes('Hast du schon'), 'Hab ich das schon? – scannen öffnet die Lederjacke: „Hast du schon“');
 check(await m.locator('#scan-dlg[open]').count() === 0, 'der Scanner ist danach zu');
 // Baut die App die Ansicht neu, während die Kamera für ein Foto offen ist (etwa beim Abgleich): Das Foto kommt trotzdem an
 const fotoVorher = pfad();
+await bearbeiten(m);
 await m.evaluate(() => { window.__altesFeld = document.querySelector('#inv-foto-datei'); });
 await m.click('[data-act="inv-ding-zu"]');
+check(await bis(async () => (await m.locator('.inv-liste-k').count()) >= 1), 'Zurück führt dahin, wo man gescannt hat: alle Listen');
+await m.click(`[data-inv-liste="${Object.values(sachenStand().inventar.listen)[0].id}"]`);
 await m.click('[data-inv-ding]:has-text("Lederjacke")');
+await bearbeiten(m);
 check(await bis(async () => (await m.locator('#inv-name').count()) === 1) && await m.evaluate(() => !document.contains(window.__altesFeld) && !!document.querySelector('#inv-foto-datei')), 'Neu gezeichnet: das Feld von vorher hängt nicht mehr im Dokument');
 await m.evaluate(async () => {
   const f = new window.File([await (await fetch('icon-512.png')).blob()], 'foto.png', { type: 'image/png' });
@@ -479,7 +491,9 @@ await m.fill('#inv-name', 'Gürtel');
 await m.selectOption('#inv-liste', kleidungId);
 check(await bis(() => ding('Gürtel')?.liste === kleidungId && ding('Gürtel')?.reihe === 3), 'Die Liste wählen: der Gürtel kommt in „Kleidung“, ans Ende');
 await m.click('[data-act="inv-ding-zu"]');
-check(await bis(async () => (await m.locator('#inv-titel').innerText()) === 'Kleidung' && (await namen()) === 'Abendkleid,Lederjacke,Gürtel'), 'Zurück führt in seine Liste');
+check(await bis(async () => (await m.locator('.inv-liste-k').count()) >= 1 && (await m.locator('#inv-titel').count()) === 0), 'Zurück führt dahin, wo man eingetragen hat: alle Listen');
+await m.click(`[data-inv-liste="${kleidungId}"]`);
+check(await bis(async () => (await m.locator('#inv-titel').innerText()) === 'Kleidung' && (await namen()) === 'Abendkleid,Lederjacke,Gürtel'), 'und in „Kleidung“ steht der Gürtel am Ende');
 
 // Scannen in einer Liste: nachschlagen und gleich anlegen – mit dem Bild der Datenbank als Foto
 db.produkte[LIPPEN] = { art: 'beauty', name: 'lippenstift testrot', marke: 'testmarke,testkonzern', bild: true, mehr: { quantity: '4 g', labels_tags: ['en:vegan'], categories_tags: ['en:make-up', 'en:lipsticks'], periods_after_opening_tags: ['en:24-months'], ingredients_text: 'Ricinus Communis Seed Oil, Cera Alba' } };
@@ -493,14 +507,14 @@ const vorLippen = db.anfragen.length;
 await scanne(m, 'neu');
 check(await bis(() => mitNummer(LIPPEN)?.name === 'Lippenstift testrot' && mitNummer(LIPPEN)?.marke === 'Testmarke' && mitNummer(LIPPEN)?.liste === makeupId), 'Scannen in „Make-up“: nachgeschlagen und gleich angelegt – Name (vorn groß), die erste Marke, in dieser Liste');
 check(await bis(async () => (await m.locator('#toast').innerText()).includes('Gefunden: Lippenstift testrot (Testmarke)')) && (await m.inputValue('#inv-name')) === 'Lippenstift testrot' && (await m.inputValue('#inv-code')) === LIPPEN, '„Gefunden: …“ – und die Sache ist gleich offen, mit Name und Nummer');
-check(await bis(() => FOTO_PFAD.test(mitNummer(LIPPEN)?.foto?.pfad || '') && mar.zustand.roh[mitNummer(LIPPEN).foto.pfad]?.subarray(0, 3).toString('hex') === 'ffd8ff', 8000) && db.bilder === 1, 'das Bild der Datenbank ist ihr Foto – verkleinert als JPEG ins Repo, wie ein eigenes');
+check(await bis(() => FOTO_PFAD.test(mitNummer(LIPPEN)?.foto?.pfad || '') && /\.png$/.test(mitNummer(LIPPEN).foto.pfad) && mar.zustand.roh[mitNummer(LIPPEN).foto.pfad]?.subarray(0, 4).toString('hex') === '89504e47', 8000) && db.bilder === 1, 'das Bild der Datenbank ist ihr Foto – ohne Hintergrund (das Symbol steht auf einfarbigem Grund), als PNG ins Repo');
 const fragen = db.anfragen.slice(vorLippen);
 check(fragen.length === 1 && fragen[0].art === 'beauty' && fragen[0].code === LIPPEN && fragen[0].kopf === KENNUNG, 'gefragt: einmal Open Beauty Facts – die App nennt sich (X-User-Agent)');
 check(mitNummer(LIPPEN).quelle?.name === 'Open Beauty Facts' && await bis(async () => (await m.locator('.inv-quelle a').getAttribute('href')) === `https://world.openbeautyfacts.org/product/${LIPPEN}`) && (await m.locator('.inv-quelle').innerText()) === 'Gefunden bei Open Beauty Facts', 'Die Sache zeigt, wo es herkommt – mit Link');
 check(mitNummer(LIPPEN).tags.join() === 'Lippenstift,vegan' && mitNummer(LIPPEN).notiz === 'Menge: 4 g\nNach dem Öffnen 24 Monate haltbar\nInhaltsstoffe: Ricinus Communis Seed Oil, Cera Alba' && await bis(async () => (await m.inputValue('#inv-notiz')) === mitNummer(LIPPEN).notiz), 'Alles, was die Datenbank weiß: Kategorie und Siegel als Tags, Menge, Haltbarkeit und Inhaltsstoffe in der Notiz – auch im offenen Formular');
 await m.click('[data-act="inv-ding-zu"]');
 await scanne(m, 'neu');
-check(await bis(async () => (await m.locator('#toast').innerText()).includes('Hast du schon: Lippenstift testrot (Make-up)')) && (await m.inputValue('#inv-name')) === 'Lippenstift testrot' && dinge().filter((d) => d.code === LIPPEN).length === 1 && db.anfragen.length === vorLippen + 1, 'Noch einmal gescannt: „Hast du schon“, sie ist offen – keine zweite, nicht noch einmal nachgeschlagen');
+check(await bis(async () => (await m.locator('#toast').innerText()).includes('Hast du schon: Lippenstift testrot (Make-up)')) && (await m.locator('#inv-blatt').count()) === 1 && (await offen(m)) === 'Lippenstift testrot' && dinge().filter((d) => d.code === LIPPEN).length === 1 && db.anfragen.length === vorLippen + 1, 'Noch einmal gescannt: „Hast du schon“, sie ist offen – keine zweite, nicht noch einmal nachgeschlagen');
 
 // „Hab ich das schon?“ mit einer Nummer aus einer anderen Datenbank: die App sagt gleich, was es ist
 db.produkte[BUCH] = { art: 'product', name: 'Notizbuch A5', marke: 'Papierwerk', bild: false };
@@ -515,7 +529,7 @@ await m.click('[data-act="inv-scan-knopf"]');
 check(await bis(() => mitNummer(BUCH)?.name === 'Notizbuch A5' && mitNummer(BUCH)?.marke === 'Papierwerk' && !mitNummer(BUCH)?.liste && mitNummer(BUCH)?.quelle?.name === 'Open Products Facts') && !mitNummer(BUCH).foto && db.anfragen.length === vorBuch + 2, 'Eintragen: mit Name, Marke und Quelle, noch ohne Liste – ohne Bild kein Foto, nicht noch einmal gefragt');
 check(await bis(async () => (await m.locator('.inv-nachschlagen').count()) === 1), 'unter dem Strichcode: „Im Netz nachschlagen“');
 await m.click('[data-act="inv-ding-zu"]');
-await m.click('[data-act="inv-zu"]');
+check(await bis(async () => (await m.locator(`[data-inv-liste="${kleidungId}"]`).count()) === 1), 'Zurück: wieder bei allen Listen, wo gescannt wurde');
 await m.click(`[data-inv-liste="${kleidungId}"]`);
 check(await bis(async () => (await m.locator('#inv-titel').innerText()) === 'Kleidung'), 'zurück in „Kleidung“');
 
@@ -546,10 +560,9 @@ await m2.click('[data-act="inv-scan-zu"]');
 check(await bis(async () => (await m2.locator('#inv-scan .inv-scan').count()) === 0), '× schließt den Hinweis');
 ki.antwort = { name: '', marke: '', liste: '', tags: [], code: CODE };
 await scanne(m2, 'finden');
-check(await bis(async () => (await m2.locator('#inv-name').count()) === 1 && (await m2.inputValue('#inv-name')) === 'Lederjacke'), 'Richtig gelesen: „Hast du schon“ – die Lederjacke ist offen');
+check(await bis(async () => (await offen(m2)) === 'Lederjacke'), 'Richtig gelesen: „Hast du schon“ – die Lederjacke ist offen');
 // Mit Gemini sucht die App über Tavily (rezept-web) – hier geht die Funktion nicht, also bleibt es bei der Nummer
 await m2.click('[data-act="inv-ding-zu"]');
-await m2.click('[data-act="inv-zu"]');
 ki.antwort = { name: '', marke: '', liste: '', tags: [], code: '4000000000037' };
 const kiVorher = ki.anfragen.length;
 await scanne(m2, 'finden');
@@ -570,7 +583,7 @@ await m3.evaluate((c) => { window.__code = c; }, SCHUHE);
 const vorSchuhe = db.anfragen.length;
 await scanne(m3, 'neu');
 check(await bis(() => mitNummer(SCHUHE)?.name === 'Wanderschuhe Grau' && mitNummer(SCHUHE)?.marke === 'Bergfest' && mitNummer(SCHUHE)?.liste === kleidungId && mitNummer(SCHUHE)?.tags.join() === 'grau,Wandern' && mitNummer(SCHUHE)?.quelle?.url === SEITE, 8000), 'Claude findet sie im Internet: Name, Marke, Tags, die Seite als Quelle');
-check(await bis(() => FOTO_PFAD.test(mitNummer(SCHUHE)?.foto?.pfad || '') && mar.zustand.roh[mitNummer(SCHUHE).foto.pfad]?.subarray(0, 3).toString('hex') === 'ffd8ff', 8000), 'und das Bild der Shopseite ist ihr Foto (über die Funktion produkt-bild) – als JPEG ins Repo');
+check(await bis(() => FOTO_PFAD.test(mitNummer(SCHUHE)?.foto?.pfad || '') && /\.png$/.test(mitNummer(SCHUHE).foto.pfad) && mar.zustand.roh[mitNummer(SCHUHE).foto.pfad]?.subarray(0, 4).toString('hex') === '89504e47', 8000), 'und das Bild der Shopseite ist ihr Foto (über die Funktion produkt-bild) – ohne Hintergrund als PNG ins Repo');
 check(shop.anfragen.length === 1 && shop.anfragen[0].rumpf.seite === SEITE && shop.anfragen[0].kopf['x-schluessel-hash'] === createHash('sha256').update(AKEY).digest('hex') && !JSON.stringify(shop.anfragen[0]).includes(AKEY), 'an die Funktion: die Seite und die Prüfsumme – nie der Schlüssel');
 check(/^Farbe: Grau · Größe: 39\nPreis: 89,95 € bei beispiel-shop\.de \(\S+ \d{4}\)\nLeichter Wanderschuh\.$/.test(mitNummer(SCHUHE).notiz), 'und in der Notiz Farbe, Größe, Preis (mit Seite und Monat) und eine Beschreibung');
 const cf = claude.anfragen.at(-1);
@@ -596,6 +609,7 @@ await m3.click('[data-act="inv-ding-zu"]');
 await m3.click('[data-act="inv-zu"]');
 await m3.click(`[data-inv-liste="${makeupId}"]`);
 await m3.click('[data-inv-ding]:has-text("Lippenstift testrot")');
+await bearbeiten(m3);
 const SHOP = 'https://www.beispiel-drogerie.de/p/lippenstift-testrot';
 claude.antwort = claudeFindet({ gefunden: true, name: 'Lippenstift Testrot 102', marke: 'Testmarke', tags: ['rot'], details: ['Nuance: 102 Testrot'], preis: '4,95 €', url: SHOP, seite: 'beispiel-drogerie.de' }, SHOP);
 const vorMehr = db.anfragen.length;
@@ -619,7 +633,7 @@ await m4.click('[data-scan="licht"]');
 check(await bis(async () => (await m4.locator('[data-scan="licht"]').getAttribute('aria-pressed')) === 'false') && JSON.stringify(await m4.evaluate(() => window.__kamera.licht)) === '[true,false]', 'und wieder aus');
 await m4.click('[data-scan="licht"]');
 await m4.evaluate(() => { window.__code = '4006381333931'; window.__still = false; });
-check(await bis(async () => (await m4.locator('#scan-dlg[open]').count()) === 0) && await bis(async () => (await m4.locator('#inv-name').count()) === 1 && (await m4.inputValue('#inv-name')) === 'Lederjacke'), 'Das Handy liest den Code im Live-Bild: der Scanner geht von selbst zu, „Hast du schon“ – die Lederjacke');
+check(await bis(async () => (await m4.locator('#scan-dlg[open]').count()) === 0) && await bis(async () => (await offen(m4)) === 'Lederjacke'), 'Das Handy liest den Code im Live-Bild: der Scanner geht von selbst zu, „Hast du schon“ – die Lederjacke');
 check(await m4.evaluate(() => window.__kamera.gestoppt >= 1 && window.__kamera.licht.at(-1) === false), 'danach ist die Kamera aus – die Taschenlampe auch');
 
 // Wie auf dem iPhone: ohne Leser im Browser und ohne Taschenlampe – „Auslösen“, die KI liest das Bild
@@ -632,8 +646,9 @@ check(await m5.evaluate(() => window.__kamera.anfragen === 1 && !!JSON.parse(loc
 ki.antwort = { name: '', marke: '', liste: '', tags: [], code: CODE };
 const vorKi = ki.anfragen.length;
 await m5.click('[data-scan="ausloesen"]');
-check(await bis(async () => (await m5.locator('#inv-name').count()) === 1 && (await m5.inputValue('#inv-name')) === 'Lederjacke', 8000) && ki.anfragen.length === vorKi + 1 && ki.anfragen.at(-1).input[0].type === 'image' && ki.anfragen.at(-1).input[0].mime_type === 'image/jpeg', 'Auslösen: das Bild im Rahmen geht an die KI, die liest den Code – die Lederjacke');
+check(await bis(async () => (await offen(m5)) === 'Lederjacke', 8000) && ki.anfragen.length === vorKi + 1 && ki.anfragen.at(-1).input[0].type === 'image' && ki.anfragen.at(-1).input[0].mime_type === 'image/jpeg', 'Auslösen: das Bild im Rahmen geht an die KI, die liest den Code – die Lederjacke');
 check(await m5.evaluate(() => window.__kamera.gestoppt >= 1) && (await m5.locator('#scan-dlg[open]').count()) === 0, 'danach ist die Kamera aus und der Scanner zu');
+await bearbeiten(m5);
 await m5.click('[data-act="inv-scannen"][data-zweck="code"]');
 await bis(async () => (await m5.locator('#scan-text').innerText()).includes('Auslösen'));
 const gestoppt = await m5.evaluate(() => window.__kamera.gestoppt);
@@ -658,11 +673,13 @@ await m6h.ctx.close();
 
 // Löschen mit Rückgängig – das Foto kommt erst danach weg
 await m.click('[data-inv-ding]:has-text("Lederjacke")');
+await bearbeiten(m);
 await m.click('[data-act="inv-ding-weg"]');
 check(await bis(() => !ding('Lederjacke')) && (await m.locator('#toast').innerText()).includes('„Lederjacke“ gelöscht'), 'Löschen: weg, mit Rückgängig');
 await m.click('#toast button');
-check(await bis(() => ding('Lederjacke')?.foto?.pfad === pfad()) && await bis(async () => (await m.locator('#inv-name').count()) === 1 && (await m.inputValue('#inv-name')) === 'Lederjacke'), 'Rückgängig: wieder da, mit Foto – und gleich wieder offen');
+check(await bis(() => ding('Lederjacke')?.foto?.pfad === pfad()) && await bis(async () => (await offen(m)) === 'Lederjacke'), 'Rückgängig: wieder da, mit Foto – und gleich wieder offen');
 const altesFoto = pfad();
+await bearbeiten(m);
 await m.click('[data-act="inv-ding-weg"]');
 check(await bis(() => mar.zustand.geloescht.includes(altesFoto), 16000) && !mar.zustand.roh[altesFoto], 'Nach der Zeit für „Rückgängig“: das Foto ist aus dem Repo gelöscht');
 

@@ -600,7 +600,9 @@ Die Teile:
   in seinem Repo; bis v110 war es dort ein Teil in seinem Bereich. Die App
   kann: eigene Listen für alles, was sie hat –
   Kleidung, Schuhe, Make-up, Pflege, Schmuck, Taschen, Bücher oder was sie
-  sich selbst anlegt, je mit Name und Bildchen (16 zur Wahl). Zum Anfangen
+  sich selbst anlegt, je mit Name und Bildchen (78 zur Wahl, seit v114 –
+  vorher 16), auch **Unterlisten** darin (v114, siehe „Nach Marielles
+  Skizze“ unten). Zum Anfangen
   stehen Vorschläge da, ein Tipp legt die Liste an. Je Sache: **Foto**, Name,
   Marke, Liste, Tags (wie bei ihren Rezepten), **Notiz** (Größe, wozu es
   passt, was es gekostet hat …), die **Nummer unter dem Strichcode** und
@@ -613,7 +615,8 @@ Die Teile:
   je Liste gemerkt), nach Tags filtern;
   über allen Listen eine **Suche** (Name, Marke, Tag, Notiz, Nummer).
   - **Foto:** auf 1200 px verkleinert als eigene Datei ins Daten-Repo der
-    Liste (`sachen/sd-…-….jpg`, `dateiHochladen` in `js/speicher.js`, Commit
+    Liste (`sachen/sd-…-….jpg`, freigestellt seit v114 `….png`,
+    `dateiHochladen` in `js/speicher.js`, Commit
     „…: Foto für die Sachen“) – in `sachen.json` (in einer Gästeliste
     `liste.json`) steht nur Pfad und sha, so bleibt sie klein; beim Umzug
     bleiben die Fotos, wo sie sind. Die anderen Geräte holen es mit dem
@@ -634,6 +637,97 @@ Die Teile:
     Seite selbst zoomt dabei nicht mit (`touch-action: none`). In der
     Sachen-App für Amy und für einen Gast gleich (`test-sachen.mjs` spielt
     es durch, `test-inventar.mjs` kurz).
+  - **Nach Marielles Skizze** (v114, 20.12.2026). Marielle schickte eine
+    Zeichnung und eine Sprachnachricht: „Ich will es nicht kritisieren …
+    Aber ich zeige dir, wie ich mir das vorgestellt habe.“ Tobi hat es
+    weitergeleitet. Was sie wollte, und was jetzt gilt
+    (`tests/test-sachen-blatt.mjs`):
+    - **Unterlisten** – „ich gehe auf die Liste Makeup und dann gibt es noch
+      weitere Listen mit Foundation, Concealer, Lippen … In jeder Kategorie
+      kann ich noch eine Unterkategorie machen.“ Eine Liste hat `eltern`
+      (`js/inventar.js`: `unterlisten`, `listenPfad`, `listenBaum`,
+      `nachfahren`), bis 5 Ebenen, höchstens 200 Listen (vorher 30). Eine
+      Liste mit einem Kreis oder fehlenden Eltern steht ganz oben. In einer
+      Liste stehen oben ihre Unterlisten, darunter „Unterliste“ und
+      Vorschläge (bei Make-up: Lippen, Augen, Teint …), im Formular „Gehört
+      zu“. Alle Listen zeigt nur die oberste Ebene, mit „N Sachen · M
+      Unterlisten“. Eine Liste löschen nimmt ihre Unterlisten und alles
+      darin mit („„Make-up“ mit 2 Unterlisten und 3 Sachen gelöscht“),
+      Rückgängig holt alles wieder. Die KI und das Nachschlagen bekommen die
+      Listen als Weg („Make-up › Lippen › Lipgloss“) und nehmen die genaueste.
+    - **Eine Sache als Blatt** – öffnet man eine Sache, steht sie da wie in
+      der Skizze: groß das Bild, der Name, darunter mit Symbolen Marke,
+      Farbe, Liste, Bewertung, Tags, Verbrauch, „Passt dazu“, „Erhältlich
+      bei“, Strichcode, unten die Notizen; „Bearbeiten“ öffnet das Formular,
+      „Fertig“ zeigt wieder das Blatt. Eine neue Sache beginnt im Formular.
+      Auf dem Tablet steht das Bild links, die Angaben rechts.
+    - **Marke, Tags und Läden antippen** – „Man kann halt auf die Marke
+      raufklicken. Und dann ist es so wie so ein Tag auf TikTok … Ich will
+      das nicht mehr mit der Suchleiste.“ Antippen zeigt alles damit über
+      alle Listen (eine eigene Ansicht, `filter`). Die **Liste** steht als
+      Weg da, jedes Stück öffnet seine Liste („dass ich auf Make-up
+      draufdrücke, dass mich das direkt zu meiner Make-up-Liste bringt“).
+      Beim Tippen der Marke schlägt die App die vorhandenen vor, damit
+      „essence“ immer gleich heißt.
+    - **Farbe** (`farbe`, z. B. „19 Frosted Fairy“) – die KI und das
+      Nachschlagen füllen sie mit.
+    - **Das orange × an einem Feld** – „wenn ich jetzt so ein Wasser mit
+      Geschmack oder Tee logge, dann ist mir scheißegal, wie die Farbe ist
+      … die könnte ich so wegklicken“. Farbe, Bewertung, Verbrauch, „Passt
+      dazu“ und „Erhältlich bei“ lassen sich je Liste ausblenden (`aus` an
+      der Liste, gilt für alle Sachen darin, eine neue Unterliste erbt es);
+      unten im Formular holt „Wieder zeigen“ sie zurück.
+    - **Verbrauch** – „wenn ich so den Lipgloss einmal benutzt habe, dann
+      drücke ich so halt einmal rauf, sodass ich so weiß, wie viel Nutzen
+      ich so aus einem Lipgloss raus bekomme“. Ein Zähler mit − und + im
+      Blatt (`verbrauch`), gleich gespeichert; ohne Netz zählt er weiter und
+      kommt nach. Wer ihn nicht braucht, blendet ihn mit dem × aus („Den
+      könnte man vielleicht auch optional machen“).
+    - **Passt dazu** – „zum Lipgloss muss ich ja wissen, welcher Lipliner
+      dazu passt. Das heißt, da kann ich weitere Produkte, die ich schon
+      eingescannt habe, so verlinken und da direkt dann so raufgehen“. Im
+      Formular eine Suche über alle Sachen, die Verbindung gilt in beide
+      Richtungen (`passt` steht an einer der beiden, `passendeZu` liest
+      beide), × löst sie von jeder Seite.
+    - **Erhältlich bei** (`laeden`) – „Aldi, Lidl, Rossmann, DM, Douglas,
+      H&M, Zara … Es ist ein bisschen so wie Marke, aber nicht so richtig.“
+      Wie Tags, mit Vorschlägen, antippbar.
+    - **Produkt ohne Hintergrund** – „Ich finde es richtig hässlich, wenn da
+      noch so ein komischer Hintergrund dahinter ist … Ich will nur das
+      Produkt haben.“ `js/freistellen.js` nimmt einen einfarbigen
+      Hintergrund weg (Rand schätzen, von außen füllen, weiche Kanten und
+      Schatten, auf das Produkt zuschneiden) und gibt ein PNG mit
+      Durchsichtigkeit – ohne Netz, ohne KI, ohne Bibliothek. Bilder aus den
+      Datenbanken und von Shopseiten stellt die App von selbst frei; bei
+      eigenen Fotos gibt es im Formular „Hintergrund weg“ (mit Rückgängig).
+      Das klappt nur auf einfarbigem Grund (ein weißes Blatt, ein Tuch); auf
+      Tisch, Bett oder in der Hand sagt die App „zu unruhig“, und das Foto
+      bleibt. Freigestellte Bilder stehen auf der Farbe der App
+      (`.inv-bild.frei`). Die KI bekommt weiter das JPEG.
+    - **Mehr Bildchen** für Listen: 78 statt 16 (Lippen, Auge, Tee,
+      Bubble Tea, Schal, Krone …, `INVENTAR_BILDER` in `js/bilder.js`).
+    - **Zurück** geht den Weg, den man gekommen ist (der Knopf nennt das
+      Ziel: „Lipgloss“, „Glitzerwerk“, „Alle Listen“), sonst eine Ebene
+      nach oben.
+    - Tobis Dashboard zeigt Unterlisten mit ihrem Weg und die Farbe, die
+      Einzelheiten der Aktivität nennen die neuen Felder, „Liste verschoben“
+      und „Ausgeblendet“.
+    - Ältere Fassungen kennen die neuen Felder nicht und ließen sie beim
+      Speichern weg; die Sachen-App holt sich beim Start die neue Fassung
+      selbst, und in Boxenstopp selbst gibt es den Teil Sachen seit v111
+      nicht mehr. Schreibt doch noch ein Handy mit der alten Fassung
+      `sachen.json` (erkennbar an Listen ohne `eltern`/`aus` oder Sachen ohne
+      `farbe`/`laeden`/`passt`/`verbrauch`), holt das nächste Gerät mit der
+      neuen Fassung die Felder, ein weggelassenes PNG-Foto und weggelassene
+      Listen aus dem Stand zurück, den es kannte (`sachenNachtrag` in
+      `js/sachen.js`, wie `listeNachtrag` für `liste.json`); was die alte
+      Fassung sonst geändert hat, bleibt.
+    - Gegengelesen von einem unabhängigen Gutachter; danach u. a.: Löschen
+      einer Liste, die ein anderes Gerät später noch geändert hat, lässt
+      Liste und Sachen stehen; nach dem Löschen einer Sache steht man in
+      ihrer Liste; „Gehört zu“ bietet nie eine Liste darunter an; wird ein
+      Foto, die KI oder das Nachschlagen fertig, während schon eine andere
+      Sache offen ist, geht deren Eingabe nicht verloren.
   - **Mit Foto** (in einer Liste): fotografieren – mit KI-Schlüssel füllt
     die KI gleich Name, Marke, die passende Liste, bis zu drei Tags und die
     Nummer aus, wenn ein Strichcode zu sehen ist; „Mit KI ausfüllen“ geht

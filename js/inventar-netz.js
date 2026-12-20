@@ -32,7 +32,8 @@
 import { ANBIETER, schluesselPruefsumme } from './ki.js';
 import { WEBSUCHE, SEITE_LESEN, sichereUrl, urlSchluessel } from './amy-import.js';
 import { tagsBereinigen } from './amy.js';
-import { codeBereinigen, quelleBereinigen, MAX_NAME, MAX_MARKE, MAX_NOTIZ } from './inventar.js';
+import { codeBereinigen, quelleBereinigen, MAX_NAME, MAX_MARKE, MAX_NOTIZ, MAX_FARBE } from './inventar.js';
+import { MAX_LISTEN_KI } from './inventar-ki.js';
 
 export const DATENBANKEN = {
   beauty: { name: 'Open Beauty Facts', web: 'https://world.openbeautyfacts.org' },
@@ -233,7 +234,7 @@ export const SUCHE_STRICHCODE = { ...WEBSUCHE, max_uses: 5 };
 export const LESEN_STRICHCODE = { ...SEITE_LESEN(3), max_content_tokens: 12000 };
 
 export function nachschlagenSystem({ listen = [] } = {}) {
-  const namen = listen.filter(Boolean).slice(0, 30);
+  const namen = listen.filter(Boolean).slice(0, MAX_LISTEN_KI);
   return `Du schlägst für eine App mit eigenen Listen (Kleidung, Make-up, Schmuck und so weiter) nach, welches Produkt zu einer Nummer unter einem Strichcode gehört (EAN, GTIN oder UPC). Such mit der Websuche nach genau dieser Nummer – auf Shopseiten, bei Herstellern oder in Verzeichnissen für Strichcodes – und lies die beste Produktseite mit dem Werkzeug zum Lesen von Seiten, damit du möglichst viel über das Produkt weißt.
 
 Ein Treffer zählt nur, wenn auf einer Seite genau diese Nummer zu dem Produkt steht. Nichts raten, nichts aus ähnlichen Nummern schließen: Findest du sie nicht, ist gefunden false.
@@ -241,7 +242,8 @@ Ein Treffer zählt nur, wenn auf einer Seite genau diese Nummer zu dem Produkt s
 So soll die Antwort aussehen – je mehr davon, desto besser, aber nur, was wirklich dasteht:
 - name: was es ist, kurz und auf Deutsch, wie man es selbst nennen würde – mit Farbe oder Sorte, wenn sie dasteht: „Lippenstift Ruby Woo“, „Weiße Sneaker Air Force 1“.
 - marke: die Marke.
-- liste: ${namen.length ? `welche dieser Listen passt – genau so geschrieben: ${namen.join(', ')}. Passt keine, leer.` : 'leer.'}
+- farbe: der Farbton oder die Nuance, wenn es eine gibt – Nummer und Name, etwa „19 Frosted Fairy“. Sonst leer.
+- liste: ${namen.length ? `welche dieser Listen passt – genau so geschrieben: ${namen.join(', ')}. Mit › sind Unterlisten gemeint – nimm die genaueste, die passt. Passt keine, leer.` : 'leer.'}
 - tags: bis zu vier kurze Tags, etwa Art, Farbe, Stoff oder Anlass.
 - details: kurze Angaben als „Feld: Wert“, etwa „Farbe: Schwarz“, „Größe: M“, „Material: 100 % Baumwolle“, „Inhalt: 50 ml“, „Nuance: 102“, „Passform: Regular Fit“ – höchstens acht.
 - preis: der Preis auf der Seite mit Währung, etwa „29,99 €“ – sonst leer.
@@ -250,7 +252,7 @@ So soll die Antwort aussehen – je mehr davon, desto besser, aber nur, was wirk
 - seite: die Seite, kurz, etwa „douglas.de“.
 
 Antworte zum Schluss nur mit diesem JSON, ohne Text davor oder danach:
-{"gefunden": true, "name": "", "marke": "", "liste": "", "tags": [], "details": [], "preis": "", "beschreibung": "", "url": "", "seite": ""}
+{"gefunden": true, "name": "", "marke": "", "farbe": "", "liste": "", "tags": [], "details": [], "preis": "", "beschreibung": "", "url": "", "seite": ""}
 Alles auf Deutsch.`;
 }
 
@@ -283,7 +285,7 @@ export function gesuchtBereinigen(roh, { quellen = [], listen = [], heute = new 
   const name = zeile(r.name, MAX_NAME);
   const marke = zeile(r.marke, MAX_MARKE);
   if (!name && !marke) return null;
-  const wunsch = zeile(r.liste, 80).toLocaleLowerCase('de');
+  const wunsch = zeile(r.liste, 300).toLocaleLowerCase('de');
   const listeId = wunsch ? (listen.find((l) => String(l.name || '').trim().toLocaleLowerCase('de') === wunsch)?.id || '') : '';
   const seite = zeile(r.seite, 40) || seiteVon(url);
   const details = liste(r.details).map((d) => zeile(d, 80)).filter((d) => /^[^:]{2,30}:\s*\S/.test(d)).slice(0, 8);
@@ -292,6 +294,7 @@ export function gesuchtBereinigen(roh, { quellen = [], listen = [], heute = new 
   return {
     name,
     marke,
+    farbe: zeile(r.farbe, MAX_FARBE),
     liste: listeId,
     tags: tagsBereinigen(liste(r.tags).slice(0, 4)),
     notiz: zeilen.join('\n').slice(0, MAX_NOTIZ),

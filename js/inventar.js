@@ -4,8 +4,8 @@
  * einer eigenen Liste (Marielle), im Teil „Sachen“ ihres Bereichs
  * (ansicht-inventar.js). In liste.json unter `inventar`:
  *
- *   { listen: { 'sl-…': { id, name, bild, reihe, at, geaendert, by } },
- *     dinge:  { 'sd-…': { id, liste, name, marke, notiz, tags, code, foto, quelle, wertung, reihe, at, geaendert, by } } }
+ *   { listen: { 'sl-…': { id, name, bild, eltern, aus, reihe, at, geaendert, by } },
+ *     dinge:  { 'sd-…': { id, liste, name, marke, farbe, notiz, tags, laeden, passt, verbrauch, code, foto, quelle, wertung, reihe, at, geaendert, by } } }
  *
  * bild ist das Bildchen der Liste (Fluent Emoji, INVENTAR_BILDER in
  * bilder.js), reihe die eigene Reihenfolge (kleinere zuerst), code die Nummer
@@ -16,6 +16,17 @@
  * Strichcode gefunden hat (inventar-netz.js) – etwa Open Beauty Facts.
  * wertung sind 1 bis WERTUNG_MAX Sterne, 0 heißt noch nicht bewertet
  * (Marielle, 19.11.2026: „bewerten können mit 1–10 Sternen“).
+ *
+ * Seit v114 (Marielles Skizze vom 20.12.2026): eltern ist die Liste, in der
+ * eine Liste steckt („Make-up → Lippen → Lipgloss“ – „In jeder Kategorie kann
+ * ich noch eine Unterkategorie machen“), null ganz oben; gibt es sie nicht
+ * mehr oder liefe es im Kreis, steht die Liste oben (elternVon). aus sind die
+ * Felder, die in dieser Liste nicht gebraucht werden (FELDER_AUS – „Wenn ich
+ * so ein Wasser mit Geschmack oder Tee logge, dann ist mir … egal, wie die
+ * Farbe ist“). Eine Sache hat dazu farbe („19 Frosted Fairy“), verbrauch (wie
+ * oft benutzt), passt (ids anderer Sachen, die dazu passen – „zum Lipgloss
+ * muss ich ja wissen, welcher Lipliner dazu passt“; gilt in beide Richtungen,
+ * passendeZu) und laeden (wo es das gibt, „Rossmann, DM“).
  *
  * Wie die Notizblätter wird eine Liste oder eine Sache immer ganz geschrieben;
  * eine noch nicht gesendete Fassung ersetzt die vorige (ersetzt), und eine
@@ -28,14 +39,27 @@ import { INVENTAR_BILDER } from './bilder.js';
 
 export const LISTE_ID = /^sl-[a-z0-9]{4,24}$/;
 export const DING_ID = /^sd-[a-z0-9]{4,24}$/;
-export const FOTO_PFAD = /^sachen\/sd-[a-z0-9]{4,24}-[a-z0-9]{2,12}\.jpg$/;
-export const MAX_LISTEN = 30;
+/** Fotos als JPEG, freigestellte Produkte (ohne Hintergrund, freistellen.js) als PNG. */
+export const FOTO_PFAD = /^sachen\/sd-[a-z0-9]{4,24}-[a-z0-9]{2,12}\.(?:jpg|png)$/;
+/** Mit Unterlisten (seit v114) mehr als die 30 von vorher. */
+export const MAX_LISTEN = 200;
+/** So tief lassen sich Listen ineinanderstecken: Make-up → Lippen → Lipgloss → … */
+export const MAX_TIEFE = 5;
 export const MAX_DINGE = 400;
 export const MAX_NAME = 80;
 export const MAX_MARKE = 60;
 export const MAX_NOTIZ = 2000;
 export const MAX_QUELLE = 60;
 export const WERTUNG_MAX = 10;
+export const MAX_FARBE = 60;
+export const MAX_VERBRAUCH = 99999;
+export const MAX_PASST = 20;
+export const MAX_LAEDEN = 12;
+export const MAX_LADEN = 30;
+/** Felder, die eine Liste weglassen kann (aus) – mit ihrem Namen. */
+export const FELDER_AUS = [['farbe', 'Farbe'], ['wertung', 'Bewertung'], ['verbrauch', 'Verbrauch'], ['passt', 'Passt dazu'], ['laeden', 'Erhältlich bei']];
+/** Läden zum Antippen, bis eigene da sind. */
+export const LADEN_VORSCHLAEGE = ['dm', 'Rossmann', 'Müller', 'Douglas', 'Aldi', 'Lidl', 'H&M', 'Zara', 'Amazon'];
 /** Zum Anfangen – antippen legt die Liste an. */
 export const LISTEN_VORSCHLAEGE = [['Kleidung', 'womans-clothes'], ['Schuhe', 'high-heeled-shoe'], ['Make-up', 'lipstick'], ['Pflege', 'lotion-bottle'], ['Schmuck', 'ring'], ['Taschen', 'handbag'], ['Bücher', 'books']];
 /** Wie eine Liste sortiert sein kann – die Wahl merkt sich das Gerät je Liste. */
@@ -51,7 +75,7 @@ const zufall = () => Math.random().toString(36).slice(2, 6).padEnd(4, '0');
 export const neueListeId = () => `sl-${Date.now().toString(36)}${zufall()}`;
 export const neueDingId = () => `sd-${Date.now().toString(36)}${zufall()}`;
 /** Wohin ein neues Foto einer Sache kommt – jedes Foto mit eigenem Namen, so bleibt das alte gültig, bis das neue da ist. */
-export const fotoPfad = (id) => `sachen/${id}-${Date.now().toString(36).slice(-6)}${zufall()}.jpg`;
+export const fotoPfad = (id, endung = 'jpg') => `sachen/${id}-${Date.now().toString(36).slice(-6)}${zufall()}.${endung === 'png' ? 'png' : 'jpg'}`;
 
 /* ------------------------------------------------------------- Strichcode */
 
@@ -72,6 +96,36 @@ export function eanOk(code) {
 
 /** Sterne: eine ganze Zahl 1 bis WERTUNG_MAX, sonst 0 (nicht bewertet). */
 export const wertungBereinigen = (w) => { const n = Number(w); return Number.isInteger(n) && n >= 1 && n <= WERTUNG_MAX ? n : 0; };
+
+/** Wie oft benutzt: eine ganze Zahl ab 0. */
+export const verbrauchBereinigen = (v) => { const n = Number(v); return Number.isInteger(n) && n > 0 ? Math.min(n, MAX_VERBRAUCH) : 0; };
+
+/** Die Felder, die eine Liste weglässt – nur bekannte, jedes einmal. */
+export const ausBereinigen = (a) => FELDER_AUS.map(([k]) => k).filter((k) => Array.isArray(a) && a.includes(k));
+
+/** Läden wie Tags: eine Zeile, ohne Doppelte (groß/klein egal). */
+export function laedenBereinigen(roh) {
+  const aus = [];
+  const gesehen = new Set();
+  for (const x of Array.isArray(roh) ? roh : []) {
+    const n = einzeilig(x, MAX_LADEN).replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
+    if (!n || gesehen.has(n.toLocaleLowerCase('de'))) continue;
+    gesehen.add(n.toLocaleLowerCase('de'));
+    aus.push(n);
+    if (aus.length >= MAX_LAEDEN) break;
+  }
+  return aus;
+}
+
+/** Was dazu passt: ids anderer Sachen, jede einmal, nicht sie selbst. */
+export function passtBereinigen(roh, selbst = '') {
+  const aus = [];
+  for (const id of Array.isArray(roh) ? roh : []) {
+    if (DING_ID.test(String(id)) && id !== selbst && !aus.includes(id)) aus.push(id);
+    if (aus.length >= MAX_PASST) break;
+  }
+  return aus;
+}
 
 export function fotoBereinigen(f) {
   if (!istObj(f) || !FOTO_PFAD.test(String(f.pfad))) return null;
@@ -97,6 +151,8 @@ export function listeBereinigen(l) {
     id: l.id,
     name: einzeilig(l.name, MAX_NAME),
     bild: INVENTAR_BILDER.includes(l.bild) ? l.bild : 'package',
+    eltern: LISTE_ID.test(String(l.eltern)) && l.eltern !== l.id ? l.eltern : null,
+    aus: ausBereinigen(l.aus),
     reihe: reiheVon(l.reihe),
     at,
     geaendert: kurz(l.geaendert, 40) || at,
@@ -112,8 +168,12 @@ export function dingBereinigen(d) {
     liste: LISTE_ID.test(String(d.liste)) ? d.liste : null,
     name: einzeilig(d.name, MAX_NAME),
     marke: einzeilig(d.marke, MAX_MARKE),
+    farbe: einzeilig(d.farbe, MAX_FARBE),
     notiz: kurz(d.notiz, MAX_NOTIZ),
     tags: tagsBereinigen(d.tags),
+    laeden: laedenBereinigen(d.laeden),
+    passt: passtBereinigen(d.passt, d.id),
+    verbrauch: verbrauchBereinigen(d.verbrauch),
     code: codeBereinigen(d.code),
     foto: fotoBereinigen(d.foto),
     quelle: quelleBereinigen(d.quelle),
@@ -142,13 +202,13 @@ export const hatInventar = (x) => !!x && (Object.keys(x.listen || {}).length > 0
 
 /* ------------------------------------------------------------- Änderungen */
 
-/** Eine Liste anlegen oder ändern – immer ganz: { id, name, bild, reihe }. */
-export const opInvListe = (l, by, at = jetzt()) => ({ typ: 'invListe', l: { id: l.id, name: einzeilig(l.name, MAX_NAME), bild: l.bild, reihe: reiheVon(l.reihe) }, by: by || null, at, ersetzt: `invListe:${l.id}` });
+/** Eine Liste anlegen oder ändern – immer ganz: { id, name, bild, eltern, aus, reihe }. */
+export const opInvListe = (l, by, at = jetzt()) => ({ typ: 'invListe', l: { id: l.id, name: einzeilig(l.name, MAX_NAME), bild: l.bild, eltern: LISTE_ID.test(String(l.eltern)) ? l.eltern : null, aus: ausBereinigen(l.aus), reihe: reiheVon(l.reihe) }, by: by || null, at, ersetzt: `invListe:${l.id}` });
 export const opInvListeWeg = (id, at = jetzt()) => ({ typ: 'invListeWeg', id, at });
-/** Eine Sache anlegen oder ändern – immer ganz: { id, liste, name, marke, notiz, tags, code, foto, quelle, wertung, reihe }. */
+/** Eine Sache anlegen oder ändern – immer ganz: { id, liste, name, marke, farbe, notiz, tags, laeden, passt, verbrauch, code, foto, quelle, wertung, reihe }. */
 export const opDing = (d, by, at = jetzt()) => ({
   typ: 'ding',
-  d: { id: d.id, liste: d.liste || null, name: einzeilig(d.name, MAX_NAME), marke: einzeilig(d.marke, MAX_MARKE), notiz: kurz(d.notiz, MAX_NOTIZ), tags: tagsBereinigen(d.tags), code: codeBereinigen(d.code), foto: fotoBereinigen(d.foto), quelle: quelleBereinigen(d.quelle), wertung: wertungBereinigen(d.wertung), reihe: reiheVon(d.reihe) },
+  d: { id: d.id, liste: d.liste || null, name: einzeilig(d.name, MAX_NAME), marke: einzeilig(d.marke, MAX_MARKE), farbe: einzeilig(d.farbe, MAX_FARBE), notiz: kurz(d.notiz, MAX_NOTIZ), tags: tagsBereinigen(d.tags), laeden: laedenBereinigen(d.laeden), passt: passtBereinigen(d.passt, d.id), verbrauch: verbrauchBereinigen(d.verbrauch), code: codeBereinigen(d.code), foto: fotoBereinigen(d.foto), quelle: quelleBereinigen(d.quelle), wertung: wertungBereinigen(d.wertung), reihe: reiheVon(d.reihe) },
   by: by || null,
   at,
   ersetzt: `ding:${d.id}`,
@@ -179,6 +239,8 @@ export function inventarAnwenden(s, op) {
   if (op.typ === 'invListeWeg') {
     const alt = listen[op.id];
     if (alt && String(alt.geaendert) <= String(op.at || '')) delete listen[op.id];
+    // Bleibt die Liste (danach noch geändert, etwa auf einem anderen Gerät verschoben), bleiben auch ihre Sachen
+    if (listen[op.id]) return;
     // Ihre Sachen gehen mit – außer eine wurde danach noch geändert (die steht dann unter „Ohne Liste“)
     for (const d of Object.values(dinge)) if (d.liste === op.id && String(d.geaendert) <= String(op.at || '')) delete dinge[d.id];
     return;
@@ -220,8 +282,63 @@ const nachReihe = (a, b) => (reiheVon(a.reihe) - reiheVon(b.reihe)) || String(a.
 const klein = (v) => String(v || '').toLocaleLowerCase('de');
 const nachName = (a, b) => klein(a.name).localeCompare(klein(b.name), 'de') || nachReihe(a, b);
 
-/** Die Listen in ihrer Reihenfolge. */
+/** Alle Listen in ihrer Reihenfolge (auch die Unterlisten). */
 export const listenVon = (inv) => Object.values(inv?.listen || {}).sort(nachReihe);
+
+/**
+ * Die Liste, in der diese steckt – null ganz oben: ohne eltern, wenn es die
+ * nicht mehr gibt (auf einem anderen Gerät gelöscht) oder wenn es im Kreis
+ * liefe (zwei Geräte haben gleichzeitig verschoben).
+ */
+export function elternVon(inv, l) {
+  const listen = inv?.listen || {};
+  const e = l && listen[l.eltern];
+  if (!e || e.id === l.id) return null;
+  const gesehen = new Set([l.id]);
+  for (let x = e; x; x = listen[x.eltern]) {
+    if (gesehen.has(x.id)) return null;
+    gesehen.add(x.id);
+  }
+  return e;
+}
+
+/** Die Listen direkt in dieser (null: ganz oben), in ihrer Reihenfolge. */
+export const unterlisten = (inv, id = null) => listenVon(inv).filter((l) => (elternVon(inv, l)?.id || null) === (id || null));
+
+/** Der Weg von ganz oben bis zu dieser Liste: [Make-up, Lippen, Lipgloss]. */
+export function listenPfad(inv, id) {
+  const weg = [];
+  for (let l = inv?.listen?.[id]; l && weg.length <= MAX_LISTEN; l = elternVon(inv, l)) weg.unshift(l);
+  return weg;
+}
+
+/** Die ids aller Listen darunter, beliebig tief (ohne sie selbst). */
+export function nachfahren(inv, id) {
+  const aus = [];
+  const reihe = [id];
+  while (reihe.length) for (const u of unterlisten(inv, reihe.shift())) { aus.push(u.id); reihe.push(u.id); }
+  return aus;
+}
+
+/** Alle Listen als Baum, flach in Lese-Reihenfolge: [{ l, tiefe }] – für die Auswahl „Liste“. */
+export function listenBaum(inv) {
+  const aus = [];
+  const geh = (id, tiefe) => { for (const l of unterlisten(inv, id)) { aus.push({ l, tiefe }); geh(l.id, tiefe + 1); } };
+  geh(null, 0);
+  return aus;
+}
+
+/** Wie tief eine Liste steckt: 0 ganz oben. */
+export const tiefeVon = (inv, id) => Math.max(0, listenPfad(inv, id).length - 1);
+
+/** Die Sachen dieser Liste und aller darunter. */
+export function dingeUnter(inv, listeId) {
+  const ids = new Set([listeId, ...nachfahren(inv, listeId)]);
+  return Object.values(inv?.dinge || {}).filter((d) => ids.has(d.liste));
+}
+
+/** Die Felder, die diese Liste weglässt (Ohne Liste: keine). */
+export const ausVon = (inv, listeId) => ausBereinigen(inv?.listen?.[listeId]?.aus);
 
 /** Die Sachen einer Liste – mit null die ohne Liste (deren Liste es nicht mehr gibt). */
 export function dingeIn(inv, listeId) {
@@ -257,13 +374,44 @@ export function tagsVon(xs) {
   return [...je.values()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'de'));
 }
 
+const gleichKlein = (a, b) => klein(a).trim() === klein(b).trim();
+
+/** Alle Sachen dieser Marke – „wie so ein Tag, das ich einfach anklicken kann“. */
+export const mitMarke = (xs, marke) => (xs || []).filter((d) => String(d.marke || '').trim() && gleichKlein(d.marke, marke)).sort(nachName);
+
+/** Alle Sachen, die es in diesem Laden gibt. */
+export const mitLaden = (xs, laden) => (xs || []).filter((d) => (d.laeden || []).some((x) => gleichKlein(x, laden))).sort(nachName);
+
+/** Alle Läden dieser Sachen: [[Laden, Anzahl]], häufigste zuerst. */
+export function laedenVon(xs) {
+  const je = new Map();
+  for (const d of xs || []) {
+    for (const t of d.laeden || []) {
+      const e = je.get(klein(t)) || [t, 0];
+      e[1] += 1;
+      je.set(klein(t), e);
+    }
+  }
+  return [...je.values()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'de'));
+}
+
+/** Was zu dieser Sache passt – in beide Richtungen (eingetragen hier oder dort), nur, was es noch gibt. */
+export function passendeZu(inv, id) {
+  const dinge = inv?.dinge || {};
+  const d = dinge[id];
+  if (!d) return [];
+  const ids = new Set((d.passt || []).filter((x) => dinge[x] && x !== id));
+  for (const x of Object.values(dinge)) if (x.id !== id && (x.passt || []).includes(id)) ids.add(x.id);
+  return [...ids].map((x) => dinge[x]).sort(nachName);
+}
+
 export const mitTag = (xs, tag) => (tag ? (xs || []).filter((d) => (d.tags || []).some((t) => klein(t) === klein(tag))) : [...(xs || [])]);
 
-/** Suchen über alle Listen: Name, Marke, Notiz, Tags und Code – nach Namen sortiert. */
+/** Suchen über alle Listen: Name, Marke, Farbe, Notiz, Tags, Läden und Code – nach Namen sortiert. */
 export function suchen(inv, text) {
   const q = klein(text).trim();
   if (!q) return [];
-  return Object.values(inv?.dinge || {}).filter((d) => [d.name, d.marke, d.notiz, d.code, ...(d.tags || [])].some((f) => klein(f).includes(q))).sort(nachName);
+  return Object.values(inv?.dinge || {}).filter((d) => [d.name, d.marke, d.farbe, d.notiz, d.code, ...(d.tags || []), ...(d.laeden || [])].some((f) => klein(f).includes(q))).sort(nachName);
 }
 
 /** Welche Sachen diese Nummer tragen („Hab ich das schon?“). */
@@ -273,7 +421,7 @@ export function mitCode(inv, code) {
 }
 
 /** Nichts eingetragen – eine neue, leere Sache verschwindet wieder, wenn man sie verlässt. */
-export const dingLeer = (d) => !d || (!String(d.name || '').trim() && !String(d.marke || '').trim() && !String(d.notiz || '').trim() && !(d.tags || []).length && !d.code && !d.foto && !wertungBereinigen(d.wertung));
+export const dingLeer = (d) => !d || (!String(d.name || '').trim() && !String(d.marke || '').trim() && !String(d.farbe || '').trim() && !String(d.notiz || '').trim() && !(d.tags || []).length && !(d.laeden || []).length && !(d.passt || []).length && !verbrauchBereinigen(d.verbrauch) && !d.code && !d.foto && !wertungBereinigen(d.wertung));
 
 /** Name fürs Anzeigen – ohne Namen die Marke. */
 export const dingName = (d) => String(d?.name || '').trim() || String(d?.marke || '').trim() || 'Ohne Namen';

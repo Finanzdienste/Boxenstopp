@@ -56,7 +56,7 @@
  * ../js/ ein Import dazu, gehört er auch hierher.
  */
 
-const VERSION = 'v24';
+const VERSION = 'v25';
 const CACHE = `sachen-${VERSION}`;
 /** So lange wartet die App aufs Netz, dann nimmt sie den Vorrat (die Antwort kommt trotzdem noch hinein). */
 const GEDULD = 4000;
@@ -89,6 +89,7 @@ const SHELL = [
   '../js/format.js',
   '../js/foto.js',
   '../js/bildzoom.js',
+  '../js/freistellen.js',
   '../js/haushalt.js',
   '../js/inventar-ki.js',
   '../js/inventar-netz.js',
@@ -137,7 +138,7 @@ const SEITEN = [SEITE, new URL('./index.html', self.location).href];
  * im Kopf – sie dürfen beim Installieren fehlen (dann eben ohne Netz kein
  * Bildchen), ein Update hängt nicht daran.
  */
-const BILDCHEN = ['womans-clothes', 'dress', 't-shirt', 'jeans', 'coat', 'high-heeled-shoe', 'running-shoe', 'lipstick', 'nail-polish', 'lotion-bottle', 'ring', 'gem-stone', 'handbag', 'sunglasses', 'books', 'package', 'sparkles'];
+const BILDCHEN = ['womans-clothes', 'dress', 't-shirt', 'jeans', 'shorts', 'coat', 'scarf', 'gloves', 'socks', 'bikini', 'one-piece-swimsuit', 'kimono', 'necktie', 'billed-cap', 'womans-hat', 'high-heeled-shoe', 'running-shoe', 'flat-shoe', 'womans-sandal', 'womans-boot', 'lipstick', 'kiss-mark', 'mouth', 'eye', 'nail-polish', 'sparkles', 'mirror', 'lotion-bottle', 'sponge', 'soap', 'bubbles', 'droplet', 'toothbrush', 'razor', 'scissors', 'ring', 'gem-stone', 'prayer-beads', 'crown', 'ribbon', 'watch', 'handbag', 'purse', 'clutch-bag', 'backpack', 'luggage', 'shopping-bags', 'sunglasses', 'teacup-without-handle', 'hot-beverage', 'bubble-tea', 'cup-with-straw', 'glass-of-milk', 'beverage-box', 'tropical-drink', 'wine-glass', 'chocolate-bar', 'candy', 'pill', 'herb', 'potted-plant', 'tulip', 'candle', 'wrapped-gift', 'teddy-bear', 'artist-palette', 'paintbrush', 'notebook', 'books', 'video-game', 'headphone', 'mobile-phone', 'camera', 'musical-note', 'pink-heart', 'star', 'sun', 'package'];
 
 /*
  * Am Zwischenspeicher des Browsers vorbei laden: GitHub Pages schickt die
@@ -152,6 +153,18 @@ self.addEventListener('install', (event) => {
   const holen = (cache, url) => frisch(url)
     .then((res) => (gut(res) ? cache.put(url, res) : null))
     .catch(() => null);
+  // Die Bildchen ändern sich selten: Liegt eins schon in einem Vorrat (die Fassung davor, Boxenstopp), nur
+  // nachfragen, ob es noch dasselbe ist (If-None-Match mit seinem ETag – „304“ kostet keine Daten); hat es
+  // sich geändert, kommt das neue. Ohne ETag ganz laden, ohne Netz das alte behalten.
+  const bildchen = (cache, url) => caches.match(url)
+    .then((alt) => {
+      const etag = alt && alt.headers.get('etag');
+      if (!etag) return holen(cache, url);
+      return fetch(new Request(url, { cache: 'no-store', headers: { 'If-None-Match': etag } }))
+        .then((res) => (res.status !== 304 && gut(res) ? cache.put(url, res) : cache.put(url, alt)))
+        .catch(() => cache.put(url, alt));
+    })
+    .catch(() => holen(cache, url));
   // Die App selbst muss ganz da sein: Fehlt eine Datei (schlechtes Netz), gilt das Update nicht –
   // sonst flöge beim Aktivieren die alte, vollständige Fassung weg, und ohne Netz fehlte ein Stück
   const streng = (cache, url) => frisch(url).then((res) => {
@@ -162,7 +175,7 @@ self.addEventListener('install', (event) => {
     caches.open(CACHE)
       .then((cache) => Promise.all([
         ...SHELL.map((url) => streng(cache, url)),
-        ...BILDCHEN.map((b) => holen(cache, `../bilder/zutaten/${b}.svg`)),
+        ...BILDCHEN.map((b) => bildchen(cache, `../bilder/zutaten/${b}.svg`)),
       ]))
       .then(() => self.skipWaiting()),
   );
