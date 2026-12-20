@@ -246,6 +246,21 @@ const gemerkt = await t.evaluate(() => JSON.parse(localStorage.getItem('boxensto
 check(gemerkt.length === 1 && gemerkt[0].daten === 'Finanzdienste/Boxenstopp-Marielle', 'Tobis Gerät merkt sich den Gast');
 await t.click('[data-act="g-fertig-zu"]');
 check((await t.locator('#e-gaeste .g-liste').innerText()).includes('Marielle'), 'In der Liste der Gäste: Marielle');
+// Der Link zu ihrer Sachen-App (v112) – Tobi schickt ihn selbst: derselbe Teil hinter #, nur unter sachen/
+await t.click('[data-g-sachen="Finanzdienste/Boxenstopp-Marielle"]');
+const sLink = await bis(async () => ((await t.locator('#g-linkfeld').count()) ? t.inputValue('#g-linkfeld') : ''));
+const su = new URL(sLink);
+check(su.href.split('#')[0] === new URL('sachen/', APP_URL).href && su.hash === u.hash, `„Sachen“: der Link zur Sachen-App, mit ihrem Schlüssel, Repo, Namen, Lila und KI-Schlüssel (${su.href.split('#')[0]})`);
+const sWa = decodeURIComponent((await t.locator('#e-gaeste .g-fertig a[href^="https://wa.me/"]').getAttribute('href')).split('text=')[1]);
+check(sWa.startsWith('Hallo Marielle, hier ist deine Sachen-App') && sWa.includes(sLink) && sWa.includes('„App installieren“') && (await t.locator('#e-gaeste .g-fertig').innerText()).includes('Link zu Marielles Sachen-App'), `Per WhatsApp: „Hallo Marielle, hier ist deine Sachen-App …“ mit dem Link und dem Weg aufs Handy (${sWa.slice(0, 80)})`);
+await t.click('[data-act="g-fertig-zu"]');
+const marSachen = await handy(browser, { attrappe: beide, adresse: sLink });
+const ms = marSachen.page;
+check(await bis(async () => (await ms.textContent('#s-titel')) === 'Marielles Sachen' && await ms.evaluate(() => document.documentElement.dataset.farbe === 'lila'), 8000), 'Marielle öffnet ihn: gleich verbunden, „Marielles Sachen“ in Lila');
+const msZ = await ms.evaluate(() => JSON.parse(localStorage.getItem('boxenstopp.zugang.v1')));
+check(msZ?.token === M_KEY && msZ.daten === 'Finanzdienste/Boxenstopp-Marielle' && msZ.name === 'Marielle' && !(await ms.evaluate(() => location.hash)), 'mit ihrem Schlüssel und Repo, der Schlüssel ist aus der Adresse');
+check(marSachen.fehler.length === 0, `Sachen-App aus Tobis Link: keine Fehler (${marSachen.fehler.join(' | ')})`);
+await marSachen.ctx.close();
 
 // --- Marielle öffnet den Link
 const marielle = await handy(browser, { attrappe: beide, adresse: `${APP_URL}${u.hash}`, hinweise: true });

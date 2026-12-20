@@ -1674,6 +1674,7 @@ html.pm-offen{overflow:hidden}
 .g-fertig{display:grid;gap:8px;padding:14px;border-radius:14px;background:var(--accent-soft)}
 .g-fertig .z-linkfeld{width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:400 13px/1.3 var(--f-mono)}
 .g-liste li{gap:10px}
+.e-liste li>.g-punkt{flex:none}
 .ub-dlg{width:min(680px,calc(100% - 24px));background:var(--surface);gap:14px}
 .ub-dlg::backdrop{background:rgba(14,20,18,.5)}
 .ub-titel{margin:0;padding-right:44px;font-size:clamp(24px,6vw,30px);letter-spacing:-.01em}

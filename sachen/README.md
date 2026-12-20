@@ -36,6 +36,9 @@ bei einer lila Liste zusätzlich `data-farbe="lila"`).
   einen eigenen Speicher: öffnen und **Einfügen** tippen – mit dem Namen im
   Link verbindet sie ohne Tippen. Safari sagt das nach dem Link selbst
   („Jetzt noch auf den Home-Bildschirm“, mit „Link kopieren“).
+- **Ein Gast** bekommt den Link am einfachsten von Tobi: Boxenstopp →
+  Einstellungen → Gäste & Überblick → neben dem Namen **„Sachen“** (seit
+  Boxenstopp v112) – kopieren oder per WhatsApp, mit dem Weg aufs Handy.
 - Ohne Link: die Karte „Mit deiner Liste verbinden“ nimmt den Link oder den
   Schlüssel (`github_pat_…`) und den Namen. Nimmt GitHub den Schlüssel nicht
   mehr, steht sie wieder da („Der Schlüssel geht nicht mehr“). Bei einem Gast

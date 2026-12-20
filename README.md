@@ -1898,6 +1898,20 @@ unter dem anderen Namen gemacht hat, führt die App einmal zusammen
 jedes Gerät im Zugang (`daten`); der zwischengespeicherte Stand gilt nur für
 dieselbe Liste.
 
+**Der Link zur Sachen-App** (v112): Tobi: „sie soll es nicht per Boxenstopp
+installieren sondern ich will ihr nen link schicken“. In der Liste der Gäste
+steht neben „Link“ jetzt **„Sachen“**: derselbe Teil hinter `#` (Schlüssel,
+Repo, Name, Farbe, KI), nur unter `sachen/` –
+`…/Boxenstopp/sachen/#zugang=<Schlüssel>&daten=…&fuer=Marielle&farbe=lila&ki=<KI>`
+(`sachenLinkFuer()` in `js/ansicht-gaeste.js`), mit „Link kopieren“ und „Per
+WhatsApp schicken“ („Hallo Marielle, hier ist deine Sachen-App … Aufs Handy:
+Android – in Chrome öffnen, dann ⋮ → „App installieren“. iPhone – in Safari
+öffnen, die App zeigt dir den Rest.“). Öffnet sie ihn, ist die Sachen-App
+gleich mit ihrer Liste verbunden, in Lila (siehe Amys Bereich → „Auch für
+Marielle“); den Knopf in ihrem Bereich in Boxenstopp braucht sie dafür nicht.
+Dabei auch behoben: Der farbige Punkt vor dem Namen wurde zum Oval gezogen
+(`.e-liste li>span{flex:1}` traf auch ihn).
+
 **Dashboard** (dasselbe Menü, Knopf „Dashboard“). Oben Reiter: **Aktivität**
 und je Person einer (siehe unten). Die Aktivität: wer wann was gemacht hat, in eurer Liste und
 in denen der Gäste, die dieses Gerät eingeladen hat – je Person zuletzt
@@ -2613,7 +2627,9 @@ spielt im Browser durch: die Partner im Gulasch, der Plan, je 4 Boxen, beide
 auf die Liste, der Kochmodus für beide (ein Schritt für beide, Haken im
 jeweiligen Rezept, kein Tempo, Timer, eins fertig), zurück, die Kachel. `test-gaeste.mjs` liest Commit-Nachrichten und fasst die
 Aktivität in Node zusammen und spielt dann die Einladung durch (euer
-Schlüssel, ein Schlüssel für alles, fehlendes Repo, dann richtig), Marielles
+Schlüssel, ein Schlüssel für alles, fehlendes Repo, dann richtig), den Link
+zu ihrer Sachen-App (seit v112: derselbe Teil hinter `#` unter `sachen/`, der
+WhatsApp-Text, geöffnet gleich „Marielles Sachen“ in Lila), Marielles
 ersten Start mit Willkommen und Makros, ihre getrennte Liste, ihr zweites
 Gerät, ein drittes als „Marielli“ (heißt dann Marielle, die alten Einträge
 werden zusammengeführt) und Tobis Dashboard (Einzelheiten aus den Ständen

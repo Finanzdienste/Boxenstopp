@@ -55,12 +55,20 @@ export const ladeGaeste = () => gaesteBereinigen(lese(GAESTE, []));
 const merkeGaeste = (g) => schreibe(GAESTE, gaesteBereinigen(g));
 
 let einladen = null; // { name, farbe, repo, repoFest, ki, fehler, laeuft }
-let fertig = null; // { name, link }
+let fertig = null; // { name, link, sachen } – sachen: der Link zur Sachen-App (seit v112)
 let umzug = null; // { link } – die Gäste fürs neue Handy
 let angeboten = null; // [gast, …] – kamen mit einem Link, warten auf „Übernehmen“
 let umzugFehler = '';
 
 const linkFuer = (g) => einladungsLink(g.token, g.ki ? ladeKi() : '', { daten: g.daten, fuer: g.name, farbe: g.farbe || 'blau' });
+/*
+ * Der Link zur Sachen-App des Gasts (v112) – derselbe Teil hinter # (Schlüssel, Repo, Name, Farbe, KI), nur unter
+ * sachen/. Tobi: „sie soll es nicht per Boxenstopp installieren sondern ich will ihr nen link schicken“.
+ */
+const sachenLinkFuer = (g) => {
+  const l = linkFuer(g);
+  return `${new URL('sachen/', location.href).href.split('#')[0]}${l.slice(l.indexOf('#'))}`;
+};
 const besitzer = DATEN.owner;
 const repoLink = (repo) => `https://github.com/new?${new URLSearchParams({ name: repo, owner: besitzer, visibility: 'private', description: 'Boxenstopp: eigene Liste' })}`;
 const tokenLink = (name, repo) => `https://github.com/settings/personal-access-tokens/new?${new URLSearchParams({ name: `Boxenstopp ${name || 'Gast'}`.slice(0, 40), description: `Nur für ${repo} – die Liste in Boxenstopp`, target_name: besitzer, expires_in: 'none', contents: 'write' })}`;
@@ -93,9 +101,15 @@ ${ki ? `<label class="k-check"><input type="checkbox" id="g-ki"${e.ki ? ' checke
 }
 
 function fertigHTML() {
-  const wa = `https://wa.me/?text=${encodeURIComponent(`Hallo ${fertig.name}, hier ist deine Boxenstopp-App mit deiner eigenen Liste: ${fertig.link}`)}`;
-  return `<div class="g-fertig" role="status">
-<p><b>${esc(wessen(fertig.name))} Liste ist bereit.</b> Schick den Link – beim Öffnen erklärt die App alles und fragt nach den Makros.</p>
+  const text = fertig.sachen
+    ? `Hallo ${fertig.name}, hier ist deine Sachen-App – für Kleidung, Make-up und alles, was du hast, mit Fotos: ${fertig.link}\n\nAufs Handy: Android – in Chrome öffnen, dann ⋮ → „App installieren“. iPhone – in Safari öffnen, die App zeigt dir den Rest.`
+    : `Hallo ${fertig.name}, hier ist deine Boxenstopp-App mit deiner eigenen Liste: ${fertig.link}`;
+  const wa = `https://wa.me/?text=${encodeURIComponent(text)}`;
+  const kopf = fertig.sachen
+    ? `<p><b>Link zu ${esc(wessen(fertig.name))} Sachen-App.</b> Schick ihn – beim Öffnen ist die App gleich mit ihrer Liste verbunden, in ihrer Farbe. Auf Android installiert sie sie dann über ⋮ → „App installieren“, auf dem iPhone führt die App sie durch.</p>`
+    : `<p><b>${esc(wessen(fertig.name))} Liste ist bereit.</b> Schick den Link – beim Öffnen erklärt die App alles und fragt nach den Makros.</p>`;
+  return `<div class="g-fertig${fertig.sachen ? ' g-sachen' : ''}" role="status">
+${kopf}
 <label class="sr" for="g-linkfeld">Link für ${esc(fertig.name)}</label><input class="z-linkfeld" id="g-linkfeld" type="text" readonly value="${esc(fertig.link)}">
 <div class="zugang-btns"><button type="button" class="btn btn-primary" data-act="g-kopieren">Link kopieren</button><a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">Per WhatsApp schicken</a><button type="button" class="btn btn-quiet" data-act="g-fertig-zu">Fertig</button></div>
 <p class="fine">Im Link steckt der Schlüssel – er kommt nur an das eine Repo, nicht an eure Liste. Schick ihn nur an ${esc(fertig.name)}.</p>
@@ -149,7 +163,7 @@ export function gaesteZeichnen() {
   if (el.contains(document.activeElement) && document.activeElement.matches('input')) return;
   const gaeste = ladeGaeste();
   const liste = gaeste.length
-    ? `<ul class="e-liste g-liste">${gaeste.map((g) => `<li><span class="g-punkt ${g.farbe === 'lila' ? 'g-lila' : 'g-blau'}" aria-hidden="true"></span><span>${esc(g.name)}<small>${esc(g.daten.split('/')[1])}${g.at ? ` · eingeladen ${esc(tagKurz(g.at.slice(0, 10)))}` : ''}</small></span><button type="button" class="linkbtn" data-g-link="${esc(g.daten)}">Link</button><button type="button" class="x" data-g-weg="${esc(g.daten)}" aria-label="${esc(g.name)} von diesem Gerät entfernen">${X}</button></li>`).join('')}</ul>`
+    ? `<ul class="e-liste g-liste">${gaeste.map((g) => `<li><span class="g-punkt ${g.farbe === 'lila' ? 'g-lila' : 'g-blau'}" aria-hidden="true"></span><span>${esc(g.name)}<small>${esc(g.daten.split('/')[1])}${g.at ? ` · eingeladen ${esc(tagKurz(g.at.slice(0, 10)))}` : ''}</small></span><button type="button" class="linkbtn" data-g-link="${esc(g.daten)}">Link</button><button type="button" class="linkbtn" data-g-sachen="${esc(g.daten)}" aria-label="Link zu ${esc(wessen(g.name))} Sachen-App">Sachen</button><button type="button" class="x" data-g-weg="${esc(g.daten)}" aria-label="${esc(g.name)} von diesem Gerät entfernen">${X}</button></li>`).join('')}</ul>`
     : '';
   const kopf = `<p>Will jemand Boxenstopp mit eigener Liste – eigene Einkaufsliste, eigene Makros, eigene Rezepte? Dann bekommt sie ein eigenes privates Repo; an eure Liste kommt sie damit nicht.</p>`;
   let rumpf = '';
@@ -291,10 +305,10 @@ function kopieren(link, feld) {
 
 export function klickGaeste(el) {
   const d = el.dataset;
-  if (d.gLink) {
-    const g = ladeGaeste().find((x) => x.daten === d.gLink);
+  if (d.gLink || d.gSachen) {
+    const g = ladeGaeste().find((x) => x.daten === (d.gLink || d.gSachen));
     if (!g) return true;
-    fertig = { name: g.name, link: linkFuer(g) };
+    fertig = d.gSachen ? { name: g.name, link: sachenLinkFuer(g), sachen: true } : { name: g.name, link: linkFuer(g) };
     einladen = null;
     umzug = null;
     gaesteZeichnen();
