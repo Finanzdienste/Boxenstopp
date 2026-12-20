@@ -50,7 +50,7 @@ import { todoHolen, klickTodo, absendenTodo } from './ansicht-todo.js';
 import { zielAnwenden, klickZiel, absendenZiel, eingabeZiel, aenderungZiel } from './ansicht-ziel.js';
 import { profilAnwenden, farbeSetzen, istEigen } from './profil.js';
 import { klickSpeisekarte, absendenSpeisekarte, eingabeSpeisekarte, aenderungSpeisekarte, speisekarteNeu } from './ansicht-speisekarte.js';
-import { klickGaeste, absendenGaeste, eingabeGaeste, aenderungGaeste, gaesteAusAdresse, dashboardHinweisPruefen, dashboardMitziehen } from './ansicht-gaeste.js';
+import { klickGaeste, absendenGaeste, eingabeGaeste, aenderungGaeste, gaesteAusAdresse, dashboardHinweisPruefen, dashboardMitziehen, dashboardAusLink } from './ansicht-gaeste.js';
 import { klickWillkommen, absendenWillkommen, aenderungWillkommen, eingabeWillkommen, willkommenPruefen } from './ansicht-willkommen.js';
 import { boxenZeichnen, klickBoxen } from './ansicht-boxen.js';
 import { klickReste } from './ansicht-reste.js';
@@ -628,10 +628,18 @@ async function start() {
   if (hash === 'plan') ansicht.tab = 'plan';
   if (hash === 'vorschlaege') ansicht.tab = 'amy';
   if (gaesteLink) ansicht.tab = 'einstellungen';
+  // Aus Tobis „Meine Apps“ (v114): …#dashboard=Marielle – das Dashboard gleich bei ihr
+  const dashLink = /^dashboard(?:=(.{1,40}))?$/.exec(hash);
+  if (dashLink) ansicht.tab = 'einstellungen';
   sicher('Reiter', () => zeigeReiter(ansicht.tab, true));
   // Welche Reiter unten stehen – stand der gemerkte auf einem ausgeblendeten, zum ersten sichtbaren
   sicher('Einstellungen', () => einstellungenStart({ wechseln: !hash && !ausLink }));
   if (gaesteLink) window.requestAnimationFrame(() => $('#e-gaeste-karte')?.scrollIntoView({ block: 'center' }));
+  if (dashLink) {
+    // Aus der Adresse nehmen: Neu laden soll nicht wieder das Dashboard öffnen
+    sicher('Dashboard-Link', () => history.replaceState(null, '', location.pathname + location.search));
+    sicher('Dashboard-Link', () => dashboardAusLink(dashLink[1] || ''));
+  }
   const rezept = app.nachId[hash] ? hash : (app.nachId[ansicht.rezept] ? ansicht.rezept : null);
   if (hash === 'reste' || (kiLink && !ausLink)) sicher('Resteverwertung', () => kiStart({ oeffnen: true }));
   else if (rezept) sicher('Rezept', () => oeffneRezept(rezept, { still: true }));

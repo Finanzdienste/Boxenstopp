@@ -2138,6 +2138,18 @@ das Dashboard offen ist, und kommt beim nächsten Öffnen neu. Nur zum Ansehen �
 der Notizen und was jemand der KI geschrieben hat. Amys Reiter zieht mit,
 wenn sich eure Liste ändert.
 
+**Direkt von „Meine Apps“ (v114):** Tobi, 20.12.2026: *„Auch bei marielles
+Sachen app will ich genau sehen können was sie alles eingetragen hat“* – das
+steht schon in ihrem Reiter (oben, seit v111). Damit es von der Karte Sachen
+in Tobis „Meine Apps“ ein Tipp ist, öffnet `…/Boxenstopp/#dashboard=Marielle`
+das Dashboard gleich in ihrem Reiter (`dashboardAusLink()` in
+`js/ansicht-gaeste.js`, der Name ohne Rücksicht auf groß und klein); wer
+keinen Reiter hat (Tobi), landet in der Aktivität mit nur seinem Verlauf.
+Darunter stehen die Einstellungen, der Link ist danach aus der Adresse (neu
+laden öffnet es nicht noch einmal). Ohne Netz geht der Reiter trotzdem auf,
+mit dem Satz, dass ihre Liste gerade nicht kommt. Ohne Liste auf dem Gerät
+passiert nichts. Geprüft in `tests/test-gaeste.mjs`.
+
 **Wer es erfährt:** Wem das Dashboard etwas zeigt, dem sagt es die App einmal
 je Gerät, sobald die Liste abgeglichen ist und kein anderes Fenster offen
 („Gut zu wissen“, `boxenstopp.dashboard.hinweis.v1`): einem Gast, was Tobi

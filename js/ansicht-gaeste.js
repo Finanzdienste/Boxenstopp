@@ -608,6 +608,24 @@ function ueberblickOeffnen() {
   ueberblickLaden();
 }
 
+/**
+ * Von außen (v114, Tobis „Meine Apps“, Karte Sachen: …/Boxenstopp/#dashboard=Marielle):
+ * das Dashboard gleich offen, im Reiter dieser Person – wer keinen Reiter hat
+ * (Tobi), in der Aktivität mit nur ihrem Verlauf. Ohne Liste auf dem Gerät
+ * nichts (dann gibt es auch kein Dashboard).
+ */
+export function dashboardAusLink(name) {
+  if (!app.zugang) return false;
+  ueberblickOeffnen();
+  const n = String(name || '').trim().toLowerCase();
+  if (!n) return true;
+  const r = reiterListe().find((x) => x.id !== 'aktivitaet' && x.name.toLowerCase() === n);
+  if (r) reiter = r.id;
+  else wer = n;
+  ueberblickZeichnen();
+  return true;
+}
+
 // umzug: Amys Sachen aus liste.json nach sachen.json (sachen.js) – ein Commit an jeder der beiden Dateien
 const AUTO_TEXT = { push: 'Push-Nachrichten', haushalt: 'Putzplan erinnert', 'angebote (privat)': 'Angebote geholt', angebote: 'Angebote geholt', 'to do': 'To Do abgeglichen', umzug: 'Sachen umgezogen' };
 const WOCHENTAG = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];

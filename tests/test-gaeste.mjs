@@ -493,6 +493,33 @@ await t.unroute(KAPUTT_URL, kaputt);
 check(tobi.fehler.length === 0, `Tobi: keine Fehler im Browser (${tobi.fehler.join(' | ')})`);
 await t.click('[data-act="ub-zu"]');
 
+// v114: aus Tobis „Meine Apps“ (Karte Sachen) – …#dashboard=Marielle öffnet das Dashboard gleich in ihrem Reiter
+const MAR_REITER = '#ueberblick-dlg [data-ub-reiter="gast:Finanzdienste/Boxenstopp-Marielle"]';
+const vonAussen = async (hash) => {
+  await t.goto(`${APP_URL.replace(/index\.html$/, '')}icon.svg`);
+  await t.goto(`${APP_URL}#${hash}`);
+  await t.waitForFunction(() => document.querySelectorAll('#grid .box').length > 0);
+};
+await vonAussen('dashboard=Marielle');
+const direkt = await bis(async () => { const x = await panel().catch(() => ''); return x.includes('Lederjacke') && x.includes('Sommerkleid') ? x : null; }, 10000);
+check(direkt && await t.locator('#ueberblick-dlg').evaluate((d) => d.open) && await t.locator(MAR_REITER).getAttribute('aria-selected') === 'true', `#dashboard=Marielle: das Dashboard offen, ihr Reiter mit den Sachen aus ihrer Sachen-App${direkt ? '' : ` (${(await panel().catch(() => '')).slice(0, 300)})`}`);
+check(await t.evaluate(() => location.hash === '' && document.documentElement.dataset.tab === 'einstellungen'), '#dashboard=…: aus der Adresse genommen, darunter die Einstellungen');
+await t.click('[data-act="ub-zu"]');
+await vonAussen('dashboard=Tobi');
+check(await bis(async () => (await t.locator('#ueberblick-dlg [data-ub-reiter="aktivitaet"]').getAttribute('aria-selected').catch(() => '')) === 'true'
+  && (await t.locator('#ueberblick-dlg .ub-filter [data-ub-wer="tobi"]').getAttribute('aria-pressed').catch(() => '')) === 'true'), '#dashboard=Tobi (kein Reiter): die Aktivität, nur sein Verlauf');
+await t.click('[data-act="ub-zu"]');
+// Ohne Netz (GitHub bricht ab): das Dashboard geht trotzdem in ihrem Reiter auf, mit einem Satz statt der Liste
+const ohneNetz = (r) => r.abort('internetdisconnected');
+await t.route('https://api.github.com/**', ohneNetz);
+await vonAussen('dashboard=marielle');
+const offline = await bis(async () => (await t.locator(MAR_REITER).getAttribute('aria-selected').catch(() => '')) === 'true' && (await panel().catch(() => '')).length > 0, 8000);
+check(offline && await t.locator('#ueberblick-dlg').evaluate((d) => d.open), `Ohne Netz: #dashboard=marielle öffnet ihren Reiter trotzdem (${(await panel().catch(() => '')).slice(0, 200)})`);
+await t.click('[data-act="ub-zu"]');
+await t.unroute('https://api.github.com/**', ohneNetz);
+await vonAussen('');
+check(tobi.fehler.length === 0, `Tobi nach den Links: keine Fehler im Browser (${tobi.fehler.join(' | ')})`);
+
 // --- Tobi zieht um: die Gäste aufs neue Handy
 check(!(await t.locator('#e-gaeste details.g-umzug').count()), 'Altes Handy (hat Gäste): kein „Vom alten Handy übernehmen“');
 await t.click('[data-act="g-umzug"]');
