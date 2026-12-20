@@ -18,11 +18,16 @@
  * war; beim nächsten Start, bei „online“ oder beim Zurückkommen geht es.
  * Eine Liste, deren Verlauf gerade nicht kam, wird nicht gemeldet – so
  * leert ein Fehler nie ihre Tage in der Übersicht.
+ *
+ * Seit v113 kommt die Sachen-App (sachen.json) getrennt von der Liste
+ * (liste.json): Tobi, 20.12.2026: „Lass mal Sachen und Listen noch
+ * ergänzen“. Ihre Zeilen heißen „sachen:haupt“ und „sachen:gast:<Name>“;
+ * „Meine Apps“ zeigt sie als Karte Sachen, nicht mehr bei Boxenstopp.
  */
 import { app, lese, schreibe } from './kern.js';
 import { istEigen } from './profil.js';
 import { aktivitaetFuerUebersicht } from './ansicht-gaeste.js';
-import { listeVon, zeilenFuerUebersicht } from './gaeste.js';
+import { listeVon, zeilenFuerUebersicht, SACHEN } from './gaeste.js';
 
 export const ADRESSE = 'https://vjyohppohmvhhxgwouti.supabase.co/rest/v1/rpc/boxenstopp_aktiv_melden';
 // Der öffentliche Schlüssel des Projekts (wie in bildschirmzeit.js): Er erlaubt nur, was die Funktionen zulassen.
@@ -49,10 +54,16 @@ async function melden({ jetzt = Date.now(), holen = (...a) => fetch(...a) } = {}
     if (!meldetHier() || !navigator.onLine) return false;
     const alt = lese(ZULETZT, null);
     if (alt && Number.isFinite(alt.um) && jetzt - alt.um < ABSTAND) return false;
-    const { ls, z, fehler } = await aktivitaetFuerUebersicht(TAGE);
+    const { ls, z, zSachen, mitSachen, fehler, fehlerSachen } = await aktivitaetFuerUebersicht(TAGE);
     const gut = ls.filter((l) => !fehler[l.id]);
-    if (!gut.length || !z.tage?.length) return false;
-    const body = { p_von: z.tage[0], p_listen: gut.map(listeVon), p_tage: zeilenFuerUebersicht(z, gut) };
+    // v113: die Sachen-App für sich („sachen:haupt“, „sachen:gast:Marielle“)
+    const gutSachen = mitSachen.filter((l) => !fehlerSachen[l.id]);
+    if ((!gut.length && !gutSachen.length) || !z.tage?.length) return false;
+    const body = {
+      p_von: z.tage[0],
+      p_listen: [...gut.map(listeVon), ...gutSachen.map((l) => SACHEN + listeVon(l))],
+      p_tage: [...zeilenFuerUebersicht(z, gut), ...zeilenFuerUebersicht(zSachen, gutSachen, SACHEN)],
+    };
     const fingerabdruck = JSON.stringify(body);
     if (alt && alt.fp === fingerabdruck) {
       schreibe(ZULETZT, { ...alt, um: jetzt });

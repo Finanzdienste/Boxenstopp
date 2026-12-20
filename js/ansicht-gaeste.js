@@ -561,17 +561,32 @@ export async function ueberblickLaden(neu = false) {
  * wer an welchem Tag wie viel geändert hat. Dazu, welche Listen dabei nicht
  * durchkamen (dann meldet aktiv-melden.js sie nicht, statt ihre Tage zu leeren).
  */
+/*
+ * Seit v113 getrennt: Tobi, 20.12.2026: „Lass mal Sachen und Listen noch
+ * ergänzen“ – die Sachen-App hat in „Meine Apps“ eine eigene Karte. `z` ist
+ * nur noch die Liste selbst (liste.json, Karte Boxenstopp), `zSachen` die
+ * Sachen-App (sachen.json, Karte Sachen) – bis v112 zählte beides zusammen
+ * für Boxenstopp. Fehlt der Verlauf einer der beiden Dateien, fehlt nur sie
+ * (`fehler` bzw. `fehlerSachen`), die andere wird trotzdem gemeldet.
+ */
 export async function aktivitaetFuerUebersicht(tageZahl = 31) {
   await ueberblickLaden();
   const alle = listen();
   const ls = alle.filter((l) => !l.teilVon);
   const verlauf = gemerkterVerlauf();
-  const eintraege = (l) => alle.filter((x) => x.id === l.id || x.teilVon === l.id).flatMap((x) => reiheVon(verlauf, x.id));
-  const z = zusammenfassen(ls.map((l) => ({ id: l.id, name: l.name, farbe: l.farbe, gast: l.id === 'haupt' ? '' : l.name, eintraege: eintraege(l) })), { tage: tageZahl });
-  // Kam der Verlauf einer zweiten Datei (sachen.json) nicht, ist auch die Liste nicht vollständig
-  const fehler = { ...fehlerJe };
-  for (const x of alle) if (x.teilVon && fehlerJe[x.id] && !fehler[x.teilVon]) fehler[x.teilVon] = fehlerJe[x.id];
-  return { ls, z, fehler };
+  const teile = (l) => alle.filter((x) => x.teilVon === l.id);
+  const fuer = (l, eintraege) => ({ id: l.id, name: l.name, farbe: l.farbe, gast: l.id === 'haupt' ? '' : l.name, eintraege });
+  const z = zusammenfassen(ls.map((l) => fuer(l, reiheVon(verlauf, l.id))), { tage: tageZahl });
+  const mitSachen = ls.filter((l) => teile(l).length);
+  const zSachen = zusammenfassen(mitSachen.map((l) => fuer(l, teile(l).flatMap((x) => reiheVon(verlauf, x.id)))), { tage: tageZahl });
+  const fehler = {};
+  const fehlerSachen = {};
+  for (const x of alle) {
+    if (!fehlerJe[x.id]) continue;
+    if (x.teilVon) fehlerSachen[x.teilVon] = fehlerSachen[x.teilVon] || fehlerJe[x.id];
+    else fehler[x.id] = fehlerJe[x.id];
+  }
+  return { ls, z, zSachen, mitSachen, fehler, fehlerSachen };
 }
 
 function ueberblickOeffnen() {

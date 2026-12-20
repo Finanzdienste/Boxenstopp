@@ -221,7 +221,13 @@ export function zusammenfassen(listen, { tage = 7, jetzt = new Date() } = {}) {
   };
 }
 
-/** Wie eine Liste in Tobis „Meine Apps“ heißt (aktiv-melden.js): „haupt“ oder „gast:Marielle“. */
+/**
+ * Wie eine Liste in Tobis „Meine Apps“ heißt (aktiv-melden.js): „haupt“ oder
+ * „gast:Marielle“; die Sachen-App dazu mit SACHEN davor (v113):
+ * „sachen:haupt“, „sachen:gast:Marielle“ – „Meine Apps“ zeigt sie als
+ * eigene Karte.
+ */
+export const SACHEN = 'sachen:';
 export const listeVon = (l) => (l.id === 'haupt' ? 'haupt' : `gast:${String(l.name || '').trim().slice(0, 50)}`);
 
 /**
@@ -229,8 +235,8 @@ export const listeVon = (l) => (l.id === 'haupt' ? 'haupt' : `gast:${String(l.na
  * zuletzt }] je Person und Tag mit Änderungen – nur aus den Listen ls (die,
  * deren Verlauf gekommen ist). Was geändert wurde, geht nicht mit.
  */
-export function zeilenFuerUebersicht(z, ls) {
-  const name = new Map((ls || []).map((l) => [l.id, listeVon(l)]));
+export function zeilenFuerUebersicht(z, ls, praefix = '') {
+  const name = new Map((ls || []).map((l) => [l.id, praefix + listeVon(l)]));
   const zeilen = [];
   for (const p of z?.personen || []) {
     const liste = name.get(p.liste);

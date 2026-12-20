@@ -12,9 +12,13 @@
  *     Verlauf nicht, fehlt ihre Liste (statt ihre Tage zu leeren) – seit v111
  *     auch, wenn nur der ihrer Sachen-App (sachen.json) nicht kommt; ohne Netz
  *     nichts gemerkt, mit „online“ geht es.
+ *   - Seit v113 (Tobi, 20.12.2026: „Lass mal Sachen und Listen noch
+ *     ergänzen“) kommt die Sachen-App für sich: „sachen:haupt“,
+ *     „sachen:gast:Marielle“, und zählt nicht mehr bei der Liste mit. Fehlt
+ *     nur der Verlauf ihrer Sachen, fehlt nur „sachen:gast:Marielle“.
  */
 import { pruefer, handy, githubAttrappe, githubMehrere, starteBrowser, bis, SCHLUESSEL } from './hilfe.mjs';
-import { zusammenfassen, listeVon, zeilenFuerUebersicht } from '../js/gaeste.js';
+import { zusammenfassen, listeVon, zeilenFuerUebersicht, SACHEN } from '../js/gaeste.js';
 
 const { check, ende } = pruefer();
 const M_KEY = 'github_pat_11MARIELLE000000000000_abcdefghijklmnopqrstuvwxyz';
@@ -44,6 +48,7 @@ check(!zeilen.some((x) => x.wer === 'Push'), 'Automatik zählt nicht');
 check(!/Chili|Spinat|Geheim|Bananen|Rezept/.test(JSON.stringify(zeilen)), 'nur Zahlen – nie, was geändert wurde');
 check(zeilenFuerUebersicht(z, [ls[0]]).every((x) => x.liste === 'haupt'), 'nur aus den Listen, deren Verlauf kam');
 check(listeVon(ls[0]) === 'haupt' && listeVon(ls[1]) === 'gast:Marielle', 'Listen: „haupt“ und „gast:<Name>“');
+check(SACHEN === 'sachen:' && zeilenFuerUebersicht(z, ls, SACHEN).every((x) => x.liste === 'sachen:haupt' || x.liste === 'sachen:gast:Marielle'), 'Sachen-App: „sachen:haupt“ und „sachen:gast:<Name>“');
 
 // --- Im Browser
 const browser = await starteBrowser();
@@ -64,8 +69,12 @@ const mitVerlauf = () => {
   haupt.zustand.commits.push(
     { sha: 'h1', message: 'Amy: Einkaufsliste, 2 Änderungen – Chili auf die Liste', date: vor(0, 9).toISOString(), pfad: 'liste.json' },
     { sha: 'h2', message: 'Tobi: Rezept bewertet', date: vor(1).toISOString(), pfad: 'liste.json' },
+    { sha: 's1', message: 'Amy: Sachen, 3 Änderungen', date: vor(0, 11).toISOString(), pfad: 'sachen.json' },
   );
-  mar.zustand.commits.push({ sha: 'mm1', message: 'Marielle: Bananen auf die Liste', date: vor(2).toISOString(), pfad: 'liste.json' });
+  mar.zustand.commits.push(
+    { sha: 'mm1', message: 'Marielle: Bananen auf die Liste', date: vor(2).toISOString(), pfad: 'liste.json' },
+    { sha: 'ms1', message: 'Marielle: Sachen, 1 Änderung', date: vor(3).toISOString(), pfad: 'sachen.json' },
+  );
   return { haupt, mar, beide: githubMehrere(haupt, mar) };
 };
 const gast = [{ name: 'Marielle', daten: 'Finanzdienste/Boxenstopp-Marielle', token: M_KEY, farbe: 'lila' }];
@@ -87,7 +96,11 @@ let ak = aktivAttrappe();
 let t = await geraet('Tobi', { gaeste: gast, aktiv: ak, attrappe: v.beide });
 check(await bis(() => ak.zustand.anfragen.length > 0, 10000), 'Tobis Gerät meldet an boxenstopp_aktiv_melden');
 const b = ak.zustand.anfragen[0]?.body || {};
-check(JSON.stringify(b.p_listen) === JSON.stringify(['haupt', 'gast:Marielle']) && /^\d{4}-\d{2}-\d{2}$/.test(b.p_von), `beide Listen, ab einem Tag (${JSON.stringify(b.p_listen)} ab ${b.p_von})`);
+check(JSON.stringify(b.p_listen) === JSON.stringify(['haupt', 'gast:Marielle', 'sachen:haupt', 'sachen:gast:Marielle']) && /^\d{4}-\d{2}-\d{2}$/.test(b.p_von), `beide Listen und beide Sachen-Apps, ab einem Tag (${JSON.stringify(b.p_listen)} ab ${b.p_von})`);
+const zeileB = (wer, liste) => (b.p_tage || []).filter((x) => x.wer === wer && x.liste === liste);
+check(zeileB('Amy', 'sachen:haupt').length === 1 && zeileB('Amy', 'sachen:haupt')[0].anzahl === 3 && zeileB('Amy', 'sachen:haupt')[0].tag === tagVon(vor(0))
+  && zeileB('Marielle', 'sachen:gast:Marielle')[0]?.tag === tagVon(vor(3)), `v113: die Sachen-App für sich – Amy heute 3, Marielle vor 3 Tagen (${JSON.stringify(b.p_tage)})`);
+check(zeileB('Amy', 'haupt').reduce((n, x) => n + x.anzahl, 0) === 2 && zeileB('Marielle', 'gast:Marielle').every((x) => x.tag === tagVon(vor(2))), 'v113: Sachen zählen nicht mehr bei der Liste mit');
 check(b.p_tage?.some((x) => x.wer === 'Amy' && x.liste === 'haupt' && x.tag === tagVon(vor(0)) && x.anzahl === 2)
   && b.p_tage?.some((x) => x.wer === 'Marielle' && x.liste === 'gast:Marielle' && x.tag === tagVon(vor(2)))
   && b.p_tage?.some((x) => x.wer === 'Tobi' && x.tag === tagVon(vor(1))), `Amy heute 2, Marielle vor 2 Tagen, Tobi gestern (${JSON.stringify(b.p_tage)})`);
@@ -105,16 +118,17 @@ v = mitVerlauf();
 v.mar.zustand.netzWeg = true;
 ak = aktivAttrappe();
 t = await geraet('Tobi', { gaeste: gast, aktiv: ak, attrappe: v.beide });
-check(await bis(() => ak.zustand.anfragen.length > 0, 10000) && JSON.stringify(ak.zustand.anfragen[0].body.p_listen) === '["haupt"]'
-  && !ak.zustand.anfragen[0].body.p_tage.some((x) => x.wer === 'Marielle'), 'Marielles Verlauf kam nicht: nur eure Liste');
+check(await bis(() => ak.zustand.anfragen.length > 0, 10000) && JSON.stringify(ak.zustand.anfragen[0].body.p_listen) === '["haupt","sachen:haupt"]'
+  && !ak.zustand.anfragen[0].body.p_tage.some((x) => x.wer === 'Marielle'), `Marielles Verlauf kam nicht: nur eure Liste und eure Sachen (${JSON.stringify(ak.zustand.anfragen[0]?.body?.p_listen)})`);
 await t.ctx.close();
-// Seit v111 hat ihre Liste zwei Dateien: Kommt nur der Verlauf ihrer Sachen-App (sachen.json) nicht, ist sie genauso unvollständig
+// Seit v111 hat ihre Liste zwei Dateien; seit v113 kommen sie getrennt: Kommt nur der Verlauf ihrer Sachen-App (sachen.json) nicht, fehlen nur ihre Sachen
 v = mitVerlauf();
 const ohneIhreSachen = { route: (r) => (/\/repos\/Finanzdienste\/Boxenstopp-Marielle\/commits\?.*path=sachen\.json/.test(r.request().url()) ? r.abort('failed') : v.beide.route(r)) };
 ak = aktivAttrappe();
 t = await geraet('Tobi', { gaeste: gast, aktiv: ak, attrappe: ohneIhreSachen });
-check(await bis(() => ak.zustand.anfragen.length > 0, 10000) && JSON.stringify(ak.zustand.anfragen[0].body.p_listen) === '["haupt"]'
-  && !ak.zustand.anfragen[0].body.p_tage.some((x) => x.wer === 'Marielle'), `Nur der Verlauf ihrer Sachen-App kam nicht: auch dann nur eure Liste (${JSON.stringify(ak.zustand.anfragen[0]?.body?.p_listen)})`);
+check(await bis(() => ak.zustand.anfragen.length > 0, 10000) && JSON.stringify(ak.zustand.anfragen[0].body.p_listen) === '["haupt","gast:Marielle","sachen:haupt"]'
+  && !ak.zustand.anfragen[0].body.p_tage.some((x) => x.liste === 'sachen:gast:Marielle')
+  && ak.zustand.anfragen[0].body.p_tage.some((x) => x.wer === 'Marielle' && x.liste === 'gast:Marielle'), `Nur der Verlauf ihrer Sachen-App kam nicht: ihre Liste ja, ihre Sachen nicht (${JSON.stringify(ak.zustand.anfragen[0]?.body?.p_listen)})`);
 await t.ctx.close();
 
 // Ohne Netz: nichts gemerkt; mit „online“ geht es

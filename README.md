@@ -1455,6 +1455,18 @@ jetzt ein Dashboard … wann du was änderst“, `DASH_HINWEIS`).
   statt sie zu leeren. Seit v111 gilt das auch, wenn nur der Verlauf der
   zweiten Datei fehlt (`sachen.json` – eure oder die eines Gasts).
 - **Liste:** „haupt“ für eure, „gast:<Name>“ für die eines Gasts.
+- **Die Sachen-App für sich (v113):** Tobi, 20.12.2026: *„Lass mal Sachen
+  und Listen noch ergänzen“* – gemeint ist die Sachen-App („Sachen – Amys
+  Listen“). Bis v112 zählten ihre Commits (`sachen.json`, „Amy: Sachen,
+  2 Änderungen“) bei der Liste mit, also auf der Karte Boxenstopp. Jetzt
+  kommen sie getrennt als „sachen:haupt“ und „sachen:gast:<Name>“
+  (`SACHEN` in `js/gaeste.js`, `zSachen` aus `aktivitaetFuerUebersicht()`),
+  und „Meine Apps“ zeigt sie als eigene Karte **Sachen**. Fehlt der Verlauf
+  nur einer der beiden Dateien, fehlt in `p_listen` nur sie – die andere
+  wird gemeldet (bis v112 fehlte dann die ganze Liste). Weil Tobis Gerät die
+  letzten 31 Tage jedes Mal neu schickt, sind diese Tage nach dem ersten Lauf
+  von v113 auch rückwirkend getrennt. Das Dashboard in der App zählt weiter
+  beides zusammen.
 
 Wer Boxenstopp nur öffnet und nichts ändert, taucht so nicht auf. Das ist
 Absicht, denn mehr als „wann du was änderst“ wurde niemandem gesagt.
@@ -1467,8 +1479,10 @@ Absicht, denn mehr als „wann du was änderst“ wurde niemandem gesagt.
   echte):
   - Tobis Gerät meldet Amy, Marielle und sich
   - nicht noch einmal binnen einer Stunde
-  - ohne Marielles Verlauf nur eure Liste – auch, wenn nur der ihrer
-    Sachen-App fehlt
+  - ohne Marielles Verlauf nur eure Liste und eure Sachen; fehlt nur der
+    Verlauf ihrer Sachen-App, fehlen nur ihre Sachen (v113)
+  - die Sachen-App für sich: „sachen:haupt“, „sachen:gast:Marielle“, nicht
+    mehr bei der Liste mitgezählt (v113)
   - ohne Netz nichts gemerkt, mit `online` nachgeholt
   - Amys und Marielles Gerät schicken nichts
 
