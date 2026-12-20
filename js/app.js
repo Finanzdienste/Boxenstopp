@@ -9,10 +9,11 @@
  * Gast seine Einladung auf einem Gerät ohne Liste, verbindet die App gleich
  * und begrüßt ihn (ansicht-willkommen.js).
  *
- * Amys Sachen sind seit v83 eine eigene App (sachen/) mit eigener Datei
- * sachen.json im Daten-Repo. Was in der gemeinsamen Liste noch unter
- * inventar steht – von vor v83 oder von einer älteren App-Fassung wieder
- * hingeschrieben –, zieht diese App dorthin um (sachenUmzug, sachen.js).
+ * Die Sachen sind eine eigene App (sachen/) mit eigener Datei sachen.json im
+ * Repo der Liste – Amys seit v83, die eines Gasts wie Marielle seit v111. Was
+ * in der Liste noch unter inventar steht – von vorher oder von einer älteren
+ * App-Fassung wieder hingeschrieben –, zieht diese App dorthin um
+ * (sachenUmzug, sachen.js).
  *
  * Für die Tests lassen sich drei Dinge über den localStorage verstellen:
  * __api (statt https://api.github.com), __takt (Abgleich in ms) und
@@ -101,13 +102,16 @@ const geteiltenKiHolen = async () => {
 const takt = () => Number(lese('__takt', 0)) || 8000;
 /** Der kurze Name eines Rezepts für die Commit-Nachricht („Chili auf die Liste“). */
 const rezeptName = (rid) => app.nachId[rid]?.short || app.amyNach?.[rid]?.short || app.extras?.[rid]?.short || '';
-// Die gemeinsame Liste legt fehlendes inventar nie wieder dazu – Amys Sachen liegen in sachen.json. Lässt eine sehr alte
-// Fassung (vor v70) sie weg, bevor sie umgezogen sind, gehen sie an den Umzug (sachenVormerken, speicher.js listeNachtrag)
-const speicherFuer = (z) => github({ ...z, ort: ortVon(z), api: apiBasis(), takt: takt(), rezeptName, ohneInventar: eigeneListe(z) ? false : (inv) => sachenVormerken(inv) });
+// Keine Liste legt fehlendes inventar wieder dazu – die Sachen liegen in sachen.json (Amys seit v83, die eines Gasts seit
+// v111). Lässt eine sehr alte Fassung (vor v70) sie weg, bevor sie umgezogen sind, gehen sie an den Umzug
+// (sachenVormerken, speicher.js listeNachtrag) – vorgemerkt für die Liste dieses Speichers, nicht die, die gerade verbunden ist
+const speicherFuer = (z) => github({ ...z, ort: ortVon(z), api: apiBasis(), takt: takt(), rezeptName, ohneInventar: (inv) => sachenVormerken(inv, z) });
 
 /*
- * Der Umzug der Sachen (sachen.js): Steht in der gemeinsamen Liste noch etwas
- * unter inventar, kommt es nach sachen.json (nach id und geaendert
+ * Der Umzug der Sachen (sachen.js): Steht in der Liste noch etwas unter
+ * inventar, kommt es nach sachen.json daneben – in der gemeinsamen Liste seit
+ * v83, in der eigenen eines Gasts seit v111, immer ins Repo der Liste (nach
+ * id und geaendert
  * zusammengeführt, Gelöschtes bleibt gelöscht) – erst danach nimmt diese App
  * genau das Umgezogene aus liste.json (opUmgezogen, ein eigener Commit
  * „Umzug: Sachen nach sachen.json“). Klappt sachen.json nicht, bleibt
@@ -125,6 +129,12 @@ const speicherFuer = (z) => github({ ...z, ort: ortVon(z), api: apiBasis(), takt
  */
 const UMZUG_REST = 'boxenstopp.sachen.umzug.v1';
 /*
+ * Was auf den Umzug wartet, gehört zu einer Liste: die gemeinsame unter dem
+ * Schlüssel selbst (wie seit v83), eine eigene (Gast) unter „…:owner/repo“ –
+ * verbindet sich ein Gerät später mit einer anderen Liste, landet nichts dort.
+ */
+const jeListe = (k, z = app.zugang) => (eigeneListe(z) ? `${k}:${ortVon(z).owner}/${ortVon(z).repo}` : k);
+/*
  * UMZUG_WEG: Löschungen von Sachen, die dieses Gerät noch mit einer älteren
  * Fassung gemacht und nicht abgeschickt hatte (dingWeg, invListeWeg in
  * boxenstopp.offen.v1). Sie gehen weiter an liste.json – ist die Sache dort
@@ -136,30 +146,47 @@ const umzugPause = () => Number(lese('__umzugPause', 0)) || 60 * 1000;
 let umzugLaeuft = false;
 let umzugZuletzt = { at: 0, abdruck: '' };
 let umzugMelden = false;
-/** Sachen für den Umzug auf dem Gerät vormerken (UMZUG_REST) – je Liste und Sache die neuere Fassung. */
-function sachenVormerken(inventar) {
-  if (!hatInventar(inventar)) return;
-  const rest = umzugZusammen({ inventar: lese(UMZUG_REST, null) || {} }, inventar).stand.inventar;
-  schreibe(UMZUG_REST, rest);
+/** Sachen für den Umzug auf dem Gerät vormerken (UMZUG_REST der Liste z) – je Liste und Sache die neuere Fassung. */
+function sachenVormerken(inventar, z = app.zugang) {
+  if (!hatInventar(inventar) || !z) return;
+  const k = jeListe(UMZUG_REST, z);
+  const rest = umzugZusammen({ inventar: lese(k, null) || {} }, inventar).stand.inventar;
+  schreibe(k, rest);
   umzugZuletzt = { at: 0, abdruck: '' };
   setTimeout(() => sicher('Umzug der Sachen', sachenUmzug), 0);
 }
 
 /** Beim Start: Löschungen der Sachen, die aus einer älteren Fassung noch offen sind, für sachen.json vormerken. */
 function loeschungenVormerken() {
-  const neu = offeneListe().filter((o) => o && (o.typ === 'dingWeg' || o.typ === 'invListeWeg') && typeof o.id === 'string');
-  if (!neu.length) return;
-  const alt = lese(UMZUG_WEG, []);
+  const neu = [];
+  for (const o of offeneListe()) {
+    if (o && (o.typ === 'dingWeg' || o.typ === 'invListeWeg') && typeof o.id === 'string') { neu.push(o); continue; }
+    // Rückgängig danach (ansicht-inventar.js: opZusammen mit der gelöschten Sache oder Liste): die Löschung gilt nicht mehr –
+    // sonst bekäme sie in sachen.json einen Grabstein, und die zurückgeholte Sache zöge beim Umzug ins Leere
+    const inv = o?.typ === 'zusammen' && o.inventar && typeof o.inventar === 'object' ? o.inventar : null;
+    if (!inv) continue;
+    for (let i = neu.length - 1; i >= 0; i--) {
+      const w = neu[i];
+      if ((w.typ === 'dingWeg' && inv.dinge?.[w.id]) || (w.typ === 'invListeWeg' && inv.listen?.[w.id])) neu.splice(i, 1);
+    }
+  }
+  if (!neu.length || !app.zugang) return;
+  const sk = jeListe(UMZUG_WEG);
+  const alt = lese(sk, []);
   const alle = [...(Array.isArray(alt) ? alt : []), ...neu];
   const k = (o) => `${o.typ}|${o.id}|${o.at || ''}`;
-  schreibe(UMZUG_WEG, alle.filter((o, i) => alle.findIndex((x) => k(x) === k(o)) === i).slice(-200));
+  schreibe(sk, alle.filter((o, i) => alle.findIndex((x) => k(x) === k(o)) === i).slice(-200));
 }
 
 function sachenUmzug() {
   const z = app.zugang;
-  if (umzugLaeuft || !z?.token || eigeneListe(z) || !app.listeDa || !app.status?.zuletzt) return;
-  const rest = lese(UMZUG_REST, null);
-  const wegOps = (() => { const w = lese(UMZUG_WEG, []); return Array.isArray(w) ? w : []; })();
+  if (umzugLaeuft || !z?.token || !app.listeDa || !app.status?.zuletzt) return;
+  // Wohin: sachen.json im Repo dieser Liste; was wartet, unter den Schlüsseln dieser Liste
+  const ort = ortVon(z);
+  const kRest = jeListe(UMZUG_REST, z);
+  const kWeg = jeListe(UMZUG_WEG, z);
+  const rest = lese(kRest, null);
+  const wegOps = (() => { const w = lese(kWeg, []); return Array.isArray(w) ? w : []; })();
   const inventar = umzugNoetig(app.stand) ? app.stand.inventar : null;
   if (!inventar && !hatInventar(rest) && !wegOps.length) return;
   const abdruck = JSON.stringify([inventar, rest, wegOps]);
@@ -172,29 +199,29 @@ function sachenUmzug() {
   (async () => {
     // Erst die offenen Löschungen (dann bleibt, was gelöscht ist, auch beim Umzug weg), dann die Sachen
     if (wegOps.length) {
-      await wegInSachen(wegOps, { token: z.token, api });
-      const jetzt = lese(UMZUG_WEG, []);
+      await wegInSachen(wegOps, { token: z.token, api, ort });
+      const jetzt = lese(kWeg, []);
       const erledigt = new Set(wegOps.map((o) => JSON.stringify(o)));
       const bleibt = (Array.isArray(jetzt) ? jetzt : []).filter((o) => !erledigt.has(JSON.stringify(o)));
-      if (bleibt.length) schreibe(UMZUG_WEG, bleibt); else { try { localStorage.removeItem(UMZUG_WEG); } catch { /* egal */ } }
+      if (bleibt.length) schreibe(kWeg, bleibt); else { try { localStorage.removeItem(kWeg); } catch { /* egal */ } }
     }
     if (hatInventar(rest)) {
-      const { umgezogen: drueben } = await umzugInSachen(rest, { token: z.token, api });
+      const { umgezogen: drueben } = await umzugInSachen(rest, { token: z.token, api, ort });
       melden = false;
       umzugMelden = false;
       // Vergessen wird nur, was drüben ist: Passt etwas nicht mehr hinein (sachen.json voll, MAX_LISTEN/MAX_DINGE),
       // bleibt es hier gemerkt, bis Platz ist – sonst wäre es weg (die lokale Liste ist seit dem Verbinden gelöscht)
       const ohne = (xs, da) => Object.fromEntries(Object.entries(xs || {}).filter(([id]) => !da?.[id]));
       const bleibt = { listen: ohne(rest.listen, drueben.listen), dinge: ohne(rest.dinge, drueben.dinge) };
-      if (JSON.stringify(lese(UMZUG_REST, null)) === JSON.stringify(rest)) {
-        if (hatInventar(bleibt)) schreibe(UMZUG_REST, bleibt);
-        else { try { localStorage.removeItem(UMZUG_REST); } catch { /* egal */ } }
+      if (JSON.stringify(lese(kRest, null)) === JSON.stringify(rest)) {
+        if (hatInventar(bleibt)) schreibe(kRest, bleibt);
+        else { try { localStorage.removeItem(kRest); } catch { /* egal */ } }
       }
     }
     if (!inventar) return;
-    const { umgezogen } = await umzugInSachen(inventar, { token: z.token, api });
+    const { umgezogen } = await umzugInSachen(inventar, { token: z.token, api, ort });
     // Inzwischen getrennt oder mit einer anderen Liste verbunden: dort nichts herausnehmen
-    if (app.zugang?.token !== z.token || eigeneListe(app.zugang)) return;
+    if (app.zugang?.token !== z.token || jeListe(UMZUG_REST, app.zugang) !== kRest) return;
     // Nur, was noch in der Liste steht – sonst ein Commit ohne Änderung
     const da = app.stand.inventar || {};
     const nur = (art) => Object.fromEntries(Object.entries(umgezogen[art] || {}).filter(([id]) => da[art]?.[id]));
@@ -337,7 +364,12 @@ app.verbinden = async (token, name, { daten = '', farbe = '' } = {}) => {
   const bisher = app.zugang ? null : lokalerStand();
   // Eine andere Liste als bisher: was von der alten noch vorgemerkt ist, gehört nicht in die neue
   const ortName = (o) => `${o.owner}/${o.repo}`;
-  if (app.zugang && ortName(ortVon(app.zugang)) !== ortName(ort)) { githubVergessen(); app.listeDa = false; }
+  if (app.zugang && ortName(ortVon(app.zugang)) !== ortName(ort)) {
+    githubVergessen();
+    // Auch Stand und Offenes der Sachen-App gehören zur alten Liste (gleicher Speicher)
+    for (const k of Object.values(ART_SACHEN.speicher)) { try { localStorage.removeItem(k); } catch { /* egal */ } }
+    app.listeDa = false;
+  }
   app.zugang = { token, name, ...(eigeneListe({ daten }) ? { daten } : {}) };
   speichereZugang(app.zugang);
   if (farbe) farbeSetzen(farbe === 'blau' ? '' : farbe);
@@ -355,26 +387,26 @@ app.verbinden = async (token, name, { daten = '', farbe = '' } = {}) => {
 
 /*
  * Was bisher nur auf diesem Gerät stand (lokalerStand), in die Liste: auch
- * Notizen, Essensplan, Verträglichkeit, Vorschläge, Wörter und Sachen – die
- * Sachen nur in eine eigene Liste (Gast); in der gemeinsamen Liste kommen sie
- * nach sachen.json (sachenUmzug, Fehler: Meldung). Danach ist die lokale Liste
- * leer. Beim Verbinden – und beim Start, wenn ein Zugang da ist, aber noch
+ * Notizen, Essensplan, Verträglichkeit, Vorschläge und Wörter – die Sachen
+ * nie in liste.json, sondern nach sachen.json der Liste (sachenUmzug, Fehler:
+ * Meldung; in der eigenen Liste eines Gasts seit v111 ebenso). Danach ist die
+ * lokale Liste leer. Beim Verbinden – und beim Start, wenn ein Zugang da ist, aber noch
  * eine lokale Liste: Dann hat die Sachen-App verbunden (Android, derselbe
  * Speicher), ohne das hier zu können.
  */
 function lokalUebernehmen(bisher) {
   if (!bisher || !app.zugang) return;
-  const gemeinsam = !eigeneListe(app.zugang);
   const sachen = bisher && hatInventar(bisher.inventar) ? bisher.inventar : null;
-  const mehr = bisher ? { amy: bisher.amy, amyTags: bisher.amyTags, abteilungen: bisher.abteilungen, gleich: bisher.gleich, ungleich: bisher.ungleich, wege: bisher.wege, gemeint: bisher.gemeint, notizbuch: bisher.notizbuch, essensplan: bisher.essensplan, vertraeglich: bisher.vertraeglich, wuensche: bisher.wuensche, speisekammer: bisher.speisekammer, ...(gemeinsam ? {} : { inventar: bisher.inventar }) } : {};
-  const hatWas = bisher && (Object.keys(bisher.items).length || Object.keys(bisher.ki).length || ['amy', 'gemeint', 'notizbuch', 'vertraeglich', 'wuensche', 'speisekammer'].some((k) => Object.keys(bisher[k] || {}).length) || Object.keys(bisher.essensplan?.tage || {}).length || (!gemeinsam && !!sachen));
+  const mehr = bisher ? { amy: bisher.amy, amyTags: bisher.amyTags, abteilungen: bisher.abteilungen, gleich: bisher.gleich, ungleich: bisher.ungleich, wege: bisher.wege, gemeint: bisher.gemeint, notizbuch: bisher.notizbuch, essensplan: bisher.essensplan, vertraeglich: bisher.vertraeglich, wuensche: bisher.wuensche, speisekammer: bisher.speisekammer } : {};
+  const hatWas = bisher && (Object.keys(bisher.items).length || Object.keys(bisher.ki).length || ['amy', 'gemeint', 'notizbuch', 'vertraeglich', 'wuensche', 'speisekammer'].some((k) => Object.keys(bisher[k] || {}).length) || Object.keys(bisher.essensplan?.tage || {}).length);
   if (hatWas) app.aendern(opZusammen(bisher.items, bisher.ki, mehr));
-  if (gemeinsam && sachen) {
+  if (sachen) {
     // Erst auf dem Gerät merken (lokalLoeschen räumt gleich die Liste weg), dann umziehen, sobald die Liste gelesen ist –
     // dazu, was von einem früheren Versuch noch wartet
-    const rest = { inventar: lese(UMZUG_REST, null) };
+    const k = jeListe(UMZUG_REST);
+    const rest = { inventar: lese(k, null) };
     inventarZusammen(rest, sachen);
-    schreibe(UMZUG_REST, rest.inventar);
+    schreibe(k, rest.inventar);
     umzugMelden = true;
     umzugZuletzt = { at: 0, abdruck: '' };
   }
@@ -386,7 +418,7 @@ app.trennen = () => {
   try { localStorage.setItem(GETRENNT, JSON.stringify({ at: new Date().toISOString(), name: app.zugang?.name || '' })); } catch { /* egal */ }
   loescheZugang();
   githubVergessen();
-  // Auch Amys Sachen auf diesem Gerät (die Sachen-App teilt hier den Speicher) – was nur auf dem Gerät auf den Umzug wartet, bleibt
+  // Auch die Sachen auf diesem Gerät (die Sachen-App teilt hier den Speicher) – was nur auf dem Gerät auf den Umzug wartet, bleibt
   for (const k of Object.values(ART_SACHEN.speicher)) { try { localStorage.removeItem(k); } catch { /* egal */ } }
   app.zugang = null;
   app.kiGeteilt = null;
@@ -609,8 +641,8 @@ async function start() {
 
   // Der Abgleich startet auf jeden Fall
   if (app.zugang) {
-    // Gemeinsame Liste: Löschungen der Sachen, die eine ältere Fassung noch nicht abgeschickt hat, auch für sachen.json
-    if (!eigeneListe(app.zugang)) sicher('Umzug der Sachen', loeschungenVormerken);
+    // Löschungen der Sachen, die eine ältere Fassung noch nicht abgeschickt hat, auch für sachen.json
+    sicher('Umzug der Sachen', loeschungenVormerken);
     nimmSpeicher(speicherFuer(app.zugang));
     // Hat die Sachen-App verbunden (gleicher Speicher), steht hier vielleicht noch eine lokale Liste – jetzt übernehmen
     sicher('Lokale Liste', () => { const l = lokalerStand(); if (Object.keys(l.items || {}).length || Object.keys(l.ki || {}).length || ['amy', 'gemeint', 'notizbuch', 'vertraeglich', 'wuensche', 'speisekammer'].some((k) => Object.keys(l[k] || {}).length) || Object.keys(l.essensplan?.tage || {}).length || hatInventar(l.inventar)) lokalUebernehmen(l); });

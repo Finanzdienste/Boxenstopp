@@ -23,7 +23,8 @@
  * zurück, ein Gerät kennt inventar noch aus dem Zwischenspeicher, eine Fassung
  * vor v70 lässt inventar weg, bevor die Sachen umgezogen sind, eine Löschung
  * aus einer älteren Fassung wartet noch auf dem Gerät, Trennen vergisst auch die Sachen-App,
- * sachen.json geht kurz nicht, Marielles eigene Liste bleibt, wie sie ist,
+ * sachen.json geht kurz nicht, Marielles eigene Liste zieht seit v111 genauso
+ * um – in die sachen.json ihres Repos, mit Knopf (auch iPhone) und Hinweis –,
  * Sachen nur auf dem Gerät kommen beim Verbinden nach sachen.json – auch, wenn
  * die Sachen-App auf Android verbunden hat (Zugang da, lokale Liste noch
  * voll) –, Amys Bereich mit dem Knopf zur Sachen-App (auch auf dem iPhone)
@@ -167,9 +168,9 @@ check(!('inventar' in roh) && hatInventar(bekannt.inventar), 'roh ohne den Schl�
 const n1 = ART_LISTE.nachtrag(roh, stand, bekannt, { ohneInventar: true });
 check(!mitInventar(n1), `gemeinsame Liste (ohneInventar): kein Nachtrag mit inventar (${n1.length} Nachträge)`);
 const n2 = ART_LISTE.nachtrag(roh, stand, bekannt, {});
-check(mitInventar(n2) && anzahl(n2.find((o) => o.typ === 'zusammen').inventar) === '2/3', 'eigene Liste eines Gasts: inventar kommt wie bisher wieder dazu');
-check(anzahl(anwenden(stand, n2).inventar) === '2/3' && !hatInventar(anwenden(stand, n1).inventar), 'angewendet: beim Gast wieder 2/3, in der gemeinsamen Liste nichts');
-// Die gemeinsame Liste in der App (app.js): ohneInventar ist eine Funktion – sie bekommt, was das Gerät kannte (für den Umzug)
+check(mitInventar(n2) && anzahl(n2.find((o) => o.typ === 'zusammen').inventar) === '2/3', 'ohne ohneInventar (bis v110 die Liste eines Gasts): inventar kommt wieder dazu');
+check(anzahl(anwenden(stand, n2).inventar) === '2/3' && !hatInventar(anwenden(stand, n1).inventar), 'angewendet: ohne ohneInventar wieder 2/3, mit nichts');
+// In der App (app.js, seit v111 jede Liste): ohneInventar ist eine Funktion – sie bekommt, was das Gerät kannte (für den Umzug)
 const anDenUmzug = [];
 const nF = ART_LISTE.nachtrag(roh, stand, bekannt, { ohneInventar: (inv) => anDenUmzug.push(inv) });
 check(!mitInventar(nF) && anDenUmzug.length === 1 && JSON.stringify(anDenUmzug[0]) === JSON.stringify(bekannt.inventar), `ohneInventar als Funktion: kein Nachtrag mit inventar, die bekannten Sachen (${anzahl(anDenUmzug[0])}) gehen an die Funktion`);
@@ -183,7 +184,7 @@ const bekannt2 = anwenden(bekannt, opZusammen({}, {}, { amy: { 'amy-testsalat': 
 const n3 = ART_LISTE.nachtrag(roh, stand, bekannt2, { ohneInventar: true });
 const zus3 = n3.find((o) => o.typ === 'zusammen');
 check(Object.keys(bekannt2.amy || {}).length === 1 && zus3 && Object.keys(zus3.amy).length === 1 && !mitInventar(n3), 'fehlen auch Amys Rezepte: die kommen wieder, die Sachen nicht');
-check(!mitInventar(ART_LISTE.nachtrag({ ...roh, inventar: { listen: {}, dinge: {} } }, stand, bekannt, {})), 'steht inventar leer in der Datei (gelöscht), kommt auch beim Gast nichts wieder');
+check(!mitInventar(ART_LISTE.nachtrag({ ...roh, inventar: { listen: {}, dinge: {} } }, stand, bekannt, {})), 'steht inventar leer in der Datei (gelöscht), kommt auch ohne ohneInventar nichts wieder');
 
 // Die Commit-Nachricht eines Pakets
 const vorN = bereinigen(klon(LISTE0));
@@ -434,6 +435,20 @@ check(await bis(() => o7.evaluate(() => localStorage.getItem('boxenstopp.sachen.
 check(await bis(() => o7.evaluate(() => JSON.parse(localStorage.getItem('boxenstopp.offen.v1') || '[]').length === 0)), 'die Löschung ging wie bisher auch an liste.json – nichts mehr offen');
 await o7.waitForTimeout(1500);
 check(commitsAn(ghH, 'sachen.json').length === 2 && !commitsAn(ghH, 'liste.json').some((c) => hatInventar(c.stand?.inventar)), 'kein zweites Mal, liste.json bekam keine Sachen');
+// … und mit „Rückgängig“ danach (v111): die Löschung gilt nicht mehr – kein Grabstein, die Testjacke bleibt in sachen.json
+const ghR = attrappeMit({ version: 1, rev: 7, items: klon(BANANEN), leute: { tobi: 'Tobi', amy: 'Amy' } });
+sachenSchreiben(ghR, { ...leerSachen(), rev: 1, inventar: inventarBereinigen(INVENTAR) }, 'Umzug: Sachen aus der Liste – 2 Listen, 3 Sachen');
+const rJacke = inventarBereinigen(INVENTAR).dinge['sd-jacke0001'];
+const rueck = await handy(browser, { attrappe: ghR });
+await kiSperren(rueck);
+await verbunden(rueck, { token: SCHLUESSEL, name: 'Amy' }, { ...SCHNELL, 'boxenstopp.offen.v1': [opDingWeg('sd-jacke0001', T3), { ...opZusammen({}, {}, { inventar: { listen: {}, dinge: { 'sd-jacke0001': rJacke } } }), at: T3 }] });
+check(await bis(() => rueck.page.evaluate(() => JSON.parse(localStorage.getItem('boxenstopp.offen.v1') || '[]').length === 0), 10000), 'Löschung und Rückgängig gingen an liste.json');
+await rueck.page.waitForTimeout(2500);
+const sR = ghR.datei('sachen.json');
+check(sR?.rev === 1 && sR.inventar.dinge['sd-jacke0001']?.name === rJacke.name && !sR.weg?.['sd-jacke0001'] && !commitsAn(ghR, 'sachen.json').some((c) => /Löschung von vorher/.test(c.message)), `Rückgängig: die Testjacke bleibt in sachen.json, kein Grabstein, kein Commit (rev ${sR?.rev}, weg ${JSON.stringify(sR?.weg)})`);
+check(await rueck.page.evaluate(() => localStorage.getItem('boxenstopp.sachen.umzug.weg.v1')) === null && await bis(() => !hatInventar(ghR.liste().inventar), 8000), 'nichts als Löschung vorgemerkt, liste.json am Ende ohne Sachen');
+check(rueck.fehler.length === 0, `Gerät mit Löschung und Rückgängig: keine Fehler im Browser (${rueck.fehler.join(' | ')})`);
+await rueck.ctx.close();
 
 // --- 4f. Trennen: auch Amys Sachen auf diesem Gerät vergessen (die Sachen-App teilt den Speicher) – was auf den Umzug wartet, bleibt
 kaputtH.an = true; // sachen.json nimmt gerade nichts an – so wartet der Testring sicher auf dem Gerät
@@ -524,7 +539,7 @@ check(ablage === erwartet, `derselbe Link in der Zwischenablage (${ohnePat(ablag
 check(iphone.fehler.length === 0, `iPhone: keine Fehler im Browser (${iphone.fehler.join(' | ')})`);
 await iphone.ctx.close();
 
-// --- 6. Marielles eigene Liste: ihre Sachen bleiben in ihrer liste.json, keine sachen.json, ihr Teil „Sachen“ ist da
+// --- 6. Marielles eigene Liste (seit v111 wie bei Amy): ihre Sachen ziehen in die sachen.json IHRES Repos – nie nach Boxenstopp-Daten
 const MAR_INV = {
   listen: { 'sl-taschen01': { id: 'sl-taschen01', name: 'Taschen', bild: 'handbag', reihe: 1, at: T0, geaendert: T0, by: 'Marielle' } },
   dinge: {
@@ -532,6 +547,7 @@ const MAR_INV = {
     'sd-tasche002': { id: 'sd-tasche002', liste: 'sl-taschen01', name: 'Probebeutel', marke: '', notiz: '', tags: [], code: '', foto: null, quelle: null, reihe: 2, at: T0, geaendert: T0, by: 'Marielle' },
   },
 };
+// Ihr Schlüssel gilt hier auch für Boxenstopp-Daten – damit ein falsches Schreiben dorthin auffiele
 const ghC = attrappeMit({ version: 1, rev: 3, items: {}, leute: { tobi: 'Tobi', amy: 'Amy' } }, { schluessel: M_KEY });
 const ghM = attrappeMit({ version: 1, rev: 4, items: {}, profil: { person: 'Marielle', farbe: 'lila' }, leute: { marielle: 'Marielle' }, inventar: MAR_INV }, { schluessel: M_KEY, repo: 'Boxenstopp-Marielle' });
 const marielle = await handy(browser, { attrappe: githubMehrere(ghC, ghM), hinweise: true });
@@ -539,28 +555,49 @@ await kiSperren(marielle);
 const m = marielle.page;
 await verbunden(marielle, { token: M_KEY, name: 'Marielle', daten: 'Finanzdienste/Boxenstopp-Marielle' }, { ...SCHNELL, 'boxenstopp.willkommen.v1': 'true' });
 check(await bis(async () => (await status(m)) === 'Gespeichert'), 'Marielle: an ihrer Liste');
-// Eine Änderung, damit ihr Gerät schreibt
-await m.click('[data-open="chili"]');
-await m.click('#detail [data-act="alle-dazu"]');
-check(await bis(() => ghM.liste()?.rev >= 5 && Object.keys(ghM.liste().items || {}).length > 0), `Marielle setzt das Chili auf die Liste (${ghM.zustand.nachrichten.join(' | ')})`);
-check(anzahl(ghM.liste().inventar) === '1/2' && ghM.liste().inventar.dinge['sd-tasche001'].name === 'Testtasche', 'ihr inventar bleibt in ihrer liste.json');
-// Eine ältere Fassung lässt inventar weg: bei ihr kommt es wie bisher wieder dazu
-const marOhne = ghM.liste();
-delete marOhne.inventar;
-marOhne.rev += 1;
-fremdSchreiben(ghM, marOhne, 'Marielle: Einkaufsliste, 1 Änderung');
-check(await bis(() => anzahl(ghM.liste()?.inventar) === '1/2', 8000), 'lässt eine ältere Fassung inventar weg, schreibt ihr Gerät es wieder dazu (eigene Liste)');
+check(await bis(() => anzahl(ghM.datei('sachen.json')?.inventar) === '1/2' && anzahl(ghM.liste()?.inventar) === '0/0', 10000), `ihre Sachen ziehen in die sachen.json ihres Repos, aus ihrer liste.json heraus (${ghM.zustand.nachrichten.join(' | ')})`);
+const mS = commitsAn(ghM, 'sachen.json');
+const mL = commitsAn(ghM, 'liste.json');
+check(mS[0]?.message === 'Umzug: Sachen aus der Liste – 1 Liste, 2 Sachen' && mS[0].stand.rev === 1 && mL.at(-1)?.message === UMZUG_NACHRICHT && mL.at(-1).stand.rev === mL.at(-2)?.stand?.rev + 1, `erst ihre sachen.json (rev 1), dann ihre liste.json (rev + 1, „${UMZUG_NACHRICHT}“)`);
+check(ghM.datei('sachen.json').inventar.dinge['sd-tasche001'].name === 'Testtasche' && ghM.datei('sachen.json').inventar.dinge['sd-tasche001'].by === 'Marielle', 'die Sachen, wie sie waren (Name, wer)');
+check(!ghC.datei('sachen.json') && !ghC.zustand.schreiben['sachen.json'] && ghC.zustand.puts === 0 && !ghC.zustand.commits.some((c) => /^Umzug/.test(c.message)), 'in Boxenstopp-Daten nichts – keine sachen.json, kein Schreiben, kein Umzug');
+// Eine ältere Fassung (bis v110) schreibt ihr inventar zurück – mit einem inzwischen geänderten Probebeutel
+const marZurueck = ghM.liste();
+marZurueck.inventar = klon(MAR_INV);
+marZurueck.inventar.dinge['sd-tasche002'] = { ...marZurueck.inventar.dinge['sd-tasche002'], notiz: 'größer als gedacht', geaendert: T2 };
+marZurueck.rev += 1;
+fremdSchreiben(ghM, marZurueck, 'Marielle: Einkaufsliste, 1 Änderung');
+check(await bis(() => ghM.datei('sachen.json')?.inventar.dinge['sd-tasche002']?.notiz === 'größer als gedacht' && anzahl(ghM.liste()?.inventar) === '0/0', 10000), 'schreibt eine ältere Fassung ihre Sachen zurück: wieder umgezogen – die neuere Fassung gewinnt, ihre liste.json wieder leer');
+// Ihr Bereich: kein Teil „Sachen“ mehr, der Knopf zur Sachen-App
 await m.click('.tabbar .tab[data-tab="amy"]');
 const mTeile = await m.locator('#view-amy .amy-teil').evaluateAll((xs) => xs.map((x) => x.dataset.amyTeil));
-check(mTeile.includes('sachen') && (await m.locator('#view-amy [data-act="sachen-app"]').count()) === 0, `ihr Teil „Sachen“ ist da, kein Knopf zur Sachen-App (${mTeile.join(', ')})`);
-await m.click('#view-amy .amy-teil[data-amy-teil="sachen"]');
-check(await bis(async () => (await m.locator('#view-amy #inv').count()) > 0 && (await m.locator('#view-amy #inv').innerText()).includes('Taschen')), 'darin ihre Liste „Taschen“');
+check(!mTeile.includes('sachen') && (await m.locator('#view-amy [data-act="sachen-app"]').count()) === 1, `ihr Bereich: kein Teil „Sachen“, der Knopf zur Sachen-App (${mTeile.join(', ')})`);
+// Der Hinweis – einmal, für sie
+check(await bis(() => hinweisOffen(m), 10000) && (await m.locator('#sachen-hinweis-dlg').innerText()).includes('eigene App'), 'Marielle bekommt einmal den Hinweis „Sachen ist jetzt eine eigene App“');
+await m.click('#sachen-hinweis-dlg [data-act="sachen-hinweis-zu"]');
+await offnenNachbauen(m);
+await m.click('#view-amy [data-act="sachen-app"]');
+check((await m.evaluate(() => window.geoeffnet?.[0]?.[0])) === SACHEN_ADRESSE, 'der Knopf öffnet …/sachen/ (Android: derselbe Speicher – ohne #)');
+await m.reload();
+await m.waitForFunction(() => document.querySelectorAll('#grid .box').length > 0);
 await m.waitForTimeout(3600);
-check(!(await hinweisOffen(m)) && (await m.evaluate(() => localStorage.getItem('boxenstopp.sachen.hinweis.v1'))) === null, 'in Marielles Liste nie der Hinweis');
-check(!ghM.datei('sachen.json') && !ghM.zustand.schreiben['sachen.json'] && !ghC.datei('sachen.json') && !ghC.zustand.schreiben['sachen.json'], 'keine sachen.json – weder in ihrem Repo noch in Boxenstopp-Daten');
-check(!ghM.zustand.commits.some((c) => /^Umzug/.test(c.message)) && !ghC.zustand.commits.some((c) => /^Umzug/.test(c.message)), 'kein Umzug-Commit');
+check(!(await hinweisOffen(m)), 'nach dem Neuladen nicht wieder');
 check(marielle.fehler.length === 0, `Marielle: keine Fehler im Browser (${marielle.fehler.join(' | ')})`);
 await marielle.ctx.close();
+// Auf ihrem iPhone: der Link mit ihrem Repo und ihrer Farbe (die Sachen-App vom Home-Bildschirm hat eigenen Speicher)
+{
+  const mi = await handy(browser, { attrappe: githubMehrere(ghC, ghM), userAgent: IPHONE, rechte: ['clipboard-read', 'clipboard-write'] });
+  await kiSperren(mi);
+  await verbunden(mi, { token: M_KEY, name: 'Marielle', daten: 'Finanzdienste/Boxenstopp-Marielle' }, { ...SCHNELL, 'boxenstopp.willkommen.v1': 'true', 'boxenstopp.sachen.hinweis.v1': 'true' });
+  await mi.page.click('.tabbar .tab[data-tab="amy"]');
+  await offnenNachbauen(mi.page);
+  await mi.page.click('#view-amy [data-act="sachen-app"]');
+  const u = await mi.page.evaluate(() => window.geoeffnet?.[0]?.[0] || '');
+  check(u.startsWith(`${SACHEN_ADRESSE}#zugang=${M_KEY}`) && /[#&]daten=Finanzdienste%2FBoxenstopp-Marielle/.test(u) && /[#&]fuer=Marielle/.test(u) && /[#&]farbe=lila/.test(u), 'iPhone: geöffnet mit #zugang=…&daten=<ihr Repo>&fuer=Marielle&farbe=lila');
+  check(await bis(async () => (await mi.page.evaluate(() => navigator.clipboard.readText().catch(() => ''))) === u), 'derselbe Link liegt in der Zwischenablage');
+  check(mi.fehler.length === 0, `iPhone: keine Fehler im Browser (${mi.fehler.join(' | ')})`);
+  await mi.ctx.close();
+}
 
 // --- 7. Sachen nur auf dem Gerät, dann Verbinden mit der gemeinsamen Liste: nach sachen.json, nie in liste.json
 const LOKAL_INV = {

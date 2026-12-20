@@ -1,15 +1,14 @@
 /*
- * Reiter „Amys Bereich“: oben ein Schalter Rezepte · Notizen · Verträglich · Sachen ·
+ * Reiter „Amys Bereich“: oben ein Schalter Rezepte · Notizen · Verträglich ·
  * Vorschläge. Die Notizen (Blätter wie bei OneNote) baut ansicht-notizen.js,
- * was Amy verträgt ansicht-vertraeglich.js, die Sachen in eigenen Listen
- * ansicht-inventar.js (nur in der eigenen Liste eines Gasts), ihre Vorschläge für Tobi
+ * was Amy verträgt ansicht-vertraeglich.js, ihre Vorschläge für Tobi
  * ansicht-wuensche.js (nur in der gemeinsamen Liste) – hier die Rezepte, die Amy selbst
  * schreibt: rosa, mit Herzchen und Glitzer (das Thema hängt an
  * html[data-tab="amy"], siehe CSS).
  *
- * Amys Sachen sind seit v83 eine eigene App (sachen/, Daten in sachen.json):
- * In der gemeinsamen Liste – und ohne Liste – gibt es den Teil „Sachen“
- * nicht mehr; unter dem Schalter steht der Knopf dorthin
+ * Die Sachen sind eine eigene App (sachen/, Daten in sachen.json der Liste):
+ * Amys seit v83, die eines Gasts wie Marielle seit v111. Einen Teil „Sachen“
+ * gibt es hier darum nicht mehr; unter dem Schalter steht der Knopf dorthin
  * (ansicht-sachen-app.js, die Klicks verteilt app.js).
  *
  * Drei Ansichten: die Liste ihrer Rezepte, ein Rezept (Zutaten mit + auf die
@@ -54,7 +53,7 @@ import { kiAnfragen, kiMitWerkzeugen, anbieterVon, claudeLeer } from './ki.js';
 import { ladeKi } from './zugang.js';
 import { fotoVorbereiten, oeffneEinrichten } from './ansicht-ki.js';
 import { notizenHTML, notizenAktualisieren, klickNotizen, eingabeNotizen, tasteNotizen, notizenZahl, notizJetztSpeichern } from './ansicht-notizen.js';
-import { inventarHTML, inventarAktualisieren, klickInventar, eingabeInventar, aenderungInventar, tasteInventar, absendenInventar, inventarZahl, inventarJetztSpeichern, codeLesen } from './ansicht-inventar.js';
+import { codeLesen } from './ansicht-inventar.js';
 import { scannen } from './scanner.js';
 import { naehrwerteNachschlagen } from './inventar-netz.js';
 import { wuenscheHTML, wuenscheAktualisieren, klickWuensche, absendenWuensche, wuenscheOffen } from './ansicht-wuensche.js';
@@ -67,13 +66,10 @@ const ENTWURF = 'boxenstopp.amy.entwurf.v1';
 const FILTER = 'boxenstopp.amy.filter.v1'; // { tags: ['gesund'], sort: 'neu' } – nur auf diesem Handy
 const ARTEN = ['liste', 'detail', 'editor'];
 /** Die Teile des Bereichs – oben der Schalter. */
-const TEILE = [['rezepte', 'Rezepte'], ['notizen', 'Notizen'], ['vertraeglich', 'Verträglich'], ['sachen', 'Sachen'], ['wuensche', 'Vorschläge']];
-/**
- * In einer eigenen Liste (Gast) gibt es keine Vorschläge für Tobi. Die Sachen nur dort: In der
- * gemeinsamen Liste (und ohne Liste) sind Amys Sachen seit v83 eine eigene App (ansicht-sachen-app.js).
- */
-const teile = () => TEILE.filter(([k]) => (k !== 'wuensche' || !istEigen()) && (k !== 'sachen' || istEigen()));
-/** Ein gemerkter Teil, den es hier nicht (mehr) gibt – „Sachen“ in der gemeinsamen Liste –, wird zu den Rezepten. */
+const TEILE = [['rezepte', 'Rezepte'], ['notizen', 'Notizen'], ['vertraeglich', 'Verträglich'], ['wuensche', 'Vorschläge']];
+/** In einer eigenen Liste (Gast) gibt es keine Vorschläge für Tobi. (Die Sachen sind eine eigene App – ansicht-sachen-app.js.) */
+const teile = () => TEILE.filter(([k]) => k !== 'wuensche' || !istEigen());
+/** Ein gemerkter Teil, den es hier nicht (mehr) gibt – etwa „Sachen“ von vor v83/v111 –, wird zu den Rezepten. */
 const teilPruefen = () => { if (!teile().some(([k]) => k === zustand.teil)) zustand.teil = 'rezepte'; };
 const SORTEN = [['neu', 'Neueste zuerst'], ['name', 'Name A–Z'], ['schnell', 'Schnellste zuerst'], ['guenstig', 'Günstigste zuerst'], ['tags', 'Nach Tags']];
 
@@ -214,15 +210,14 @@ function nachTagsHTML(liste, gewaehlt) {
     + (ohne.length ? abschnitt('<span class="amy-tag ohne">ohne Tag</span>', ohne.length, ohne) : '');
 }
 
-/** Oben im Bereich: Titel und der Schalter Rezepte · Notizen · Verträglich (mit Zahlen) – in der gemeinsamen Liste darunter der Knopf zur Sachen-App. */
+/** Oben im Bereich: Titel und der Schalter Rezepte · Notizen · Verträglich (mit Zahlen) – darunter der Knopf zur Sachen-App. */
 function kopfHTML() {
   teilPruefen();
-  const zahl = { rezepte: Object.keys(app.stand.amy || {}).length, notizen: notizenZahl(), vertraeglich: vertraeglichZahl(), sachen: inventarZahl(), wuensche: wuenscheOffen() };
+  const zahl = { rezepte: Object.keys(app.stand.amy || {}).length, notizen: notizenZahl(), vertraeglich: vertraeglichZahl(), wuensche: wuenscheOffen() };
   const lead = {
     rezepte: `Deine eigenen Lieblingsrezepte. Mit einem Tipp landen die Zutaten auf ${istEigen() ? 'deiner' : 'eurer gemeinsamen'} Einkaufsliste – und beim Kochen lernt das Handy, wie lange du brauchst.`,
     notizen: 'Blätter für alles, was dich inspiriert – je Thema eins, mit Farbe und Tags.',
     vertraeglich: 'Was dir bekommt und was nicht – die App sagt es bei den Rezepten.',
-    sachen: 'Deine Sachen in eigenen Listen – Kleidung, Make-up, was du willst –, mit Foto, Strichcode und Notizen.',
     wuensche: 'Was besser werden soll – direkt an Tobi.',
   }[zustand.teil];
   return `<button type="button" class="back nur-breit" data-act="amy-zu">${ZURUECK}Alle Rezepte</button>
@@ -231,7 +226,7 @@ function kopfHTML() {
 <h1 class="amy-titel" id="amy-titel">${esc(wessen(person()))} Bereich</h1>
 <p class="amy-lead">${esc(lead)}</p>
 <div class="amy-teile" role="tablist" aria-label="Teile">${teile().map(([k, name]) => `<button type="button" class="amy-teil" role="tab" data-amy-teil="${k}" aria-selected="${zustand.teil === k}">${esc(name)}${app.listeDa && zahl[k] ? `<span class="n">${zahl[k]}</span>` : ''}</button>`).join('')}</div>
-${istEigen() ? '' : sachenAppHTML()}
+${sachenAppHTML()}
 </header>`;
 }
 
@@ -680,10 +675,6 @@ export function amyZeichnen() {
   } else if (zustand.teil === 'vertraeglich') {
     if (!vertraeglichAktualisieren(el)) el.innerHTML = kopfHTML() + vertraeglichHTML();
     else teileZahlen(el);
-  } else if (zustand.teil === 'sachen' && istEigen()) {
-    // Eine offene Sache bleibt stehen, während darin getippt wird – wie ein Notizblatt (nur in der eigenen Liste eines Gasts)
-    if (!inventarAktualisieren(el)) el.innerHTML = kopfHTML() + inventarHTML();
-    else teileZahlen(el);
   } else if (zustand.teil === 'wuensche' && !istEigen()) {
     if (!wuenscheAktualisieren(el)) el.innerHTML = kopfHTML() + wuenscheHTML();
     else teileZahlen(el);
@@ -760,8 +751,6 @@ function teileZahlen(el) {
 function teilZeigen(teil) {
   if (!TEILE.some(([k]) => k === teil)) return;
   notizJetztSpeichern();
-  inventarJetztSpeichern();
-  // „Sachen“ gibt es in der gemeinsamen Liste nicht mehr (eigene App) – dann die Rezepte
   zustand = { art: 'liste', id: null, teil: teile().some(([k]) => k === teil) ? teil : 'rezepte' };
   merken();
   if (ansicht.tab !== 'amy') zeigeReiter('amy');
@@ -839,7 +828,7 @@ export function klickAmy(el) {
   const d = el.dataset;
   if (d.amyOpen) { amyOeffnen(d.amyOpen); return true; }
   if (d.amyTeil) { teilZeigen(d.amyTeil); return true; }
-  if (klickNotizen(el) || klickVertraeglich(el) || klickWuensche(el) || klickInventar(el)) return true;
+  if (klickNotizen(el) || klickVertraeglich(el) || klickWuensche(el)) return true;
   if (!el.closest('#view-amy') && !d.act?.startsWith('amy-')) return false;
   const r = rezept(zustand.id);
   if ('amyFilter' in d) { filterUmschalten(d.amyFilter); return true; }
@@ -998,7 +987,6 @@ function filterUmschalten(t) {
 
 /** Sortierung der Liste und Fotos fürs Übernehmen (change). true, wenn es hierher gehörte. */
 export function aenderungAmy(ziel) {
-  if (aenderungInventar(ziel)) return true;
   if (ziel.id === 'amy-import-foto') { if (ziel.files?.length) importFotosDazu(ziel.files); return true; }
   if (ziel.id === 'amy-suche-ohne') { schreibe(SUCHE_OHNE, ziel.checked); return true; }
   if (ziel.id !== 'amy-sort') return false;
@@ -1011,7 +999,7 @@ export function aenderungAmy(ziel) {
 
 /** Eingaben im Editor: Entwurf merken, erkannte Zutaten zeigen. true, wenn es hierher gehörte. */
 export function eingabeAmy(ziel) {
-  if (eingabeNotizen(ziel) || eingabeInventar(ziel)) return true;
+  if (eingabeNotizen(ziel)) return true;
   if (!ziel.closest?.('#amy-form')) return false;
   if (ziel.id === 'amy-import-text') { if (importFehler) { importFehler = ''; const f = $('#amy-import-inhalt .zugang-fehler'); if (f) f.remove(); } return true; }
   if (ziel.id === 'amy-suche-text') { suche.wunsch = ziel.value; if (suche.fehler) { suche.fehler = ''; $('#amy-suche-inhalt .zugang-fehler')?.remove(); } return true; }
@@ -1033,7 +1021,7 @@ export function eingabeAmy(ziel) {
 
 /** Enter im Tag-Feld: den Tag anlegen (app.js verhindert dann das Absenden). true, wenn es hierher gehörte. */
 export function tasteAmy(ziel) {
-  if (tasteNotizen(ziel) || tasteInventar(ziel)) return true;
+  if (tasteNotizen(ziel)) return true;
   if (ziel?.id === 'amy-suche-text') { if (!suche.lauf) suchen(); return true; }
   if (ziel?.id !== 'amy-tag-text') return false;
   if (ziel.value.trim()) tagDazu(ziel.value);
@@ -1043,7 +1031,7 @@ export function tasteAmy(ziel) {
 
 /** Speichern. true, wenn das Formular hierher gehörte. */
 export function absendenAmy(ev) {
-  if (absendenVertraeglich(ev) || absendenWuensche(ev) || absendenInventar(ev)) return true;
+  if (absendenVertraeglich(ev) || absendenWuensche(ev)) return true;
   if (ev.target.id !== 'amy-form') return false;
   ev.preventDefault();
   entwurfAusFormular();

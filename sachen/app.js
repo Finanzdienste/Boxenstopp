@@ -1,31 +1,37 @@
 /*
- * Sachen – Amys Sachen als eigene App (https://finanzdienste.github.io/Boxenstopp/sachen/).
+ * Sachen – die Sachen als eigene App (https://finanzdienste.github.io/Boxenstopp/sachen/).
  *
  * Bis v82 waren die Sachen ein Teil von Amys Bereich in Boxenstopp; seit v83
- * hat sie dafür eine eigene App auf dem Home-Bildschirm. Der Code ist
+ * hat sie dafür eine eigene App auf dem Home-Bildschirm, seit v111 auch ein
+ * Gast mit eigener Liste wie Marielle (Tobi: „Kann man ja 1:1 wie bei amy
+ * machen“) – dieselbe App, sie richtet sich nach dem Zugang. Der Code ist
  * derselbe: Rechnen und Zeichnen kommen aus ../js/ (inventar.js,
  * ansicht-inventar.js, inventar-ki.js, inventar-netz.js, scanner.js …) – hier
  * steht nur, was die App drumherum braucht: Zugang, Abgleich, Umzug, Service
  * Worker.
  *
- * Daten: sachen.json im privaten Repo Boxenstopp-Daten, neben liste.json
- * (sachen.js). Abgeglichen mit derselben Maschine wie liste.json
+ * Daten: sachen.json im privaten Repo der Liste, neben liste.json – Amys in
+ * Boxenstopp-Daten, die eines Gasts in seinem Repo (sachen.js sachenOrt).
+ * Abgeglichen mit derselben Maschine wie liste.json
  * (speicher.js github() mit ART_SACHEN): Änderungen sofort sichtbar, ein
  * Commit nach ~0,7 s, 409 → neu holen, rev + 1. Die Commits sagen nur „Amy:
  * Sachen, 2 Änderungen“ – nie, was es ist. Die Fotos liegen wie bisher unter
  * sachen/ im Daten-Repo.
  *
  * Zugang: derselbe Schlüssel wie in Boxenstopp (zugang.js,
- * boxenstopp.zugang.v1). Chrome auf Android teilt den Speicher mit
- * Boxenstopp – dort ist die App gleich verbunden. Die App vom Home-Bildschirm
- * auf dem iPhone hat einen eigenen Speicher: Sie bekommt den Link aus
- * Boxenstopp (Amys Bereich → „Sachen ist jetzt eine eigene App – öffnen“,
- * …/sachen/#zugang=…&fuer=…&ki=… wie zugang.js einladungsLink) oder
+ * boxenstopp.zugang.v1, bei einem Gast mit daten – wo seine Liste liegt).
+ * Chrome auf Android teilt den Speicher mit Boxenstopp – dort ist die App
+ * gleich verbunden. Die App vom Home-Bildschirm auf dem iPhone hat einen
+ * eigenen Speicher: Sie bekommt den Link aus Boxenstopp (im Bereich →
+ * „Sachen ist jetzt eine eigene App – öffnen“, …/sachen/#zugang=…&fuer=…&ki=…,
+ * bei einem Gast mit &daten=…&farbe=…, wie zugang.js einladungsLink) oder
  * „Einfügen“ aus der Zwischenablage.
  *
- * Eine eigene Liste (ein Gast wie Marielle, zugang.daten) bleibt in
- * Boxenstopp: Ihre Sachen stehen dort in ihrer liste.json. Hier gibt es dann
- * keinen Abgleich, nur den Weg dorthin.
+ * Farbe: Amys Sachen sind rosa, die eines Gasts in der Farbe seiner Liste
+ * (lila wie Marielles Boxenstopp – html[data-farbe], dazu Symbol und
+ * Manifest in Lila). Woher: boxenstopp.farbe.v1 (Boxenstopp merkt sie dort,
+ * derselbe Speicher; index.html setzt sie vor dem ersten Bild), der Link
+ * (&farbe=) und das Profil in liste.json, das der Umzug ohnehin liest.
  *
  * Umzug: Nach dem ersten Abgleich je Start holt die App, was in liste.json
  * noch unter inventar steht, nach sachen.json (sachen.js umzugAusListe –
@@ -43,10 +49,10 @@ import { bildBasis, bildPfad } from '../js/bilder.js';
 import { kostenMeldenAn, KOSTEN_MELDEN, kiErsatzAn } from '../js/ki.js';
 import { app, $, lese, melde } from '../js/kern.js';
 import { esc } from '../js/format.js';
-import { github, githubVergessen, pruefeSchluessel, privatLesen, API, DATEN } from '../js/speicher.js';
-import { ART_SACHEN, SACHEN_ORT, umzugAusListe } from '../js/sachen.js';
+import { github, githubVergessen, pruefeSchluessel, privatLesen, API } from '../js/speicher.js';
+import { ART_SACHEN, sachenOrt, umzugAusListe } from '../js/sachen.js';
 import { hatInventar } from '../js/inventar.js';
-import { ladeZugang, speichereZugang, linkAusAdresse, kiAusAdresse, speichereKi, ladeKi, schluesselAus, linkExtras, kiAus, eigeneListe, einladungsLink, KI_DATEI, geteiltenKiUebernehmen, geteiltenErsatzUebernehmen, ladeKiErsatz } from '../js/zugang.js';
+import { ladeZugang, speichereZugang, linkAusAdresse, kiAusAdresse, speichereKi, ladeKi, schluesselAus, linkExtras, kiAus, eigeneListe, ortVon, einladungsLink, KI_DATEI, geteiltenKiUebernehmen, geteiltenErsatzUebernehmen, ladeKiErsatz } from '../js/zugang.js';
 import { person, wessen } from '../js/profil.js';
 import { inventarHTML, inventarAktualisieren, klickInventar, eingabeInventar, aenderungInventar, tasteInventar, absendenInventar } from '../js/ansicht-inventar.js';
 
@@ -74,7 +80,36 @@ function anderesGeraet(fuer) {
   const vorher = String(lese(GETRENNT, null)?.name || '').trim();
   return fuer && vorher && vorher.toLowerCase() !== String(fuer).trim().toLowerCase() ? vorher : '';
 }
-const geteilt = () => !!app.zugang && !eigeneListe(app.zugang);
+/** Verbunden – mit eurer gemeinsamen Liste oder der eigenen eines Gasts. */
+const verbunden = () => !!app.zugang;
+/** Eine eigene Liste (Gast, zugang.daten) statt der gemeinsamen von Tobi und Amy. */
+const eigen = () => !!app.zugang && eigeneListe(app.zugang);
+const ortName = (z) => { const o = ortVon(z); return `${o.owner}/${o.repo}`; };
+
+/*
+ * Die Farbe der Liste: '' (Amys Rosa) oder 'lila' (wie Boxenstopp für einen
+ * Gast). Setzt html[data-farbe], Symbol, Manifest und die Leiste oben und
+ * merkt sie (boxenstopp.farbe.v1 – derselbe Eintrag wie Boxenstopp, profil.js),
+ * damit index.html sie beim nächsten Start schon vor dem ersten Bild hat.
+ */
+const FARBE = 'boxenstopp.farbe.v1';
+function farbeAnwenden(f) {
+  const lila = f === 'lila';
+  const h = document.documentElement;
+  if (lila) h.dataset.farbe = 'lila'; else delete h.dataset.farbe;
+  try { localStorage.setItem(FARBE, JSON.stringify(lila ? 'lila' : '')); } catch { /* egal */ }
+  const setze = (sel, href) => { const el = $(sel); if (el && el.getAttribute('href') !== href) el.setAttribute('href', href); };
+  setze('link[rel="icon"]', lila ? 'icon-lila.svg' : 'icon.svg');
+  setze('link[rel="apple-touch-icon"]', lila ? 'icon-lila-192.png' : 'icon-192.png');
+  setze('link[rel="manifest"]', lila ? 'manifest-lila.webmanifest' : 'manifest.webmanifest');
+  const fest = h.dataset.design;
+  for (const m of document.querySelectorAll('meta[name="theme-color"]')) {
+    const dunkel = fest ? fest === 'dunkel' : /dark/.test(m.media || '');
+    m.setAttribute('content', dunkel ? (lila ? '#1A1027' : '#231019') : (lila ? '#F7F0FF' : '#FFF1F7'));
+  }
+}
+/** Das Profil der Liste (liste.json, gelesen beim Umzug) – wessen Liste sie ist. */
+let listenProfil = {};
 const uhr = (d) => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 const deko = (name) => `<img class="amy-deko" src="${bildPfad(name)}" alt="" width="22" height="22" decoding="async">`;
 
@@ -82,13 +117,11 @@ const HANDY = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentCo
 const TEILEN = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Teilen"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 21h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 11h-1"/></svg>';
 const KREUZ = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>';
 
-const WOHER = 'in Boxenstopp unter Amys Bereich → „Sachen ist jetzt eine eigene App – öffnen“';
-const GAST = 'Das ist der Link einer eigenen Liste. Sachen ist für die gemeinsame Liste von Tobi und Amy – deine Sachen stehen in Boxenstopp in deinem Bereich unter „Sachen“.';
+const WOHER = 'in Boxenstopp oben in deinem Bereich (bei Tobi und Amy: Amys Bereich) → „Sachen ist jetzt eine eigene App – öffnen“';
 
 /*
  * Was über den Sachen steht (null: nichts):
- *   { art: 'verbinden', token, name, fehler, laeuft, anders, abgelehnt }  das Formular
- *   { art: 'gast', link }  eine eigene Liste – die Sachen sind in Boxenstopp
+ *   { art: 'verbinden', token, daten, farbe, name, fehler, laeuft, anders, abgelehnt }  das Formular
  */
 let karte = null;
 /*
@@ -113,8 +146,8 @@ const bereit = () => {
   istBereit = true;
   document.documentElement.dataset.bereit = '1';
 };
-/** Was ohne besonderen Anlass dasteht: ohne Zugang das Formular, bei einem Gast der Weg zu Boxenstopp. */
-const grundKarte = () => (!app.zugang ? { art: 'verbinden' } : eigeneListe(app.zugang) ? { art: 'gast', link: '../' } : null);
+/** Was ohne besonderen Anlass dasteht: ohne Zugang das Formular. */
+const grundKarte = () => (!app.zugang ? { art: 'verbinden' } : null);
 
 /* ---------------------------------------------------------------- Oben */
 
@@ -123,47 +156,44 @@ const STATUS_TEXT = { lokal: 'Nicht verbunden', ok: 'Geteilt', sendet: 'Speicher
 function statusZeichnen() {
   const chip = $('#sync');
   if (!chip) return;
-  const gast = !!app.zugang && !geteilt();
-  const z = geteilt() ? app.status.zustand : 'lokal';
+  const z = verbunden() ? app.status.zustand : 'lokal';
   chip.dataset.state = z;
-  $('#sync-text').textContent = gast ? 'In Boxenstopp' : STATUS_TEXT[z] || '';
+  // Eine eigene Liste teilt niemand – dort heißt es „Gespeichert“ (wie in Boxenstopp)
+  $('#sync-text').textContent = z === 'ok' && eigen() ? 'Gespeichert' : STATUS_TEXT[z] || '';
 }
 
-/** Der rosa Kopf wie in Amys Bereich: wessen Sachen, ein Satz dazu. */
+/** Wessen Sachen: in eurer Liste Amys, in einer eigenen die des Gasts (Profil der Liste, sonst der Name auf dem Gerät). */
+const besitzer = () => (eigen() ? String(listenProfil.person || app.zugang?.name || '').trim() || person() : person());
+
+/** Der Kopf wie in Amys Bereich (rosa, bei einem Gast in seiner Farbe): wessen Sachen, ein Satz dazu. */
 function kopfZeichnen() {
   const el = $('#s-kopf');
   if (!el) return;
-  const ich = geteilt() && /^amy$/i.test(String(app.zugang.name || '').trim());
-  const wer = wessen(person());
-  // Ohne Zugang die Sachen von Amy; ein Gast (eigene Liste) hat seine in Boxenstopp
-  const eyebrow = ich ? 'nur für dich' : geteilt() ? `${wer} Listen` : app.zugang ? 'in Boxenstopp' : 'Amys Listen';
+  // Die eigenen Sachen: Amy in eurer Liste, der Gast in seiner (eine eigene Liste hat eine Person)
+  const ich = eigen() || (verbunden() && /^amy$/i.test(String(app.zugang.name || '').trim()));
+  const name = besitzer();
+  const wer = wessen(name);
+  const eyebrow = ich ? 'nur für dich' : verbunden() ? `${wer} Listen` : 'eigene Listen';
   const lead = ich
     ? 'Deine Sachen in eigenen Listen – Kleidung, Make-up, was du willst –, mit Foto, Strichcode und Notizen.'
-    : geteilt() ? `${wer} Sachen in eigenen Listen – Kleidung, Make-up und mehr –, mit Foto, Strichcode und Notizen.`
+    : verbunden() ? `${wer} Sachen in eigenen Listen – Kleidung, Make-up und mehr –, mit Foto, Strichcode und Notizen.`
       : 'Listen für alles, was du hast – mit Foto, Strichcode und Notizen.';
   el.innerHTML = `<p class="amy-eyebrow">${deko('sparkles')} ${esc(eyebrow)} ${deko('sparkles')}</p>
-<h1 class="amy-titel" id="s-titel">${esc(wer)} Sachen</h1>
+<h1 class="amy-titel" id="s-titel">${esc(verbunden() ? `${wer} Sachen` : 'Deine Sachen')}</h1>
 <p class="amy-lead">${esc(lead)}</p>`;
+  // Oben das Band („für Marielle ♡“) und unten der Fuß
+  const tag = $('#s-tag');
+  if (tag) { tag.dataset.fuer = verbunden() ? `für ${name} ♡` : '♡'; tag.textContent = verbunden() ? `${wer} Listen` : 'Listen'; }
+  const fuss = $('#s-fuss-text');
+  if (fuss) fuss.textContent = verbunden() ? `Sachen · ${wer} Listen` : 'Sachen';
 }
 
 /* --------------------------------------------------------------- Karte */
 
 function karteHTML() {
   if (!karte) return '';
-  if (karte.art === 'gast') {
-    // Mit einem Gast-Zugang auf diesem Gerät – oder dem Link einer eigenen Liste in der Adresse (der gehört nach Boxenstopp)
-    const titel = karte.ausLink ? 'Der Link gehört zu Boxenstopp' : 'Deine Sachen sind in Boxenstopp';
-    const text = karte.ausLink
-      ? 'Er ist für eine eigene Liste – deren Sachen stehen in Boxenstopp im eigenen Bereich unter „Sachen“. Sachen ist die App für die gemeinsame Liste von Tobi und Amy.'
-      : 'Sachen ist die App für die gemeinsame Liste von Tobi und Amy. Du hast in Boxenstopp eine eigene Liste – deine Sachen stehen dort in deinem Bereich unter „Sachen“, mit allem, was du eingetragen hast.';
-    return `<section class="s-karte" aria-labelledby="s-k-titel">
-<h2 class="s-k-titel" id="s-k-titel">${titel}</h2>
-<p class="s-k-text">${text}</p>
-<div class="amy-knoepfe"><a class="amy-btn" href="${esc(karte.link || '../')}">${karte.ausLink ? 'In Boxenstopp öffnen' : 'Boxenstopp öffnen'}</a></div>
-</section>`;
-  }
   const k = karte;
-  const titel = k.anders ? 'Mit dem neuen Schlüssel verbinden?' : k.abgelehnt ? 'Der Schlüssel geht nicht mehr' : 'Mit eurer Liste verbinden';
+  const titel = k.anders ? 'Mit dem neuen Schlüssel verbinden?' : k.abgelehnt ? 'Der Schlüssel geht nicht mehr' : 'Mit deiner Liste verbinden';
   const text = k.anders
     ? 'Auf diesem Gerät ist schon ein anderer Schlüssel eingetragen. Der aus dem Link gilt erst, wenn du auf „Verbinden“ tippst – dann auch für Boxenstopp im selben Browser.'
     : k.abgelehnt
@@ -199,7 +229,7 @@ function karteZeichnen() {
 function zeichnen() {
   const el = $('#sachen');
   if (!el) return;
-  if (!geteilt()) { el.hidden = true; el.innerHTML = ''; return; }
+  if (!verbunden()) { el.hidden = true; el.innerHTML = ''; return; }
   el.hidden = false;
   if (ohneNetz && !app.listeDa) { el.innerHTML = `<section class="inv" id="inv" aria-label="Sachen"><p class="loading" id="s-ohne-netz">${esc(OHNE_NETZ)}</p></section>`; return; }
   if (!inventarAktualisieren(el)) el.innerHTML = inventarHTML();
@@ -227,14 +257,17 @@ function beiAenderung(stand) {
 /** Hat dieses Gerät sachen.json schon einmal gelesen (speicher.js merkt sich den Stand)? */
 function standGemerkt() {
   const g = lese(ART_SACHEN.speicher.github, null);
-  return !!g && typeof g === 'object' && !!g.stand;
+  // Nur einer dieser Liste zählt (speicher.js merkt sich ort; ohne: die gemeinsame)
+  const von = g && typeof g === 'object' ? g.ort || ortName(null) : '';
+  return !!g && typeof g === 'object' && !!g.stand && von === ortName(app.zugang);
 }
 
 function beiStatus(s) {
   app.status = s;
   sicher('Status', statusZeichnen);
   // GitHub nimmt den Schlüssel nicht (mehr): das Formular – ein offenes bleibt, wie es ist
-  if (s.zustand === 'zugang' && karte?.art !== 'verbinden') { karte = { art: 'verbinden', abgelehnt: true, name: app.zugang?.name || '' }; karteZeichnen(); }
+  // Bei einem Gast weiß die Karte, wo seine Liste liegt – so geht auch ein neuer Schlüssel ohne den ganzen Link
+  if (s.zustand === 'zugang' && karte?.art !== 'verbinden') { karte = { art: 'verbinden', abgelehnt: true, name: app.zugang?.name || '', daten: app.zugang?.daten || '', farbe: eigen() ? document.documentElement.dataset.farbe || '' : '' }; karteZeichnen(); }
   if (s.zustand === 'ok' && s.zuletzt) {
     if (karte?.abgelehnt) { karte = null; karteZeichnen(); }
     // Nach dem ersten echten Abgleich: was noch in liste.json steht, nach sachen.json – ging das schief, beim nächsten noch einmal (nach der Pause)
@@ -262,15 +295,22 @@ function beiStatus(s) {
  */
 async function umzugAnstossen() {
   const z = app.zugang;
-  if (!z || !geteilt()) return;
+  if (!z) return;
   const u = umzug;
   u.laeuft = true;
   u.at = Date.now();
   let r = null;
-  try { r = await umzugAusListe({ token: z.token, api: apiBasis() }); } catch { r = null; }
+  // liste.json und sachen.json der Liste dieses Zugangs – Amys in Boxenstopp-Daten, die eines Gasts in seinem Repo
+  try { r = await umzugAusListe({ token: z.token, api: apiBasis(), ort: ortVon(z) }); } catch { r = null; }
   u.laeuft = false;
   u.fertig = !!r;
   if (app.zugang !== z) return;
+  // Was die Liste über sich sagt: ihre Farbe und wessen sie ist (eine eigene Liste hat eine Person)
+  if (r?.profil) {
+    listenProfil = r.profil;
+    sicher('Farbe', () => farbeAnwenden(eigen() ? r.profil.farbe || '' : ''));
+    sicher('Kopf', kopfZeichnen);
+  }
   const neu = !!r && (r.neu.listen + r.neu.dinge) > 0;
   if (!neu) { if (warten) freigeben(); return; }
   // Die umgezogenen Sachen gleich holen – die Ansicht wartet darauf (beiAenderung), höchstens ein paar Sekunden
@@ -281,8 +321,8 @@ async function umzugAnstossen() {
 /** Der für alle Handys der Liste freigegebene KI-Schlüssel (ki.json, wie app.js geteiltenKiHolen) – so hat ihn auch das iPhone. */
 async function geteiltenKiHolen() {
   const z = app.zugang;
-  if (!z?.token || !geteilt()) return;
-  const k = await privatLesen(KI_DATEI, { token: z.token, api: apiBasis(), ort: DATEN });
+  if (!z?.token) return;
+  const k = await privatLesen(KI_DATEI, { token: z.token, api: apiBasis(), ort: ortVon(z) });
   if (app.zugang !== z) return;
   app.kiGeteilt = k && typeof k === 'object' && !Array.isArray(k) ? k : null;
   if (app.kiGeteilt) geteiltenErsatzUebernehmen(app.kiGeteilt);
@@ -292,40 +332,48 @@ async function geteiltenKiHolen() {
   zeichnen();
 }
 
-/** Den Zugang nehmen (oder keinen): den Abgleich dazu starten – bei einem Gast keinen. */
+/** Den Zugang nehmen (oder keinen): den Abgleich dazu starten – sachen.json im Repo seiner Liste. */
 function zugangSetzen(z) {
   app.speicher?.stop();
   app.speicher = null;
   app.zugang = z;
   app.listeDa = false;
   umzug = { fertig: false, laeuft: false, at: 0 };
-  warten = !!z && !eigeneListe(z);
+  warten = !!z;
   ohneNetz = false;
-  app.status = { zustand: z && !eigeneListe(z) ? 'ok' : 'lokal', offen: 0, zuletzt: null };
+  listenProfil = {};
+  app.status = { zustand: z ? 'ok' : 'lokal', offen: 0, zuletzt: null };
   sicher('Kopf', kopfZeichnen);
   statusZeichnen();
   zeichnen();
-  if (!geteilt()) return;
-  app.speicher = github({ token: z.token, name: z.name, api: apiBasis(), takt: takt(), ort: SACHEN_ORT, art: ART_SACHEN });
+  if (!z) return;
+  app.speicher = github({ token: z.token, name: z.name, api: apiBasis(), takt: takt(), ort: sachenOrt(ortVon(z)), art: ART_SACHEN });
   app.speicher.start((stand) => sicher('Anzeigen', () => beiAenderung(stand)), beiStatus);
   geteiltenKiHolen().catch(() => null);
 }
 
-/** Schlüssel prüfen und verbinden – 'ok' | 'falsch' | 'netz' (speicher.js pruefeSchluessel). */
-async function verbinden(token, name, ki = '') {
-  const e = await pruefeSchluessel(token, { api: apiBasis(), ort: DATEN });
+/**
+ * Schlüssel prüfen und verbinden – 'ok' | 'falsch' | 'netz' (speicher.js pruefeSchluessel).
+ * daten: das Repo einer eigenen Liste (Gast), farbe: wie sie aussieht – beides aus dem Link.
+ */
+async function verbinden(token, name, ki = '', { daten = '', farbe = '' } = {}) {
+  const e = await pruefeSchluessel(token, { api: apiBasis(), ort: ortVon({ daten }) });
   if (e !== 'ok') return e;
-  // War hier eine andere Liste verbunden (ein Gast, zugang.daten): Was von ihr noch vorgemerkt ist, gehört nicht in die
-  // gemeinsame – sonst schickte Boxenstopp (derselbe Speicher) es in eure liste.json (wie js/app.js app.verbinden)
+  // War hier eine andere Liste verbunden: Was von ihr noch vorgemerkt ist, gehört nicht in die neue – sonst schickte
+  // Boxenstopp (derselbe Speicher) es dorthin (wie js/app.js app.verbinden); ebenso Stand und Offenes der Sachen
   const vorher = ladeZugang();
-  if (vorher && eigeneListe(vorher)) githubVergessen();
-  speichereZugang({ token, name });
+  if (vorher && ortName(vorher) !== ortName({ daten })) {
+    githubVergessen();
+    for (const k of Object.values(ART_SACHEN.speicher)) { try { localStorage.removeItem(k); } catch { /* egal */ } }
+  }
+  speichereZugang({ token, name, ...(daten ? { daten } : {}) });
+  if (farbe || !daten) farbeAnwenden(daten && farbe !== 'blau' ? farbe : '');
   if (ki) speichereKi(ki);
   try { localStorage.removeItem(GETRENNT); } catch { /* egal */ }
   karte = null;
   karteZeichnen();
   zugangSetzen(ladeZugang());
-  melde(`Verbunden ♡ ${/^amy$/i.test(name) ? 'Deine Sachen sind da.' : 'Die Sachen sind da.'}`);
+  melde(`Verbunden ♡ ${daten || /^amy$/i.test(name) ? 'Deine Sachen sind da.' : 'Die Sachen sind da.'}`);
   return 'ok';
 }
 
@@ -339,12 +387,14 @@ async function formAbschicken() {
   const token = schluesselAus(text);
   const ex = linkExtras(text);
   if (!token) { fehler('Das sieht nicht nach dem Link aus Boxenstopp aus – und nicht nach einem Schlüssel (der beginnt mit github_pat_).'); return; }
-  if (ex.daten) { fehler(GAST); return; }
+  // Der Link einer eigenen Liste bringt mit, wo sie liegt und wie sie aussieht; sonst, was das Formular vom Link noch weiß
+  const daten = ex.daten || (karte?.abgelehnt || schluesselAus(karte?.token || '') === token ? karte?.daten || '' : '');
+  const farbe = ex.farbe || (daten && daten === karte?.daten ? karte?.farbe || '' : '');
   const name = (roh.trim() || ex.fuer).replace(/\s+/g, ' ').slice(0, 30);
   if (!name) { fehler('Trag noch deinen Namen ein – er steht dann bei deinen Änderungen.'); $('#s-name')?.focus(); return; }
   karte = { ...(karte || { art: 'verbinden' }), token: text, name, fehler: '', laeuft: true };
   karteZeichnen();
-  const e = await verbinden(token, name, kiAus(text));
+  const e = await verbinden(token, name, kiAus(text), { daten, farbe });
   if (e !== 'ok') fehler(e === 'falsch' ? 'Der Schlüssel geht nicht – hol dir in Boxenstopp einen neuen Link.' : 'Gerade keine Verbindung zu GitHub – gleich nochmal versuchen.');
 }
 
@@ -356,12 +406,11 @@ async function einfuegen() {
   const ex = linkExtras(text);
   const basis = karte?.art === 'verbinden' ? karte : { art: 'verbinden' };
   if (!token) { karte = { ...basis, fehler: 'In der Zwischenablage ist kein Link. Kopier ihn zuerst (in WhatsApp lange auf den Link drücken → „Kopieren“) und tipp dann nochmal auf „Einfügen“.' }; karteZeichnen(); return; }
-  if (ex.daten) { karte = { ...basis, fehler: GAST }; karteZeichnen(); return; }
-  karte = { ...basis, token: text.trim(), name: ex.fuer || basis.name || '', fehler: '', laeuft: !!ex.fuer };
+  karte = { ...basis, token: text.trim(), daten: ex.daten, farbe: ex.farbe, name: ex.fuer || basis.name || '', fehler: '', laeuft: !!ex.fuer };
   karteZeichnen();
   if (!ex.fuer) { $('#s-name')?.focus(); return; }
   // Mit Namen im Link: gleich verbinden, ohne tippen
-  const e = await verbinden(token, ex.fuer, kiAus(text));
+  const e = await verbinden(token, ex.fuer, kiAus(text), { daten: ex.daten, farbe: ex.farbe });
   if (e !== 'ok') { karte = { ...karte, laeuft: false, fehler: linkFehler(e) }; karteZeichnen(); }
 }
 
@@ -383,7 +432,7 @@ function safariHTML() {
 
 /** Nach einem Link in Safari auf iPhone oder iPad: was die App vom Home-Bildschirm noch braucht. Android braucht das nicht. */
 function safariHinweis() {
-  if (!istIos() || vomHomeBildschirm() || !geteilt()) return;
+  if (!istIos() || vomHomeBildschirm() || !verbunden()) return;
   const dlg = $('#s-ios-dlg');
   if (!dlg || dlg.open || document.querySelector('dialog[open]')) return;
   dlg.innerHTML = safariHTML();
@@ -398,8 +447,9 @@ function dialogZu() {
 
 function linkKopieren(knopf) {
   if (!app.zugang) return;
-  // Für die App vom Home-Bildschirm: mit dem Namen, dann reicht dort „Einfügen“ (zugang.js baut ihn mit …/sachen/)
-  const link = einladungsLink(app.zugang.token, ladeKi(), { fuer: app.zugang.name || '' });
+  // Für die App vom Home-Bildschirm: mit dem Namen, dann reicht dort „Einfügen“ (zugang.js baut ihn mit …/sachen/) –
+  // bei einem Gast mit seinem Repo und seiner Farbe
+  const link = einladungsLink(app.zugang.token, ladeKi(), { daten: app.zugang.daten || '', fuer: app.zugang.name || '', farbe: eigen() ? document.documentElement.dataset.farbe || 'blau' : '' });
   const feld = $('#s-ios-linkfeld');
   const zeigen = () => {
     if (feld) { feld.value = link; feld.hidden = false; feld.select(); }
@@ -417,10 +467,9 @@ function statusSagen() {
     $('#s-karte')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
     return;
   }
-  if (!geteilt()) { melde('Deine Sachen stehen in Boxenstopp in deinem Bereich.'); return; }
   const { zustand, offen, zuletzt } = app.status;
   const t = {
-    ok: `Geteilt mit eurer gemeinsamen Liste${zuletzt ? ` – abgeglichen um ${uhr(zuletzt)}` : ''}.`,
+    ok: `${eigen() ? 'Gespeichert in deiner Liste' : 'Geteilt mit eurer gemeinsamen Liste'}${zuletzt ? ` – abgeglichen um ${uhr(zuletzt)}` : ''}.`,
     sendet: 'Wird gerade gespeichert …',
     offline: `Gerade keine Verbindung zu GitHub.${offen ? ` ${offen} ${offen === 1 ? 'Änderung wird' : 'Änderungen werden'} gespeichert, sobald das Handy wieder online ist.` : ''}`,
     zugang: 'GitHub nimmt den Schlüssel nicht an – füg oben einen neuen Link aus Boxenstopp ein.',
@@ -477,26 +526,26 @@ document.addEventListener('submit', (ev) => {
 /* ----------------------------------------------------------------- Start */
 
 function start() {
-  // Ein Link (…#zugang=…&fuer=…&ki=…): erst der KI-Schlüssel, dann der Rest – danach ist die Adresse sauber
-  const roh = location.hash;
+  // Ein Link (…#zugang=…&fuer=…&ki=…, bei einem Gast mit &daten=…&farbe=…): erst der KI-Schlüssel, dann der Rest – danach ist die Adresse sauber
   const kiLink = sicher('KI-Link', kiAusAdresse, '');
   if (kiLink) sicher('KI-Link', () => speichereKi(kiLink));
   const link = sicher('Link', linkAusAdresse, null) || { token: '', daten: '', fuer: '', farbe: '' };
   const z = ladeZugang();
   let jetztVerbinden = false;
+  // Die Farbe aus dem Link (Gast) gleich – bevor etwas gezeichnet ist; gilt erst recht nach dem Verbinden
+  if (link.token && link.daten && link.farbe && (!z || z.token === link.token)) sicher('Farbe', () => farbeAnwenden(link.farbe === 'blau' ? '' : link.farbe));
 
-  if (link.token && link.daten) {
-    // Der Link einer eigenen Liste (Gast): Der gehört nach Boxenstopp – dort verbindet er
-    karte = { art: 'gast', ausLink: true, link: `../${roh}` };
-  } else if (link.token && z && z.token !== link.token) {
+  if (link.token && z && z.token !== link.token) {
     // Ein anderer Schlüssel als bisher: erst auf Knopfdruck
-    karte = { art: 'verbinden', anders: true, token: link.token, name: link.fuer || z.name || '' };
+    karte = { art: 'verbinden', anders: true, token: link.token, daten: link.daten, farbe: link.farbe, name: link.fuer || z.name || '' };
   } else if (link.token && !z) {
     const vorher = anderesGeraet(link.fuer);
     jetztVerbinden = !!link.fuer && !vorher;
     karte = {
       art: 'verbinden',
       token: link.token,
+      daten: link.daten,
+      farbe: link.farbe,
       name: vorher || link.fuer || '',
       laeuft: jetztVerbinden,
       fehler: vorher ? `Der Link ist für ${link.fuer} – hier war bis jetzt ${vorher} verbunden. Stimmt dein Name? Dann auf „Verbinden“.` : '',
@@ -506,16 +555,18 @@ function start() {
   if (!karte) karte = grundKarte();
   karteZeichnen();
   // Ohne Abgleich ist jetzt schon alles gezeichnet; mit Abgleich nach dem ersten Stand (beiAenderung)
-  if (!geteilt()) bereit();
+  if (!verbunden()) bereit();
   if (karte?.art === 'verbinden' && link.token && !jetztVerbinden) window.requestAnimationFrame(() => $('#s-name')?.focus());
 
   if (jetztVerbinden) {
-    verbinden(link.token, link.fuer).then((e) => {
+    verbinden(link.token, link.fuer, '', { daten: link.daten, farbe: link.farbe }).then((e) => {
       if (e === 'ok') { safariHinweis(); return; }
+      // Die Farbe aus dem Link galt vorab – ohne Verbindung nicht (sonst bliebe Lila, auf Android auch in Boxenstopp)
+      if (!ladeZugang()) sicher('Farbe', () => farbeAnwenden(''));
       karte = { ...karte, laeuft: false, fehler: linkFehler(e) };
       karteZeichnen();
     });
-  } else if (link.token && geteilt() && app.zugang.token === link.token) {
+  } else if (link.token && verbunden() && app.zugang.token === link.token) {
     // Safari war mit diesem Link schon verbunden – die App vom Home-Bildschirm vielleicht noch nicht
     setTimeout(safariHinweis, 900);
   }

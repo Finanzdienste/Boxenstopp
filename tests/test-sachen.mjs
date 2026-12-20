@@ -29,9 +29,9 @@ import { createHash } from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
-import { pruefer, starteBrowser, handy, bis, githubAttrappe, ROOT, APP_URL, SACHEN_URL, SCHLUESSEL } from './hilfe.mjs';
+import { pruefer, starteBrowser, handy, bis, githubAttrappe, githubMehrere, ROOT, APP_URL, SACHEN_URL, SCHLUESSEL } from './hilfe.mjs';
 import { starte } from './server.mjs';
-import { sachenBereinigen, sachenAnwenden, sachenNachricht, leerSachen, umzugZusammen, ART_SACHEN, MAX_WEG, SACHEN_PFAD } from '../js/sachen.js';
+import { sachenBereinigen, sachenAnwenden, sachenNachricht, leerSachen, umzugZusammen, sachenOrt, SACHEN_ORT, ART_SACHEN, MAX_WEG, SACHEN_PFAD } from '../js/sachen.js';
 import { ART_LISTE } from '../js/speicher.js';
 import { opInvListe, opInvListeWeg, opDing, opDingWeg, opUmgezogen, MAX_DINGE, FOTO_PFAD } from '../js/inventar.js';
 import { leer, anwenden, bereinigen, opZusammen } from '../js/liste.js';
@@ -376,7 +376,7 @@ const vorschlaege = (p) => bis(async () => (await p.locator('#inv [data-inv-vors
 // --- Ohne Zugang: die Karte zum Verbinden
 {
   const { ctx, page } = await geraet({ attrappe: githubAttrappe() });
-  check(await page.isVisible('#s-form') && await page.isHidden('#sachen') && (await page.textContent('#sync-text')) === 'Nicht verbunden' && (await page.innerText('#s-karte')).includes('Mit eurer Liste verbinden') && (await page.title()) === 'Sachen', 'Ohne Zugang: die Karte zum Verbinden – keine Sachen, oben „Nicht verbunden“');
+  check(await page.isVisible('#s-form') && await page.isHidden('#sachen') && (await page.textContent('#sync-text')) === 'Nicht verbunden' && (await page.innerText('#s-karte')).includes('Mit deiner Liste verbinden') && (await page.title()) === 'Sachen', 'Ohne Zugang: die Karte zum Verbinden – keine Sachen, oben „Nicht verbunden“');
   await ctx.close();
 }
 
@@ -391,20 +391,98 @@ const vorschlaege = (p) => bis(async () => (await p.locator('#inv [data-inv-vors
   await ctx.close();
 }
 
-// --- Ein Gast (eigene Liste): die Karte „in Boxenstopp“, GitHub wird nichts gefragt
+// --- Ein Gast mit eigener Liste (Marielle, seit v111 wie Amy): sachen.json in IHREM Repo, in ihrer Farbe – Boxenstopp-Daten nie
+check(JSON.stringify(sachenOrt({ owner: 'Finanzdienste', repo: 'Boxenstopp-Marielle', pfad: 'liste.json' })) === JSON.stringify({ owner: 'Finanzdienste', repo: 'Boxenstopp-Marielle', pfad: 'sachen.json' }) && JSON.stringify(sachenOrt()) === JSON.stringify(SACHEN_ORT) && SACHEN_ORT.repo === 'Boxenstopp-Daten', 'sachenOrt: sachen.json im Repo der Liste – ohne Angabe das der gemeinsamen');
 {
-  const a = githubAttrappe({ repo: 'Boxenstopp-Testgast' });
-  let anGithub = 0;
-  const { ctx, page } = await geraet({ attrappe: { route: (r) => { anGithub++; return a.route(r); } }, zugang: { token: SCHLUESSEL, name: 'Gast', daten: 'Finanzdienste/Boxenstopp-Testgast' } });
+  const M_KEY = 'github_pat_11MARIELLE000000000000_abcdefghijklmnopqrstuvwxyz';
+  const T = '2026-11-10T10:00:00.000Z';
+  const MAR_INV = {
+    listen: { 'sl-taschen01': { id: 'sl-taschen01', name: 'Taschen', bild: 'handbag', reihe: 1, at: T, geaendert: T, by: 'Marielle' } },
+    dinge: {
+      'sd-tasche001': { id: 'sd-tasche001', liste: 'sl-taschen01', name: 'Testtasche', marke: 'Erfunden', notiz: '', tags: [], code: '', foto: null, quelle: null, reihe: 1, at: T, geaendert: T, by: 'Marielle' },
+      'sd-tasche002': { id: 'sd-tasche002', liste: 'sl-taschen01', name: 'Probebeutel', marke: '', notiz: '', tags: [], code: '', foto: null, quelle: null, reihe: 2, at: T, geaendert: T, by: 'Marielle' },
+    },
+  };
+  // Boxenstopp-Daten nimmt ihren Schlüssel nicht (wie bei GitHub) – jede Anfrage dorthin wird gezählt
+  const haupt = githubAttrappe();
+  const mar = githubAttrappe({ schluessel: M_KEY, repo: 'Boxenstopp-Marielle' });
+  mar.zustand.datei = `${JSON.stringify({ version: 1, rev: 4, items: {}, profil: { person: 'Marielle', farbe: 'lila' }, leute: { marielle: 'Marielle' }, inventar: MAR_INV }, null, 1)}\n`;
+  mar.zustand.version = 1;
+  mar.zustand.sha = 'sha1';
+  let anHaupt = 0;
+  const beide = githubMehrere({ basis: haupt.basis, route: (r) => { anHaupt++; return haupt.route(r); } }, mar);
+  const link = `${SACHEN_URL}#zugang=${M_KEY}&daten=${encodeURIComponent('Finanzdienste/Boxenstopp-Marielle')}&fuer=Marielle&farbe=lila`;
+  const { ctx, page, fehler } = await geraet({ attrappe: beide, adresse: link });
+  const z = await gespeichert(page, 'boxenstopp.zugang.v1');
+  check(z?.token === M_KEY && z.name === 'Marielle' && z.daten === 'Finanzdienste/Boxenstopp-Marielle' && !(await page.evaluate(() => location.hash)), 'Marielles Link (mit daten, fuer, farbe): gleich verbunden – mit ihrem Repo, die Adresse danach ohne #');
+  check(await bis(async () => (await page.locator('#inv').innerText().catch(() => '')).includes('Taschen'), 8000), 'ihre Sachen stehen da (aus ihrer liste.json umgezogen)');
+  const s = () => mar.datei('sachen.json');
+  check(Object.keys(s()?.inventar?.dinge || {}).length === 2 && mar.zustand.commits.some((c) => c.pfad === 'sachen.json' && c.message === 'Umzug: Sachen aus der Liste – 1 Liste, 2 Sachen') && mar.zustand.puts === 0, 'in die sachen.json ihres Repos („Umzug: … 1 Liste, 2 Sachen“) – ihre liste.json schreibt die Sachen-App nicht');
+  const html = await page.evaluate(() => ({ farbe: document.documentElement.dataset.farbe || '', manifest: document.querySelector('link[rel="manifest"]').getAttribute('href'), touch: document.querySelector('link[rel="apple-touch-icon"]').getAttribute('href'), icon: document.querySelector('link[rel="icon"]').getAttribute('href'), titel: document.querySelector('#s-titel')?.textContent, band: document.querySelector('#s-tag')?.dataset.fuer, status: document.querySelector('#sync-text')?.textContent, gemerkt: localStorage.getItem('boxenstopp.farbe.v1') }));
+  check(html.farbe === 'lila' && html.manifest === 'manifest-lila.webmanifest' && html.touch === 'icon-lila-192.png' && html.icon === 'icon-lila.svg' && html.gemerkt === '"lila"', `in ihrer Farbe: lila, mit lila Symbol und Manifest (${JSON.stringify(html)})`);
+  check(html.titel === 'Marielles Sachen' && html.band === 'für Marielle ♡' && html.status === 'Gespeichert', `„Marielles Sachen“, oben „für Marielle ♡“ und „Gespeichert“ (eine eigene Liste teilt niemand) (${html.titel} · ${html.band} · ${html.status})`);
+  const lila = JSON.parse(readFileSync(path.join(ROOT, 'sachen', 'manifest-lila.webmanifest'), 'utf8'));
+  check(lila.id === '/Boxenstopp/sachen/' && lila.scope === './' && lila.start_url === './' && lila.icons.every((i) => existsSync(path.join(ROOT, 'sachen', i.src))), 'das lila Manifest: dieselbe App (id, scope, start_url), die lila Symbole gibt es');
+  // Eine Sache dazu: Commit in IHREM Repo
+  await page.click('[data-inv-liste="sl-taschen01"]');
+  await page.click('[data-act="inv-ding-neu"]');
+  await page.fill('#inv-name', 'Abendtasche');
+  await page.click('[data-act="inv-ding-zu"]');
+  check(await bis(() => Object.values(s()?.inventar?.dinge || {}).some((d) => d.name === 'Abendtasche' && d.by === 'Marielle'), 8000) && mar.zustand.commits.some((c) => c.pfad === 'sachen.json' && /^Marielle: Sachen, \d+ Änderung(en)?$/.test(c.message)), 'eine Sache dazu: in ihre sachen.json, Commit „Marielle: Sachen, … Änderung“');
+  check(mar.zustand.lesen['ki.json'] >= 1, 'der geteilte KI-Schlüssel kommt aus ihrem Repo (ki.json dort)');
+  check(anHaupt === 0 && !haupt.datei('sachen.json') && haupt.zustand.puts === 0, `an Boxenstopp-Daten geht nichts (${anHaupt} Anfragen)`);
+  // Ohne Netz: neu laden – ihre Sachen und ihre Farbe sind trotzdem da (aus dem Speicher des Geräts)
+  mar.zustand.netzWeg = true;
+  await page.reload();
+  await page.waitForFunction(BEREIT);
+  check(await bis(async () => (await page.locator('#inv').innerText().catch(() => '')).includes('Taschen')) && (await page.evaluate(() => document.documentElement.dataset.farbe)) === 'lila' && (await page.evaluate(() => document.querySelector('link[rel="manifest"]').getAttribute('href'))) === 'manifest-lila.webmanifest', 'ohne Netz neu geladen: ihre Sachen stehen da, gleich in Lila (schon vor dem ersten Bild)');
+  // Die App merkt sich die offene Liste – sonst erst hinein
+  if (await page.locator('[data-inv-liste="sl-taschen01"]').count()) await page.click('[data-inv-liste="sl-taschen01"]');
+  await page.click('[data-act="inv-ding-neu"]');
+  await page.fill('#inv-name', 'Strandbeutel');
+  await page.click('[data-act="inv-ding-zu"]');
   await page.waitForTimeout(1200);
-  check((await page.innerText('#s-karte')).includes('Deine Sachen sind in Boxenstopp') && (await page.getAttribute('#s-karte a.amy-btn', 'href')) === '../' && (await page.textContent('#sync-text')) === 'In Boxenstopp' && await page.isHidden('#sachen'), 'Gast mit eigener Liste: die Karte „Deine Sachen sind in Boxenstopp“ mit dem Weg dorthin, oben „In Boxenstopp“');
-  check(anGithub === 0 && a.zustand.gets === 0 && !Object.keys(a.zustand.lesen).length, `und GitHub wird nichts gefragt (${anGithub} Anfragen)`);
+  check(!Object.values(s()?.inventar?.dinge || {}).some((d) => d.name === 'Strandbeutel') && (await gespeichert(page, ART_SACHEN.speicher.offen))?.length >= 1, 'ohne Netz eine Sache dazu: auf dem Gerät vorgemerkt');
+  mar.zustand.netzWeg = false;
+  await page.evaluate(() => window.dispatchEvent(new window.Event('online')));
+  check(await bis(() => Object.values(s()?.inventar?.dinge || {}).some((d) => d.name === 'Strandbeutel'), 10000), '… und mit Netz von selbst nachgeschickt – in ihr Repo');
+  check(fehler.length === 0, `Marielle: keine Fehler im Browser (${fehler.join(' | ')})`);
   await ctx.close();
 }
 {
-  const { ctx, page } = await geraet({ attrappe: githubAttrappe(), adresse: `${SACHEN_URL}#zugang=${SCHLUESSEL}&daten=Finanzdienste/Boxenstopp-Testgast&fuer=Gast` });
-  check((await page.innerText('#s-karte')).includes('Der Link gehört zu Boxenstopp') && (await page.getAttribute('#s-karte a.amy-btn', 'href')).startsWith('../#zugang=') && !(await gespeichert(page, 'boxenstopp.zugang.v1')), 'Der Link einer eigenen Liste: „Der Link gehört zu Boxenstopp“ – mit dem Link dorthin, hier nicht verbunden');
+  // Ein Gast ohne Farbe (blau): die Sachen-App in Amys Rosa
+  const g = githubAttrappe({ repo: 'Boxenstopp-Testgast' });
+  const { ctx, page } = await geraet({ attrappe: g, zugang: { token: SCHLUESSEL, name: 'Gast', daten: 'Finanzdienste/Boxenstopp-Testgast' } });
+  check(await vorschlaege(page) && !(await page.evaluate(() => document.documentElement.dataset.farbe)) && (await page.textContent('#s-titel')) === 'Gasts Sachen', `ein Gast ohne Farbe: verbunden, rosa wie Amy, seine Sachen (${await page.textContent('#s-titel')})`);
   await ctx.close();
+}
+{
+  // Ein Gerät, das (bis v110) von eurer Liste zu Marielles wechselte, ohne Stand und Offenes der Sachen zu vergessen:
+  // Davon geht nichts in ihr Repo, und ohne Netz zählt der fremde Stand nicht als „schon einmal gelesen“
+  const M_KEY = 'github_pat_11MARIELLE000000000000_abcdefghijklmnopqrstuvwxyz';
+  const mar = githubAttrappe({ schluessel: M_KEY, repo: 'Boxenstopp-Marielle' });
+  mar.zustand.netzWeg = true;
+  const T = '2026-11-10T10:00:00.000Z';
+  const fremd = { ...leerSachen(), rev: 3, inventar: { listen: {}, dinge: { 'sd-fremd0001': { id: 'sd-fremd0001', liste: null, name: 'Fremde Testsache', marke: '', notiz: '', tags: [], code: '', foto: null, quelle: null, reihe: 1, at: T, geaendert: T, by: 'Amy' } } } };
+  const h = await handy(browser, { attrappe: mar, adresse: SACHEN_URL, takt: 400 });
+  alleFehler.push(h.fehler);
+  await h.page.evaluate(([k, g, o]) => {
+    localStorage.setItem('boxenstopp.zugang.v1', JSON.stringify({ token: k, name: 'Marielle', daten: 'Finanzdienste/Boxenstopp-Marielle' }));
+    localStorage.setItem('boxenstopp.sachen.github.v1', JSON.stringify(g));
+    localStorage.setItem('boxenstopp.sachen.offen.v1', JSON.stringify(o));
+  }, [M_KEY, { sha: 'h9', etag: null, stand: fremd, format: JSON.stringify(leerSachen()), ort: 'Finanzdienste/Boxenstopp-Daten' }, [opDing({ id: 'sd-amy000001', liste: null, name: 'Amys Testsache', reihe: 1 }, 'Amy')]]);
+  await h.page.reload();
+  await h.page.waitForFunction(BEREIT);
+  const satz = await bis(async () => ((await h.page.locator('#s-ohne-netz').count()) ? h.page.innerText('#s-ohne-netz') : ''));
+  const zuSehen = await h.page.locator('#inv').innerText().catch(() => '');
+  check(satz.startsWith('Ohne Netz') && !zuSehen.includes('Fremde Testsache') && !zuSehen.includes('Amys Testsache'), `fremder Stand ohne Netz: der Satz „Ohne Netz …“, nichts von eurer Liste (${satz || zuSehen.slice(0, 120)})`);
+  mar.zustand.netzWeg = false;
+  await h.page.evaluate(() => window.dispatchEvent(new window.Event('online')));
+  check(await bis(() => h.page.evaluate(() => document.querySelector('#s-ohne-netz') === null), 10000), 'mit Netz: der Satz ist weg');
+  await h.page.waitForTimeout(2000);
+  const ihre = mar.datei('sachen.json');
+  check(!mar.zustand.commits.some((c) => c.pfad === 'sachen.json') && !JSON.stringify(ihre || {}).includes('Amys Testsache') && (await gespeichert(h.page, ART_SACHEN.speicher.offen) || []).length === 0, `Offenes von eurer Liste geht nicht in Marielles sachen.json (${mar.zustand.commits.map((c) => c.message).join(' | ') || 'kein Commit'})`);
+  await h.ctx.close();
 }
 
 // --- Amy: der Link mit Namen und KI-Schlüssel verbindet gleich

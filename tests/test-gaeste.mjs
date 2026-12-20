@@ -423,6 +423,10 @@ mar.zustand.roh[FOTO] = readFileSync(`${ROOT}/icon-192.png`);
 const lippe = sachenAnwenden(leerSachen(), opDing({ id: 'sd-lippe001', name: 'Lippenstift', marke: 'Catrice', tags: ['Rot'], reihe: 1 }, 'Amy'));
 lippe.rev = 1;
 sachenCommit(haupt, lippe, 'Amy: Sachen, 1 Änderung');
+// … und Marielle hat seit v111 ihre eigene Sachen-App: eine Lederjacke in der sachen.json in ihrem Repo (mit Commit)
+const jacke = sachenAnwenden(leerSachen(), [opInvListe({ id: 'sl-jacken01', name: 'Jacken', bild: 'womans-clothes', reihe: 3 }, 'Marielle'), opDing({ id: 'sd-jacke001', liste: 'sl-jacken01', name: 'Lederjacke', marke: 'Only', reihe: 1 }, 'Marielle')]);
+jacke.rev = 1;
+sachenCommit(mar, jacke, 'Marielle: Sachen, 2 Änderungen');
 const euer = haupt.liste();
 const mitAmy = anwenden(bereinigen(euer), [opDing({ id: 'sd-buerst01', name: 'Haarbürste', marke: 'Tangle', reihe: 2 }, 'Amy'), opBlatt({ id: 'nb-urlaub01', titel: 'Urlaub', text: 'AMY-NOTIZ-TEXT', farbe: 'rosa' }, 'Amy'), opWunsch('w-amy00001', 'AMY-WUNSCH', 'Amy')]);
 mitAmy.rev = euer.rev + 1;
@@ -434,11 +438,15 @@ await t.click('[data-act="ub-oeffnen"]');
 const reiterTexte = await bis(async () => { const x = await t.locator('#ueberblick-dlg [data-ub-reiter] .ub-r-name').allInnerTexts(); return x.length === 3 ? x : null; });
 check(reiterTexte && reiterTexte.join() === 'Aktivität,Amy,Marielle' && await t.locator('#ub-titel').innerText() === 'Dashboard' && await t.locator('#ueberblick-dlg [data-ub-reiter="aktivitaet"]').getAttribute('aria-selected') === 'true', `Dashboard: Reiter Aktivität, Amy, Marielle – erst die Aktivität (${reiterTexte?.join(' | ')})`);
 check(mar.zustand.rohGets === rohVorher, 'Ihre Liste wird erst geholt, wenn ihr Reiter offen ist');
+const akt = async () => (await t.locator('#ueberblick-dlg').innerText()).replace(/\s+/g, ' ');
+const marAkt = await bis(async () => { const x = await akt(); return x.includes('Lederjacke') ? x : null; }, 10000);
+check(marAkt && !marAkt.includes('Marielles Sachen'), `Aktivität: der Commit aus Marielles Sachen-App (ihre sachen.json) steht bei ihr, mit Einzelheiten – keine eigene Karte dafür${marAkt ? '' : ` (${(await akt()).slice(0, 600)})`}`);
 await t.click('#ueberblick-dlg [data-ub-reiter="gast:Finanzdienste/Boxenstopp-Marielle"]');
 const panel = async () => (await t.locator('#ueberblick-dlg .ub-panel').innerText()).replace(/\s+/g, ' ');
 const ihrs = await bis(async () => { const x = await panel(); return x.includes('Sommerkleid') ? x : null; }, 8000);
 check(ihrs && ihrs.includes('Zara') && ihrs.includes('Kleidung') && ihrs.includes('Schmuck') && ihrs.includes('Silberring') && ihrs.includes('Mango') && ihrs.includes('Für die Hochzeit'), `Marielle: ihre Sachen in ihren Listen, mit Marke und Notiz${ihrs ? '' : ` (${(await panel()).slice(0, 300)})`}`);
 check(mar.zustand.rohGets > rohVorher, 'Ihre Liste kommt, wie sie jetzt ist (ohne ?ref=)');
+check(ihrs && ihrs.includes('Lederjacke') && ihrs.includes('Only') && ihrs.includes('Jacken'), 'Marielle: auch die Sachen aus ihrer sachen.json (Sachen-App), zusammen mit denen, die noch in ihrer liste.json stehen');
 check(ihrs && /Äpfel Bananen/.test(ihrs) && /Einkaufsliste \d+ offen/i.test(ihrs) && await t.locator('#ueberblick-dlg .ub-chips li', { hasText: 'Kidneybohnen' }).count() === 1, `Marielle: ihre Einkaufsliste, je Sache eine Pille${ihrs && /Äpfel Bananen/.test(ihrs) ? '' : ` (${(ihrs || '').slice(0, 600)})`}`);
 check(ihrs && ihrs.includes('Heute') && ihrs.includes('Linsensuppe') && ihrs.includes('Morgen') && ihrs.includes('Chili') && !ihrs.includes('Viel später'), 'Marielle: ihr Essensplan, die nächsten sieben Tage');
 check(ihrs && ihrs.includes('Marielles Bowl') && ihrs.includes('Geschenkideen') && !ihrs.includes('NOTIZ-TEXT'), 'Marielle: ihre Rezepte und die Titel der Notizen – nicht, was drinsteht');
@@ -456,6 +464,17 @@ const rohZu = mar.zustand.rohGets;
 await t.click('[data-act="ub-oeffnen"]');
 await t.click('#ueberblick-dlg [data-ub-reiter="gast:Finanzdienste/Boxenstopp-Marielle"]');
 check(await bis(async () => (await panel()).includes('Sommerkleid')) && mar.zustand.rohGets > rohZu, 'Neu geöffnet: ihre Liste kommt neu – gemerkt wird sie nicht');
+// Ist ihre sachen.json gerade nicht zu lesen, steht der Rest trotzdem da – mit einem Satz dazu
+// (nur für Tobis Seite nachgestellt – ihr eigenes Testgerät zieht nebenher noch um und soll die echte Datei behalten)
+const KAPUTT_URL = 'https://api.github.com/repos/Finanzdienste/Boxenstopp-Marielle/contents/sachen.json';
+const kaputt = (r) => (r.request().method() === 'GET' ? r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*', 'content-type': 'application/vnd.github.raw+json; charset=utf-8' }, body: '{kaputt' }) : r.fallback());
+await t.route(KAPUTT_URL, kaputt);
+await t.click('[data-act="ub-zu"]');
+await t.click('[data-act="ub-oeffnen"]');
+await t.click('#ueberblick-dlg [data-ub-reiter="gast:Finanzdienste/Boxenstopp-Marielle"]');
+const ohneJson = await bis(async () => { const x = await panel(); return x.includes('Die Sachen aus ihrer Sachen-App: Die Sachen lassen sich gerade nicht lesen.') && x.includes('Linsensuppe') && x.includes('Kidneybohnen') ? x : null; }, 8000);
+check(ohneJson, `sachen.json kaputt: ein Satz dazu, ihre Liste steht trotzdem${ohneJson ? '' : ` (${(await panel()).slice(0, 900)})`}`);
+await t.unroute(KAPUTT_URL, kaputt);
 check(tobi.fehler.length === 0, `Tobi: keine Fehler im Browser (${tobi.fehler.join(' | ')})`);
 await t.click('[data-act="ub-zu"]');
 
@@ -674,8 +693,8 @@ check(gaText.includes('Tobi hat jetzt ein Dashboard') && gaText.includes('deine 
 await ga.click('#dash-hinweis-dlg .btn-primary');
 check(!(await ga.evaluate(() => document.querySelector('#dash-hinweis-dlg').open)) && await ga.evaluate(() => JSON.parse(localStorage.getItem('boxenstopp.dashboard.hinweis.v1')) === true), '„Alles klar“ schließt, gemerkt');
 await ga.click('.tabbar .tab[data-tab="amy"]');
-await ga.click('[data-amy-teil="sachen"]');
-check(await bis(async () => (await ga.locator('.inv-fein').innerText().catch(() => '')).includes('Tobi sieht deine Sachen in seinem Dashboard')), 'Bei ihren Sachen steht es auch');
+// Seit v111 hat auch der Gast seine Sachen in der eigenen App – im Bereich steht nur noch der Knopf dorthin
+check(await bis(() => ga.locator('[data-act="sachen-app"]').count()) && !(await ga.locator('[data-amy-teil="sachen"]').count()), 'Gast: im Bereich kein Teil „Sachen“, sondern der Knopf zur Sachen-App');
 await ga.reload();
 await ga.waitForFunction(() => document.querySelectorAll('#grid .box').length > 0);
 await ga.waitForTimeout(1500);

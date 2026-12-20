@@ -1,9 +1,10 @@
 /*
- * Amys Sachen als eigene Datei – sachen.json im privaten Daten-Repo
- * (Boxenstopp-Daten, neben liste.json). Seit v83 sind die Sachen eine eigene
- * App (sachen/, https://finanzdienste.github.io/Boxenstopp/sachen/); vorher
- * standen sie in liste.json unter `inventar`. Ohne DOM – tests/test-sachen.mjs
- * und tests/test-umzug.mjs prüfen es in Node.
+ * Die Sachen als eigene Datei – sachen.json im privaten Repo der Liste, neben
+ * liste.json: Amys in Boxenstopp-Daten (seit v83), die eines Gasts wie
+ * Marielle in seinem eigenen Repo (seit v111, sachenOrt). Die Sachen sind eine
+ * eigene App (sachen/, https://finanzdienste.github.io/Boxenstopp/sachen/);
+ * vorher standen sie in liste.json unter `inventar`. Ohne DOM –
+ * tests/test-sachen.mjs und tests/test-umzug.mjs prüfen es in Node.
  *
  *   { "version": 1, "rev": 7,
  *     "inventar": { "listen": { "sl-…": … }, "dinge": { "sd-…": … } },
@@ -35,8 +36,10 @@ import { inventarBereinigen, inventarAnwenden, inventarZusammen, leerInventar, h
 import { API, DATEN, privatLesen, privatSchreiben } from './speicher.js';
 
 export const SACHEN_PFAD = 'sachen.json';
-/** Wo sachen.json liegt: im Repo der gemeinsamen Liste von Tobi und Amy. */
-export const SACHEN_ORT = { owner: DATEN.owner, repo: DATEN.repo, pfad: SACHEN_PFAD };
+/** Wo sachen.json liegt: im Repo der Liste (ort wie zugang.js ortVon) – ohne: das der gemeinsamen von Tobi und Amy. */
+export const sachenOrt = (ort = DATEN) => ({ owner: ort?.owner || DATEN.owner, repo: ort?.repo || DATEN.repo, pfad: SACHEN_PFAD });
+/** sachen.json der gemeinsamen Liste (Amys Sachen). */
+export const SACHEN_ORT = sachenOrt(DATEN);
 /** So viele Löschungen merkt sich die Datei (die neuesten). */
 export const MAX_WEG = 1000;
 /** Commits des Umzugs beginnen so – im Dashboard ein Ablauf, niemandes Arbeit (gaeste.js AUTOMATIK). */
@@ -185,7 +188,7 @@ const zahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
  * nennt nur Zahlen: „Umzug: Sachen aus der Liste – 2 Listen, 5 Sachen“.
  * → { umgezogen, neu } wie umzugZusammen; wirft mit einem Satz, wenn GitHub nicht will.
  */
-export async function umzugInSachen(inventar, { token, api = API } = {}) {
+export async function umzugInSachen(inventar, { token, api = API, ort = DATEN } = {}) {
   let ergebnis = { umgezogen: { listen: {}, dinge: {} }, neu: { listen: 0, dinge: 0 } };
   if (!token || !hatInventar(inventarBereinigen(inventar))) return ergebnis;
   await privatSchreiben(SACHEN_PFAD, (alt) => {
@@ -197,7 +200,7 @@ export async function umzugInSachen(inventar, { token, api = API } = {}) {
   }, {
     token,
     api,
-    ort: SACHEN_ORT,
+    ort: sachenOrt(ort),
     nachricht: () => `${UMZUG}: Sachen aus der Liste – ${zahl(ergebnis.neu.listen, 'Liste', 'Listen')}, ${zahl(ergebnis.neu.dinge, 'Sache', 'Sachen')}`,
   });
   return ergebnis;
@@ -210,7 +213,7 @@ export async function umzugInSachen(inventar, { token, api = API } = {}) {
  * kommen sie auf sachen.json (mit Grabstein). Schreibt nur, wenn sich etwas
  * ändert. Wirft mit einem Satz, wenn GitHub nicht will.
  */
-export async function wegInSachen(ops, { token, api = API } = {}) {
+export async function wegInSachen(ops, { token, api = API, ort = DATEN } = {}) {
   const nur = (Array.isArray(ops) ? ops : []).filter((o) => istObj(o) && (o.typ === 'dingWeg' || o.typ === 'invListeWeg'));
   if (!token || !nur.length) return;
   await privatSchreiben(SACHEN_PFAD, (alt) => {
@@ -218,18 +221,20 @@ export async function wegInSachen(ops, { token, api = API } = {}) {
     const nachher = sachenAnwenden(vorher, nur);
     if (JSON.stringify(nachher) === JSON.stringify(vorher)) return undefined;
     return { ...nachher, rev: vorher.rev + 1 };
-  }, { token, api, ort: SACHEN_ORT, nachricht: `${UMZUG}: Sachen – ${zahl(nur.length, 'Löschung', 'Löschungen')} von vorher` });
+  }, { token, api, ort: sachenOrt(ort), nachricht: `${UMZUG}: Sachen – ${zahl(nur.length, 'Löschung', 'Löschungen')} von vorher` });
 }
 
 /**
- * Für die Sachen-App: liste.json lesen (nur lesen) und, was dort noch unter
- * inventar steht, nach sachen.json zusammenführen. null, wenn liste.json
- * nicht zu lesen war; sonst wie umzugInSachen.
+ * Für die Sachen-App: liste.json der Liste lesen (nur lesen) und, was dort
+ * noch unter inventar steht, nach sachen.json daneben zusammenführen. null,
+ * wenn liste.json nicht zu lesen war; sonst wie umzugInSachen, dazu das
+ * Profil der Liste (Farbe, wessen Liste – die Sachen-App färbt sich danach).
  */
-export async function umzugAusListe({ token, api = API } = {}) {
-  const liste = await privatLesen(DATEN.pfad, { token, api, ort: DATEN });
+export async function umzugAusListe({ token, api = API, ort = DATEN } = {}) {
+  const liste = await privatLesen(DATEN.pfad, { token, api, ort });
   if (!istObj(liste)) return null;
-  return umzugInSachen(liste.inventar, { token, api });
+  const r = await umzugInSachen(liste.inventar, { token, api, ort });
+  return { ...r, profil: istObj(liste.profil) ? liste.profil : {} };
 }
 
 /** Steht in diesem Stand von liste.json noch etwas, das umziehen muss? */

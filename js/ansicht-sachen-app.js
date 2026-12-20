@@ -1,17 +1,19 @@
 /*
- * „Sachen ist jetzt eine eigene App“ (seit v83): Amys Sachen – Listen und
- * Sachen mit Foto, Marke, Tags, Notiz und Strichcode – stehen nicht mehr in
- * Amys Bereich, sondern in einer eigenen App unter sachen/
+ * „Sachen ist jetzt eine eigene App“: Die Sachen – Listen und Sachen mit
+ * Foto, Marke, Tags, Notiz und Strichcode – stehen nicht mehr im Bereich,
+ * sondern in einer eigenen App unter sachen/
  * (https://finanzdienste.github.io/Boxenstopp/sachen/, eigenes Manifest,
- * eigenes Symbol, eigener Service Worker). Ihre Daten liegen in sachen.json
- * im Daten-Repo (sachen.js); den Umzug aus liste.json macht app.js.
+ * eigenes Symbol, eigener Service Worker): Amys seit v83, die eines Gasts wie
+ * Marielle seit v111 (Tobi: „ich will auch ne Sachen und Listen app für
+ * marielle. Kann man ja 1:1 wie bei amy machen“). Die Daten liegen in
+ * sachen.json im Repo der Liste (sachen.js); den Umzug aus liste.json macht
+ * app.js.
  *
- * Hier, in der gemeinsamen Liste: der Knopf dorthin – oben in Amys Bereich
- * unter dem Schalter (ansicht-amy.js kopfHTML) – mit dem Tipp, wie die App
- * auf den Home-Bildschirm kommt, und einmal je Gerät ein Hinweis für Amy
- * (#sachen-hinweis-dlg), sobald die Liste abgeglichen ist und die Sachen
- * umgezogen sind. In der eigenen Liste eines Gasts (Marielle) bleibt „Sachen“
- * in Boxenstopp, wie es war – dort gibt es beides nicht.
+ * Hier: der Knopf dorthin – oben im Bereich unter dem Schalter (ansicht-amy.js
+ * kopfHTML) – mit dem Tipp, wie die App auf den Home-Bildschirm kommt, und
+ * einmal je Gerät ein Hinweis (#sachen-hinweis-dlg) – für Amy in eurer Liste,
+ * für den Gast in seiner –, sobald die Liste abgeglichen ist und die Sachen
+ * umgezogen sind. Tobi bekommt ihn nicht.
  *
  * Android: Boxenstopp und die Sachen-App teilen sich den Speicher (gleicher
  * Ursprung), die Sachen-App nimmt Zugang und KI-Schlüssel von hier. iPhone
@@ -25,7 +27,7 @@ import { istEigen, linkFuerGeraet } from './profil.js';
 import { bildPfad } from './bilder.js';
 import { umzugNoetig } from './sachen.js';
 
-/** true: Amy hat den Hinweis auf diesem Gerät gesehen. */
+/** true: Der Hinweis ist auf diesem Gerät gesehen (Amy in eurer Liste, der Gast in seiner). */
 export const SACHEN_HINWEIS = 'boxenstopp.sachen.hinweis.v1';
 
 const istIos = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -36,8 +38,9 @@ const KREUZ = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentCo
 
 /**
  * Die Adresse der Sachen-App – neben Boxenstopp unter sachen/, ohne den Teil
- * hinter #. Auf iPhone und iPad mit dem Link fürs Gerät (Zugang, Name, KI),
- * damit sie dort gleich verbunden ist.
+ * hinter #. Auf iPhone und iPad mit dem Link fürs Gerät (Zugang, Name, KI –
+ * bei einem Gast auch, wo seine Liste liegt, und ihre Farbe; profil.js
+ * linkFuerGeraet), damit sie dort gleich verbunden ist.
  */
 export function sachenAdresse() {
   const basis = new URL('sachen/', location.href).href.split('#')[0];
@@ -51,7 +54,7 @@ const tippText = () => (istIos()
   ? 'In Safari: Teilen → „Zum Home-Bildschirm“, die App dort öffnen und „Einfügen“ tippen – der Link ist schon kopiert.'
   : 'Im Browser: Menü ⋮ → „App installieren“ (oder „Zum Startbildschirm hinzufügen“) – dann hat Sachen ein eigenes Symbol. Kommt ein kleines Fenster: dort ⋮ → „In Chrome öffnen“.');
 
-/** Der Knopf oben in Amys Bereich (gemeinsame Liste) – mit dem Tipp zum Home-Bildschirm. */
+/** Der Knopf oben im Bereich – mit dem Tipp zum Home-Bildschirm. */
 export function sachenAppHTML() {
   return `<div class="sachen-app">
 <button type="button" class="amy-btn" data-act="sachen-app">${OEFFNEN}Sachen ist jetzt eine eigene App – öffnen</button>
@@ -86,8 +89,8 @@ export function klickSachenApp(el) {
 /* ------------------------------------------------------- Der Hinweis */
 
 let geprueft = false;
-/** Wem der Hinweis gilt: Amy, in eurer gemeinsamen Liste, solange sie ihn auf diesem Gerät nicht gesehen hat. */
-const fuerAmy = () => !!app.zugang && app.listeDa && !istEigen() && istAmy(app.name()) && !lese(SACHEN_HINWEIS, false);
+/** Wem der Hinweis gilt: Amy in eurer gemeinsamen Liste und dem Gast in seiner eigenen – solange auf diesem Gerät nicht gesehen. */
+const fuerWen = () => !!app.zugang && app.listeDa && (istEigen() || istAmy(app.name())) && !lese(SACHEN_HINWEIS, false);
 
 function hinweisHTML() {
   return `<button type="button" class="tablet-zu" data-act="sachen-hinweis-zu" aria-label="Schließen">${KREUZ}</button>
@@ -101,7 +104,7 @@ function hinweisHTML() {
 
 function hinweisZeigen(n = 0) {
   const dlg = $('#sachen-hinweis-dlg');
-  if (!dlg || dlg.open || !fuerAmy()) return;
+  if (!dlg || dlg.open || !fuerWen()) return;
   // Erst, wenn kein anderes Fenster offen ist (Willkommen, Push, Dashboard) und die Sachen umgezogen sind – sonst etwas später
   if (document.querySelector('dialog[open]') || umzugNoetig(app.stand)) { if (n < 30) setTimeout(() => hinweisZeigen(n + 1), 4000); return; }
   dlg.innerHTML = hinweisHTML();
@@ -118,7 +121,7 @@ function hinweisZeigen(n = 0) {
  */
 export function sachenHinweisPruefen() {
   if (geprueft || !app.zugang || !app.listeDa) return;
-  if (!fuerAmy()) { geprueft = true; return; }
+  if (!fuerWen()) { geprueft = true; return; }
   if (umzugNoetig(app.stand)) return;
   geprueft = true;
   setTimeout(hinweisZeigen, Number(lese('__hinweis', 5000)) || 5000);

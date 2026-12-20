@@ -1,6 +1,7 @@
 # Sachen
 
-Amys Sachen als eigene App: Listen für alles, was sie hat – Kleidung, Schuhe,
+Amys Sachen als eigene App – seit Sachen v23 (Boxenstopp v111) auch die von
+Marielle, mit ihrer eigenen Liste: Listen für alles, was sie hat – Kleidung, Schuhe,
 Make-up, Pflege, Schmuck, Taschen, Bücher –, je Sache mit Foto, Name, Marke,
 Tags, Notiz und Strichcode. Sortieren, Suchen, „Hab ich das schon?“, Scannen
 mit Nachschlagen (Open Beauty Facts & Co., Claude im Internet, das Bild der
@@ -9,13 +10,17 @@ Taschenlampe und Kamera-Suche, das Foto an die KI; ein Foto antippen zeigt
 es groß zum Hineinzoomen (`../js/bildzoom.js`, seit Sachen v3). Bis v82 war das der Teil
 „Sachen“ in Amys Bereich von Boxenstopp (Daten in `liste.json` unter
 `inventar`); seit v83 ist es diese App, weil Amy die Sachen als eigene App
-wollte. Was die Sachen können, steht im README von Boxenstopp unter „Amys
+wollte. Tobi, als Marielle dazukam: „ich will auch ne Sachen und Listen app
+für marielle. Kann man ja 1:1 wie bei amy machen“ – es ist dieselbe App, sie
+richtet sich nach dem Zugang (siehe unten „Ein Gast“). Was die Sachen können, steht im README von Boxenstopp unter „Amys
 Bereich“ → **Sachen**, der Umzug unter „Der Umzug der Sachen“.
 
 **Adresse:** <https://finanzdienste.github.io/Boxenstopp/sachen/> – ein Ordner
 in Boxenstopp, eine eigene App auf dem Home-Bildschirm (eigenes Manifest mit
-`id` `/Boxenstopp/sachen/`, eigenes Symbol in Amys Rosa, eigener Service
-Worker). Ohne Reiter unten, in Amys Thema (`<html data-tab="amy">`).
+`id` `/Boxenstopp/sachen/`, eigenes Symbol in Amys Rosa – für eine lila Liste
+`manifest-lila.webmanifest` und `icon-lila*` mit derselben `id` –, eigener
+Service Worker). Ohne Reiter unten, in Amys Thema (`<html data-tab="amy">`,
+bei einer lila Liste zusätzlich `data-farbe="lila"`).
 
 ## Installieren
 
@@ -23,16 +28,19 @@ Worker). Ohne Reiter unten, in Amys Thema (`<html data-tab="amy">`).
   Boxenstopp, die App ist also gleich verbunden. Dann ⋮ → „App installieren“
   (oder „Zum Startbildschirm hinzufügen“). Kommt ein kleines Fenster: dort
   ⋮ → „In Chrome öffnen“ (so sagt es auch der Knopf in Boxenstopp).
-- **iPhone/iPad:** In Boxenstopp → Amys Bereich → „Sachen ist jetzt eine
-  eigene App – öffnen“: Der Knopf öffnet Safari mit dem Link
-  (`…/sachen/#zugang=…&fuer=Amy&ki=…`) und legt ihn in die Zwischenablage.
+- **iPhone/iPad:** In Boxenstopp → Amys (oder Marielles) Bereich → „Sachen
+  ist jetzt eine eigene App – öffnen“: Der Knopf öffnet Safari mit dem Link
+  (`…/sachen/#zugang=…&fuer=Amy&ki=…`, beim Gast dazu `daten=` und `farbe=`)
+  und legt ihn in die Zwischenablage.
   In Safari Teilen → „Zum Home-Bildschirm“. Die App vom Home-Bildschirm hat
   einen eigenen Speicher: öffnen und **Einfügen** tippen – mit dem Namen im
   Link verbindet sie ohne Tippen. Safari sagt das nach dem Link selbst
   („Jetzt noch auf den Home-Bildschirm“, mit „Link kopieren“).
-- Ohne Link: die Karte „Mit eurer Liste verbinden“ nimmt den Link oder den
+- Ohne Link: die Karte „Mit deiner Liste verbinden“ nimmt den Link oder den
   Schlüssel (`github_pat_…`) und den Namen. Nimmt GitHub den Schlüssel nicht
-  mehr, steht sie wieder da („Der Schlüssel geht nicht mehr“). War auf dem
+  mehr, steht sie wieder da („Der Schlüssel geht nicht mehr“). Bei einem Gast
+  weiß sie dann noch, wo seine Liste liegt – ein neuer Schlüssel allein
+  reicht. War auf dem
   Gerät vorher eine eigene Liste (ein Gast) verbunden, vergisst „Verbinden“
   erst, was von ihr noch offen ist (`githubVergessen`, wie Boxenstopp) –
   sonst schickte Boxenstopp im selben Browser es in eure `liste.json`.
@@ -40,21 +48,33 @@ Worker). Ohne Reiter unten, in Amys Thema (`<html data-tab="amy">`).
 Der Zugang ist derselbe wie in Boxenstopp (`boxenstopp.zugang.v1`), der
 KI-Schlüssel auch (`boxenstopp.ki.v1`; ist einer für alle Handys freigegeben,
 holt die App ihn aus `ki.json`). Ist auf dem Gerät schon ein anderer
-Schlüssel, gilt der aus einem Link erst nach „Verbinden“. Ein Gast mit
-eigener Liste (Marielle) hat seine Sachen weiter in Boxenstopp – die App
-zeigt dann nur den Weg dorthin („Deine Sachen sind in Boxenstopp“, beim
-Link einer eigenen Liste „Der Link gehört zu Boxenstopp“) und fragt GitHub
-nichts.
+Schlüssel, gilt der aus einem Link erst nach „Verbinden“.
+
+**Ein Gast** (seit v23, Marielle): Mit dem Zugang einer eigenen Liste
+(`daten` = ihr Repo, etwa Finanzdienste/Boxenstopp-Marielle) arbeitet die App
+ganz in diesem Repo – `sachen.json` dort (`sachenOrt()` in `js/sachen.js`),
+die Fotos dort unter `sachen/`, `ki.json` von dort, der Umzug aus ihrer
+`liste.json`. Boxenstopp-Daten fragt sie dann nie. Kopf „Marielles Sachen“,
+darunter „für Marielle ♡“, Status „Gespeichert“ (nicht „Geteilt“ – die Liste
+gehört ihr). Die Farbe kommt aus dem Profil ihrer Liste (`profil.farbe`) oder
+dem Link (`farbe=lila`; klappt das Verbinden mit dem Link nicht, wieder
+Rosa) und gilt gleich beim Laden (`index.html` liest
+`boxenstopp.farbe.v1`): Lila setzt `data-farbe="lila"`, Symbol, Manifest und
+`theme-color` (`farbeAnwenden()` in `app.js`); jede andere Farbe bleibt Rosa.
+Bis v22 zeigte die App einem Gast nur den Weg zurück zu Boxenstopp („Deine
+Sachen sind in Boxenstopp“).
 
 ## Daten
 
-- **`sachen.json`** im privaten Repo Boxenstopp-Daten, neben `liste.json`:
+- **`sachen.json`** im privaten Repo der Liste, neben `liste.json` – für Amy
+  Boxenstopp-Daten, für einen Gast sein eigenes:
   `{ version, rev, inventar: { listen, dinge }, weg }` (`js/sachen.js`). `rev`
   zählt jedes Schreiben um 1 hoch, JSON mit 1 Leerzeichen Einrückung, `weg`
   merkt sich Gelöschtes, damit eine alte Fassung es nicht zurückbringt.
 - Abgeglichen wie `liste.json` (`js/speicher.js` `github()` mit `ART_SACHEN`):
   sofort sichtbar, ein Commit nach ~0,7 s, 409 → neu holen, alle 8 s
-  nachsehen. Commits: „Amy: Sachen, 2 Änderungen“ – nie, was es ist, ohne
+  nachsehen. Commits: „Amy: Sachen, 2 Änderungen“ (beim Gast „Marielle:
+  Sachen, …“) – nie, was es ist, ohne
   „· Bescheid“ und „· To Do“ (keine Push-Nachricht).
 - **Fotos** wie bisher unter `sachen/` im Daten-Repo („Amy: Foto für die
   Sachen“), auf dem Gerät im Vorrat `boxenstopp-sachen-v1` – den teilen sich
@@ -77,7 +97,8 @@ nichts.
   nach sachen.json“). Beides geht beliebig oft ohne Schaden.
 - Tobis Dashboard zeigt Amys Sachen aus `sachen.json` (dazu, was in
   `liste.json` noch nicht umgezogen ist), die Aktivität ihre Commits dort –
-  zusammen mit denen an `liste.json` als eine Liste.
+  zusammen mit denen an `liste.json` als eine Liste. Ebenso die eines Gasts
+  aus der `sachen.json` in seinem Repo (seit v23), mit seinem Schlüssel.
 
 ## Code
 
@@ -98,7 +119,10 @@ Kein eigener Code für die Sachen – die App lädt die Module von Boxenstopp
   Tests). Für die Tests: `__api`, `__takt` und `__umzugPause` im
   localStorage.
 - `sachen.css` – nur, was die App zusätzlich braucht (Seite, Karte, Fuß).
-- `sw.js`, `manifest.webmanifest`, `icon.svg` und die PNGs.
+- `sw.js`, `manifest.webmanifest`, `icon.svg` und die PNGs; für eine lila
+  Liste `manifest-lila.webmanifest`, `icon-lila.svg` und
+  `icon-lila-192.png`, `icon-lila-512.png`, `icon-lila-maskable-512.png`
+  (alle in `SHELL`).
 
 ## Service Worker
 
@@ -169,8 +193,9 @@ mit neuer kommt die neue ganz und die Seite lädt einmal neu), der erste
 Besuch unter Boxenstopps Worker von v79 (`git archive 382449e`, in einem
 flachen Checkout erst geholt) und unter dem heutigen mit einem Link, dessen
 Verbinden beim Neuladen noch unterwegs war. Im Browser außerdem: ein Umzug,
-der erst beim dritten Versuch klappt, der erste Start ohne Netz und
-„Verbinden“ nach einem Gast. Die Seite öffnet dort
+der erst beim dritten Versuch klappt, der erste Start ohne Netz,
+„Verbinden“ nach einem Gast und Marielle mit ihrer Liste (alles in ihrem
+Repo, Lila, ohne Netz). Die Seite öffnet dort
 `handy(browser, { adresse: SACHEN_URL })` aus `tests/hilfe.mjs` (wartet auf
 `html[data-bereit]`). Den Umzug von Boxenstopps Seite aus – ältere
 Fassungen, Fehlschlag, Gast, Sachen nur auf dem Gerät, Knopf und Hinweis in

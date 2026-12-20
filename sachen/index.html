@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#FFF1F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#231019" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Amys Sachen in eigenen Listen – Kleidung, Make-up, Schmuck und mehr, mit Foto, Strichcode und Notizen.">
+<meta name="description" content="Deine Sachen in eigenen Listen – Kleidung, Make-up, Schmuck und mehr, mit Foto, Strichcode und Notizen.">
 <meta name="apple-mobile-web-app-title" content="Sachen">
 <title>Sachen</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,29 +14,29 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="../css/styles.css">
 <link rel="stylesheet" href="sachen.css">
-<!-- Hell oder dunkel, wenn in Boxenstopp fest gewählt (Einstellungen → Darstellung, derselbe Speicher) – vor dem ersten Bild, sonst flackert es; die Leiste oben dann in derselben Farbe -->
-<script>try{var d=JSON.parse(localStorage.getItem('boxenstopp.design.v1'));if(d==='hell'||d==='dunkel'){document.documentElement.setAttribute('data-design',d);var f=d==='dunkel'?'#231019':'#FFF1F7';[].forEach.call(document.querySelectorAll('meta[name="theme-color"]'),function(m){m.content=f})}}catch(e){}</script>
+<!-- Vor dem ersten Bild, sonst flackert es: die Farbe der Liste (lila bei einem Gast wie Marielle, wie in Boxenstopp – boxenstopp.farbe.v1, derselbe Speicher; samt Symbol und Manifest, app.js farbeAnwenden zieht nach) und hell oder dunkel, wenn in Boxenstopp fest gewählt (Einstellungen → Darstellung); die Leiste oben in derselben Farbe -->
+<script>try{var h=document.documentElement,q=function(s){return document.querySelector(s)},l=JSON.parse(localStorage.getItem('boxenstopp.farbe.v1'))==='lila',hell=l?'#F7F0FF':'#FFF1F7',dunkel=l?'#1A1027':'#231019';if(l){h.setAttribute('data-farbe','lila');q('link[rel="icon"]').href='icon-lila.svg';q('link[rel="apple-touch-icon"]').href='icon-lila-192.png';q('link[rel="manifest"]').href='manifest-lila.webmanifest'}var d=JSON.parse(localStorage.getItem('boxenstopp.design.v1'));if(d==='hell'||d==='dunkel')h.setAttribute('data-design',d);[].forEach.call(document.querySelectorAll('meta[name="theme-color"]'),function(m){m.content=d==='dunkel'?dunkel:d==='hell'?hell:/dark/.test(m.media)?dunkel:hell})}catch(e){}</script>
 </head>
 <body>
 <div id="app" data-tab="amy">
   <header class="top">
     <div class="top-in s-top-in">
-      <div class="brand"><span class="brand-name">Sachen</span><span class="brand-tag" data-fuer="für Amy ♡">Amys Listen</span></div>
-      <button type="button" class="sync" id="sync" data-state="lokal" data-act="s-status" title="Mit eurer gemeinsamen Liste"><span class="dot" aria-hidden="true"></span><span id="sync-text">Nicht verbunden</span></button>
+      <div class="brand"><span class="brand-name">Sachen</span><span class="brand-tag" id="s-tag" data-fuer="♡">Listen</span></div>
+      <button type="button" class="sync" id="sync" data-state="lokal" data-act="s-status" title="Wo die Sachen liegen"><span class="dot" aria-hidden="true"></span><span id="sync-text">Nicht verbunden</span></button>
     </div>
   </header>
-  <!-- Mit Schlüssel auf diesem Gerät (derselbe wie in Boxenstopp) steht oben gleich „Geteilt“, bis der Abgleich etwas sagt (app.js) -->
-  <script>try{var z=JSON.parse(localStorage.getItem('boxenstopp.zugang.v1')||'null');if(z&&typeof z.token==='string'&&z.token){var s=document.getElementById('sync');s.setAttribute('data-state',z.daten?'lokal':'ok');document.getElementById('sync-text').textContent=z.daten?'In Boxenstopp':'Geteilt'}}catch(e){}</script>
+  <!-- Mit Schlüssel auf diesem Gerät (derselbe wie in Boxenstopp) steht oben gleich „Geteilt“ (eigene Liste: „Gespeichert“), bis der Abgleich etwas sagt (app.js) -->
+  <script>try{var z=JSON.parse(localStorage.getItem('boxenstopp.zugang.v1')||'null');if(z&&typeof z.token==='string'&&z.token){document.getElementById('sync').setAttribute('data-state','ok');document.getElementById('sync-text').textContent=z.daten?'Gespeichert':'Geteilt'}}catch(e){}</script>
 
   <main class="s-seite amy-pane" id="s-seite">
     <header class="amy-kopf" id="s-kopf">
-      <p class="amy-eyebrow">Amys Listen</p>
-      <h1 class="amy-titel" id="s-titel">Amys Sachen</h1>
+      <p class="amy-eyebrow">eigene Listen</p>
+      <h1 class="amy-titel" id="s-titel">Sachen</h1>
       <p class="amy-lead">Listen für alles, was du hast – mit Foto, Strichcode und Notizen.</p>
     </header>
     <div class="s-karte-platz" id="s-karte" hidden></div>
     <section class="s-inhalt" id="sachen" aria-labelledby="s-titel"><p class="loading">Sachen werden geladen…</p></section>
-    <footer class="s-fuss"><span>Sachen · Amys Listen</span><a href="../">Zu Boxenstopp</a></footer>
+    <footer class="s-fuss"><span id="s-fuss-text">Sachen</span><a href="../">Zu Boxenstopp</a></footer>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>

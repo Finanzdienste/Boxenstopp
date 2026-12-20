@@ -9,7 +9,8 @@
  *   - Im Browser: Tobis Gerät schickt Amy (eure Liste) und Marielle (ihre
  *     Liste) an boxenstopp_aktiv_melden; nicht noch einmal innerhalb einer
  *     Stunde; Amys Gerät und Marielles Gerät schicken nichts; kommt Marielles
- *     Verlauf nicht, fehlt ihre Liste (statt ihre Tage zu leeren); ohne Netz
+ *     Verlauf nicht, fehlt ihre Liste (statt ihre Tage zu leeren) – seit v111
+ *     auch, wenn nur der ihrer Sachen-App (sachen.json) nicht kommt; ohne Netz
  *     nichts gemerkt, mit „online“ geht es.
  */
 import { pruefer, handy, githubAttrappe, githubMehrere, starteBrowser, bis, SCHLUESSEL } from './hilfe.mjs';
@@ -106,6 +107,14 @@ ak = aktivAttrappe();
 t = await geraet('Tobi', { gaeste: gast, aktiv: ak, attrappe: v.beide });
 check(await bis(() => ak.zustand.anfragen.length > 0, 10000) && JSON.stringify(ak.zustand.anfragen[0].body.p_listen) === '["haupt"]'
   && !ak.zustand.anfragen[0].body.p_tage.some((x) => x.wer === 'Marielle'), 'Marielles Verlauf kam nicht: nur eure Liste');
+await t.ctx.close();
+// Seit v111 hat ihre Liste zwei Dateien: Kommt nur der Verlauf ihrer Sachen-App (sachen.json) nicht, ist sie genauso unvollständig
+v = mitVerlauf();
+const ohneIhreSachen = { route: (r) => (/\/repos\/Finanzdienste\/Boxenstopp-Marielle\/commits\?.*path=sachen\.json/.test(r.request().url()) ? r.abort('failed') : v.beide.route(r)) };
+ak = aktivAttrappe();
+t = await geraet('Tobi', { gaeste: gast, aktiv: ak, attrappe: ohneIhreSachen });
+check(await bis(() => ak.zustand.anfragen.length > 0, 10000) && JSON.stringify(ak.zustand.anfragen[0].body.p_listen) === '["haupt"]'
+  && !ak.zustand.anfragen[0].body.p_tage.some((x) => x.wer === 'Marielle'), `Nur der Verlauf ihrer Sachen-App kam nicht: auch dann nur eure Liste (${JSON.stringify(ak.zustand.anfragen[0]?.body?.p_listen)})`);
 await t.ctx.close();
 
 // Ohne Netz: nichts gemerkt; mit „online“ geht es

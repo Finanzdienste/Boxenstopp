@@ -56,7 +56,7 @@
  * ../js/ ein Import dazu, gehört er auch hierher.
  */
 
-const VERSION = 'v22';
+const VERSION = 'v23';
 const CACHE = `sachen-${VERSION}`;
 /** So lange wartet die App aufs Netz, dann nimmt sie den Vorrat (die Antwort kommt trotzdem noch hinein). */
 const GEDULD = 4000;
@@ -71,6 +71,11 @@ const SHELL = [
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
+  './manifest-lila.webmanifest',
+  './icon-lila.svg',
+  './icon-lila-192.png',
+  './icon-lila-512.png',
+  './icon-lila-maskable-512.png',
   '../css/styles.css',
   // Alles, was ./app.js lädt (auch über Ecken)
   '../js/amy-import.js',

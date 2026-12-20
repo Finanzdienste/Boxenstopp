@@ -2,12 +2,13 @@
  * Sachen in eigenen Listen (js/inventar.js, js/inventar-ki.js,
  * js/ansicht-inventar.js): in Node Bereinigen, Änderungen (auch von zwei
  * Geräten), Ordnen, Suchen, Strichcodes und die Anfrage an die KI; im Browser
- * Marielle mit ihrer eigenen Liste – eine Liste anlegen, Sachen mit Name,
- * Marke, Notiz und Tags, ein Foto ins Repo, den Strichcode lesen (das Handy
- * selbst und ohne Leser die KI), sortieren, suchen, „Hab ich das schon?“,
- * ihr zweites Gerät, Löschen mit Rückgängig (das Foto kommt danach weg),
- * eine ältere App-Fassung – und dass Amys Bereich der gemeinsamen Liste
- * keine Sachen mehr hat (seit v83 eine eigene App, test-sachen.mjs). Dazu das
+ * Marielle mit ihrer eigenen Liste – seit v111 in der Sachen-App (sachen/,
+ * ihre sachen.json in ihrem Repo, wie Amy): eine Liste anlegen, Sachen mit
+ * Name, Marke, Notiz und Tags, ein Foto ins Repo, den Strichcode lesen (das
+ * Handy selbst und ohne Leser die KI), sortieren, suchen, „Hab ich das
+ * schon?“, ihr zweites Gerät, Löschen mit Rückgängig (das Foto kommt danach
+ * weg), in ihre liste.json kommt nichts – und dass Amys Bereich der
+ * gemeinsamen Liste keine Sachen mehr hat (test-sachen.mjs, test-umzug.mjs). Dazu das
  * Nachschlagen (js/inventar-netz.js): Open Beauty Facts & Co. und Claudes
  * Suche gegen ein nachgebautes Netz, im Browser „Scannen“ in einer Liste
  * (gleich angelegt, mit dem Bild als Foto), „Hab ich das schon?“ mit Namen,
@@ -16,7 +17,7 @@
 import path from 'node:path';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { pruefer, starteBrowser, handy, bis, githubAttrappe, ROOT } from './hilfe.mjs';
+import { pruefer, starteBrowser, handy, bis, githubAttrappe, ROOT, SACHEN_URL } from './hilfe.mjs';
 import { leer, anwenden, bereinigen, beschreibung, opZusammen, bescheidNoetig } from '../js/liste.js';
 import {
   inventarBereinigen, opInvListe, opInvListeWeg, opDing, opDingWeg, eanOk, codeBereinigen, fotoPfad, FOTO_PFAD, listenVon, dingeIn,
@@ -224,7 +225,9 @@ const mar = githubAttrappe({ schluessel: M_KEY, repo: 'Boxenstopp-Marielle' });
 mar.zustand.datei = JSON.stringify({ ...leer(), rev: 1, profil: { person: 'Marielle', farbe: 'lila' }, leute: { marielle: 'Marielle' } });
 mar.zustand.version = 1;
 mar.zustand.sha = 'sha1';
-const dinge = () => Object.values(mar.liste()?.inventar?.dinge || {});
+// Ihre Sachen liegen seit v111 in sachen.json in ihrem Repo (die Sachen-App), nicht mehr in liste.json
+const sachenStand = () => mar.datei('sachen.json');
+const dinge = () => Object.values(sachenStand()?.inventar?.dinge || {});
 const ding = (name) => dinge().find((d) => d.name === name);
 const mitNummer = (c) => dinge().find((d) => d.code === c);
 const AKEY = 'sk-ant-api03-TESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTEST-TESTTEST';
@@ -334,7 +337,7 @@ const KAMERA = `(() => {
 async function geraet({ leser = false, schluessel = '', kamera = false } = {}) {
   // Chrome auf Android kann Strichcodes lesen – hier nachgebaut (mit __still: noch keiner im Bild); ohne ist es wie Safari auf dem iPhone
   const skript = [leser ? 'window.BarcodeDetector = class { static async getSupportedFormats() { return ["ean_13", "ean_8", "qr_code"]; } async detect() { return window.__still ? [] : [{ rawValue: window.__code || "4006381333931", format: "ean_13" }]; } };' : '', kamera ? KAMERA : ''].filter(Boolean).join('\n') || null;
-  const h = await handy(browser, { attrappe: mar, skript, datenbank: { route: dbRoute } });
+  const h = await handy(browser, { attrappe: mar, skript, datenbank: { route: dbRoute }, adresse: SACHEN_URL });
   await h.ctx.route('https://generativelanguage.googleapis.com/**', kiRoute);
   const p = h.page;
   await p.evaluate(([k, g]) => {
@@ -343,10 +346,8 @@ async function geraet({ leser = false, schluessel = '', kamera = false } = {}) {
     if (g) localStorage.setItem('boxenstopp.ki.v1', JSON.stringify({ schluessel: g, stand: new Date().toISOString() }));
   }, [M_KEY, schluessel]);
   await p.reload();
-  await p.waitForFunction(() => document.querySelectorAll('#grid .box').length > 0);
+  await p.waitForFunction(() => document.documentElement.dataset.bereit === '1');
   await bis(async () => (await p.locator('#sync-text').innerText()) === 'Gespeichert');
-  await p.click('.tab[data-tab="amy"]');
-  await p.click('[data-amy-teil="sachen"]');
   return h;
 }
 
@@ -359,11 +360,11 @@ async function scanne(p, zweck) {
 
 const m1 = await geraet({ leser: true });
 const m = m1.page;
-check(await bis(() => m.locator('#inv .inv-leer').isVisible()) && (await m.locator('#amy-titel').innerText()) === 'Marielles Bereich' && (await m.locator('.amy-lead').innerText()).includes('Kleidung, Make-up'), 'Marielles Bereich → Sachen: noch leer, mit Vorschlägen zum Anfangen');
+check(await bis(() => m.locator('#inv .inv-leer').isVisible()) && (await m.locator('#s-titel').innerText()) === 'Marielles Sachen' && (await m.locator('.amy-lead').innerText()).includes('Kleidung, Make-up'), 'Marielles Sachen (die Sachen-App): noch leer, mit Vorschlägen zum Anfangen');
 check((await m.locator('.inv-fein').innerText()).includes('deinem Daten-Repo') && (await m.locator('.inv-fein').innerText()).includes('dein Handy selbst'), 'Der Hinweis: Fotos in ihrem Repo, den Strichcode liest das Handy');
 check((await m.locator('.inv-fein').innerText()).includes('Open Beauty Facts') && !(await m.locator('.inv-fein').innerText()).includes('Claude'), 'und zur Nummer schlägt die App in Open Beauty Facts & Co. nach – ohne Schlüssel von Anthropic ohne Claude');
 await m.click('[data-inv-vorschlag="Kleidung"]');
-check(await bis(() => Object.values(mar.liste()?.inventar?.listen || {}).some((l) => l.name === 'Kleidung' && l.bild === 'womans-clothes')) && (await m.locator('#inv-titel').innerText()) === 'Kleidung', 'Antippen legt „Kleidung“ an (mit Bildchen) und öffnet sie');
+check(await bis(() => Object.values(sachenStand()?.inventar?.listen || {}).some((l) => l.name === 'Kleidung' && l.bild === 'womans-clothes')) && (await m.locator('#inv-titel').innerText()) === 'Kleidung', 'Antippen legt „Kleidung“ an (mit Bildchen) und öffnet sie');
 
 // Eine Sache: Name, Marke, Notiz, Tag – gespeichert beim Tippen
 await m.click('[data-act="inv-ding-neu"]');
@@ -392,10 +393,10 @@ const pfad = () => ding('Lederjacke')?.foto?.pfad || '';
 check(await bis(() => FOTO_PFAD.test(pfad()) && !!mar.zustand.roh[pfad()], 8000), 'Foto: als eigene Datei ins Repo (sachen/sd-…jpg), in der Sache Pfad und sha');
 check(mar.zustand.roh[pfad()].subarray(0, 3).toString('hex') === 'ffd8ff' && ding('Lederjacke').foto.sha.startsWith('w') && mar.zustand.nachrichten.includes('Marielle: Foto für die Sachen'), 'ein JPEG, verkleinert; der Commit sagt nur „Foto für die Sachen“');
 check(await bis(async () => (await m.locator('#inv-foto-teil img.inv-foto-img').getAttribute('src'))?.startsWith('blob:')), 'und gleich zu sehen');
-check(!JSON.stringify(mar.liste()).includes('base64') && JSON.stringify(mar.liste()).length < 5000, 'liste.json bleibt klein – kein Bild darin');
-// Hineinzoomen geht auch in Boxenstopp (bildzoom.js, ganz durchgespielt in test-sachen.mjs)
+check(!JSON.stringify(sachenStand()).includes('base64') && JSON.stringify(sachenStand()).length < 5000, 'sachen.json bleibt klein – kein Bild darin');
+// Hineinzoomen (bildzoom.js, ganz durchgespielt in test-sachen.mjs)
 await m.click('[data-act="inv-zoom"]');
-check(await bis(() => m.evaluate(() => /^blob:/.test(document.querySelector('#zoom-dlg[open] .zoom-bild')?.src || ''))), 'Foto antippen: groß zum Zoomen – auch in einer Gästeliste');
+check(await bis(() => m.evaluate(() => /^blob:/.test(document.querySelector('#zoom-dlg[open] .zoom-bild')?.src || ''))), 'Foto antippen: groß zum Zoomen – auch bei einem Gast');
 await m.mouse.dblclick(195, 420);
 check(await bis(async () => (await m.evaluate(() => document.querySelector('#zoom-dlg').dataset.zoom)) === '2.5'), 'doppelt tippen zoomt hinein');
 await m.click('#zoom-dlg .zoom-zu');
@@ -463,7 +464,7 @@ check(await bis(async () => (await m.locator('#inv-liste-form').count()) === 0),
 await m.click('[data-act="inv-liste-neu"]');
 await m.fill('#inv-liste-name', 'Schmuck');
 await m.click('#inv-liste-form button[type="submit"]');
-check(await bis(async () => (await m.locator('#inv-titel').count()) === 1 && (await m.locator('#inv-titel').innerText()) === 'Schmuck') && await bis(() => Object.values(mar.liste().inventar.listen).some((l) => l.name === 'Schmuck')), 'Neue Liste über das Formular: „Anlegen“ legt „Schmuck“ an und öffnet sie');
+check(await bis(async () => (await m.locator('#inv-titel').count()) === 1 && (await m.locator('#inv-titel').innerText()) === 'Schmuck') && await bis(() => Object.values(sachenStand().inventar.listen).some((l) => l.name === 'Schmuck')), 'Neue Liste über das Formular: „Anlegen“ legt „Schmuck“ an und öffnet sie');
 await m.click('[data-act="inv-zu"]');
 await m.evaluate(() => { window.__code = '73513537'; });
 await scanne(m, 'finden');
@@ -473,7 +474,7 @@ check((await m.locator('#inv-scan').innerText()).includes('noch nicht in deinen 
 await m.click('[data-act="inv-scan-knopf"]');
 check(await bis(() => dinge().some((d) => d.code === '73513537' && !d.liste)) && (await m.inputValue('#inv-code')) === '73513537', 'Eintragen: eine neue Sache mit dem Code, noch ohne Liste');
 check(await bis(async () => (await m.locator('#toast').innerText()).includes('Zu 73513537 nichts gefunden')) && db.anfragen.length === 1 && db.anfragen[0].art === 'beauty', 'Die Datenbanken kennen die Nummer nicht: einmal gefragt, „nichts gefunden“ (ohne Schlüssel sucht niemand im Internet)');
-const kleidungId = Object.values(mar.liste().inventar.listen)[0].id;
+const kleidungId = Object.values(sachenStand().inventar.listen)[0].id;
 await m.fill('#inv-name', 'Gürtel');
 await m.selectOption('#inv-liste', kleidungId);
 check(await bis(() => ding('Gürtel')?.liste === kleidungId && ding('Gürtel')?.reihe === 3), 'Die Liste wählen: der Gürtel kommt in „Kleidung“, ans Ende');
@@ -484,8 +485,8 @@ check(await bis(async () => (await m.locator('#inv-titel').innerText()) === 'Kle
 db.produkte[LIPPEN] = { art: 'beauty', name: 'lippenstift testrot', marke: 'testmarke,testkonzern', bild: true, mehr: { quantity: '4 g', labels_tags: ['en:vegan'], categories_tags: ['en:make-up', 'en:lipsticks'], periods_after_opening_tags: ['en:24-months'], ingredients_text: 'Ricinus Communis Seed Oil, Cera Alba' } };
 await m.click('[data-act="inv-zu"]');
 await m.click('[data-inv-vorschlag="Make-up"]');
-check(await bis(async () => (await m.locator('#inv-titel').innerText()) === 'Make-up') && await bis(() => Object.values(mar.liste().inventar.listen).some((l) => l.name === 'Make-up')), 'eine zweite Liste: Make-up');
-const makeupId = Object.values(mar.liste().inventar.listen).find((l) => l.name === 'Make-up').id;
+check(await bis(async () => (await m.locator('#inv-titel').innerText()) === 'Make-up') && await bis(() => Object.values(sachenStand().inventar.listen).some((l) => l.name === 'Make-up')), 'eine zweite Liste: Make-up');
+const makeupId = Object.values(sachenStand().inventar.listen).find((l) => l.name === 'Make-up').id;
 check((await m.locator('.inv-leer').innerText()).includes('„Scannen“ liest den Strichcode'), 'die leere Liste sagt, was „Scannen“ tut');
 await m.evaluate((c) => { window.__code = c; }, LIPPEN);
 const vorLippen = db.anfragen.length;
@@ -665,15 +666,8 @@ const altesFoto = pfad();
 await m.click('[data-act="inv-ding-weg"]');
 check(await bis(() => mar.zustand.geloescht.includes(altesFoto), 16000) && !mar.zustand.roh[altesFoto], 'Nach der Zeit für „Rückgängig“: das Foto ist aus dem Repo gelöscht');
 
-// Eine ältere App-Fassung schreibt die Liste ohne „inventar“: es kommt wieder dazu
-const alt = mar.liste();
-const zahl = Object.keys(alt.inventar.dinge).length;
-delete alt.inventar;
-alt.rev += 1;
-mar.zustand.datei = JSON.stringify(alt);
-mar.zustand.version++;
-mar.zustand.sha = `sha${mar.zustand.version}`;
-check(zahl > 3 && await bis(() => Object.keys(mar.liste()?.inventar?.dinge || {}).length === zahl, 10000), 'Lässt eine ältere Fassung die Sachen weg, schreibt Marielles Handy sie wieder dazu');
+// In ihre liste.json kommt nichts davon – die Sachen-App schreibt nur sachen.json (liste.json liest sie nur für den Umzug)
+check(Object.keys(sachenStand()?.inventar?.dinge || {}).length > 3 && !Object.keys(mar.liste()?.inventar?.dinge || {}).length && mar.zustand.puts === 0, 'ihre liste.json bekommt keine Sachen – die Sachen-App schreibt sie nicht');
 check(m1.fehler.length === 0 && m2h.fehler.length === 0 && m3h.fehler.length === 0 && m4h.fehler.length === 0 && m5h.fehler.length === 0, `Keine Fehler im Browser (${[...m1.fehler, ...m2h.fehler, ...m3h.fehler, ...m4h.fehler, ...m5h.fehler].join(' | ')})`);
 await m1.ctx.close();
 await m2h.ctx.close();

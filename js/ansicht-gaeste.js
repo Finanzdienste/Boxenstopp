@@ -43,7 +43,7 @@ import { bildPfad } from './bilder.js';
 import { FOTO_PFAD } from './inventar.js';
 import { tagFarbe } from './amy.js';
 import { sachenFotosEinsetzen } from './ansicht-inventar.js';
-import { SACHEN_ORT, sachenBereinigen, umzugZusammen, leerSachen } from './sachen.js';
+import { SACHEN_ORT, sachenOrt, sachenBereinigen, umzugZusammen, leerSachen } from './sachen.js';
 
 const GAESTE = 'boxenstopp.gaeste.v1';
 const VERLAUF = 'boxenstopp.verlauf.v1'; // { <id>: [{ sha, at, nachricht }] } – id einer Liste oder eines Teils ('haupt:sachen')
@@ -362,10 +362,11 @@ const fassungen = new Map(); // `${liste}|${ref}` → Promise<Stand | null>, sol
 
 /**
  * Die Listen, die dieses Gerät kennt: eure (mit eurem Schlüssel) und die der
- * Gäste. Dazu ein Teil eurer Liste: Amys Sachen in sachen.json (dasselbe
- * Repo, derselbe Schlüssel) – mit eigenem Verlauf (eigenes „bis“) und eigenen
- * Ständen für die Einzelheiten, aber für Personen, Sitzungen und Automatik
- * eure Liste (teilVon, auswerten) – sonst stünde Amy zweimal da.
+ * Gäste. Dazu je Liste ein Teil: die Sachen in sachen.json (dasselbe Repo,
+ * derselbe Schlüssel – Amys seit v83, die eines Gasts seit v111) – mit eigenem
+ * Verlauf (eigenes „bis“) und eigenen Ständen für die Einzelheiten, aber für
+ * Personen, Sitzungen und Automatik die Liste (teilVon, auswerten) – sonst
+ * stünde Amy oder der Gast zweimal da.
  */
 function listen() {
   if (!app.zugang) return [];
@@ -373,7 +374,11 @@ function listen() {
   return [
     { id: 'haupt', name: 'Eure Liste', farbe: '', token, ort: DATEN },
     { id: 'haupt:sachen', teilVon: 'haupt', name: 'Amys Sachen', farbe: '', token, ort: SACHEN_ORT },
-    ...ladeGaeste().map((g) => ({ id: g.daten, name: g.name, farbe: g.farbe, token: g.token, ort: ortVon({ daten: g.daten }) })),
+    // Ein Gast hat seine Sachen seit v111 ebenso in sachen.json – in seinem Repo, mit seinem Schlüssel
+    ...ladeGaeste().flatMap((g) => [
+      { id: g.daten, name: g.name, farbe: g.farbe, token: g.token, ort: ortVon({ daten: g.daten }) },
+      { id: `${g.daten}:sachen`, teilVon: g.daten, name: `${wessen(g.name)} Sachen`, farbe: g.farbe, token: g.token, ort: sachenOrt(ortVon({ daten: g.daten })) },
+    ]),
   ];
 }
 
@@ -549,7 +554,10 @@ export async function aktivitaetFuerUebersicht(tageZahl = 31) {
   const verlauf = gemerkterVerlauf();
   const eintraege = (l) => alle.filter((x) => x.id === l.id || x.teilVon === l.id).flatMap((x) => reiheVon(verlauf, x.id));
   const z = zusammenfassen(ls.map((l) => ({ id: l.id, name: l.name, farbe: l.farbe, gast: l.id === 'haupt' ? '' : l.name, eintraege: eintraege(l) })), { tage: tageZahl });
-  return { ls, z, fehler: { ...fehlerJe } };
+  // Kam der Verlauf einer zweiten Datei (sachen.json) nicht, ist auch die Liste nicht vollständig
+  const fehler = { ...fehlerJe };
+  for (const x of alle) if (x.teilVon && fehlerJe[x.id] && !fehler[x.teilVon]) fehler[x.teilVon] = fehlerJe[x.id];
+  return { ls, z, fehler };
 }
 
 function ueberblickOeffnen() {
@@ -711,7 +719,14 @@ const fotoLaeuft = new Set();
 const ganz = new Set(); // was ganz zu sehen ist: `${reiter}|${teil}`
 const FEHLER_TEXT = { falsch: 'Der Schlüssel geht nicht mehr (abgelaufen oder gelöscht).', kaputt: 'Die Liste lässt sich gerade nicht lesen.' };
 
-/** liste.json des Gasts, wie sie jetzt ist. */
+/*
+ * liste.json des Gasts, wie sie jetzt ist – und seit v111 seine Sachen aus
+ * sachen.json daneben (die Sachen-App), dazu, was in liste.json noch nicht
+ * umgezogen ist (umzugZusammen). Erst liste.json, dann sachen.json: Zieht
+ * gerade etwas um (erst nach sachen.json, dann aus liste.json heraus), steht es
+ * so in einer der beiden. Eine veraltete Kopie von sachen.json (kleineres rev)
+ * ersetzt die schon geholte nicht.
+ */
 async function inhaltHolen(g) {
   const alt = inhalte.get(g.daten);
   if (alt?.laedt) return;
@@ -719,8 +734,20 @@ async function inhaltHolen(g) {
   inhalte.set(g.daten, { ...alt, laedt: true, fehler: '' });
   let neu;
   try {
-    const roh = await fassungLesen(g.token, ortVon({ daten: g.daten }), '', { api: api() });
-    neu = { stand: bereinigen(roh), at: new Date(), laedt: false, fehler: '' };
+    const ort = ortVon({ daten: g.daten });
+    // Erst liste.json, dann sachen.json: Der Umzug schreibt in umgekehrter Reihenfolge – so fehlt nichts, was gerade umzieht
+    const roh = await fassungLesen(g.token, ort, '', { api: api() });
+    // Seit v111 die Sachen aus ihrer Sachen-App – klappt das nicht, steht der Rest trotzdem
+    let sachen = alt?.sachen || null;
+    let fehler = '';
+    try {
+      const rohSachen = await fassungLesen(g.token, sachenOrt(ort), '', { api: api() });
+      const frisch = rohSachen === null ? leerSachen() : sachenBereinigen(rohSachen);
+      if (!sachen || frisch.rev >= sachen.rev) sachen = frisch;
+    } catch (e) {
+      fehler = `Die Sachen aus ihrer Sachen-App: ${SACHEN_FEHLER[e?.message] || 'Gerade keine Verbindung zu GitHub.'}`;
+    }
+    neu = { stand: bereinigen(roh), sachen, at: new Date(), laedt: false, fehler };
   } catch (e) {
     neu = { ...alt, laedt: false, fehler: FEHLER_TEXT[e?.message] || 'Gerade keine Verbindung zu GitHub.' };
   }
@@ -939,8 +966,12 @@ function personHTML(r) {
   if (r.gast) {
     const x = inhalte.get(r.gast.daten);
     if (!x?.stand) inhalt = x?.fehler ? `<p class="zugang-fehler">${esc(x.fehler)}</p>` : '<p class="loading">Holt, was in der Liste steht …</p>';
-    else inhalt = `${x.fehler ? `<p class="zugang-fehler">${esc(x.fehler)}</p>` : ''}${teileHTML(r, inhaltVon(x.stand, { hilfe: hilfe() }), ['sachen', 'einkauf', 'plan', 'rezepte', 'notizen'])}`;
-    fuss = `<p class="fine">So steht es gerade in ${esc(wessen(r.name))} Liste – nur zum Ansehen. Nicht dabei: was jemand verträgt und was jemand der KI geschrieben hat.${x?.at ? ` Stand ${esc(uhr(x.at.toISOString()))}.` : ''} <button type="button" class="linkbtn" data-act="ub-neu"${x?.laedt || laedt ? ' disabled' : ''}>${x?.laedt || laedt ? 'Holt …' : 'Neu holen'}</button></p>`;
+    else {
+      // Die Sachen aus sachen.json, dazu, was in liste.json noch nicht umgezogen ist
+      const inventar = umzugZusammen(x.sachen || leerSachen(), x.stand.inventar).stand.inventar;
+      inhalt = `${x.fehler ? `<p class="zugang-fehler">${esc(x.fehler)}</p>` : ''}${teileHTML(r, inhaltVon({ ...x.stand, inventar }, { hilfe: hilfe() }), ['sachen', 'einkauf', 'plan', 'rezepte', 'notizen'])}`;
+    }
+    fuss = `<p class="fine">So steht es gerade in ${esc(wessen(r.name))} Liste, die Sachen aus ihrer Sachen-App – nur zum Ansehen. Nicht dabei: was jemand verträgt und was jemand der KI geschrieben hat.${x?.at ? ` Stand ${esc(uhr(x.at.toISOString()))}.` : ''} <button type="button" class="linkbtn" data-act="ub-neu"${x?.laedt || laedt ? ' disabled' : ''}>${x?.laedt || laedt ? 'Holt …' : 'Neu holen'}</button></p>`;
   } else {
     // Notizen, Rezepte, Vorschläge aus eurer Liste (wie in der App), die Sachen aus sachen.json
     const s = amySachen;

@@ -9,11 +9,12 @@ Listen für Gäste“).
 (in Chrome öffnen, dann Menü ⋮ → „App installieren“; auf dem iPhone in
 Safari: Teilen → „Zum Home-Bildschirm“).
 
-**Amys Sachen** sind seit v83 eine eigene App mit eigenem Symbol:
+**Sachen** ist eine eigene App mit eigenem Symbol – seit v83 für Amy (in
+Rosa), seit v111 auch für Marielle (in Lila, mit ihrer eigenen Liste):
 <https://finanzdienste.github.io/Boxenstopp/sachen/> – auf Android in Chrome
 öffnen, dann Menü ⋮ → „App installieren“ oder „Zum Startbildschirm
 hinzufügen“ (Chrome teilt den Speicher mit Boxenstopp, sie ist gleich
-verbunden); auf dem iPhone in Boxenstopp den Knopf in Amys Bereich tippen
+verbunden); auf dem iPhone in Boxenstopp den Knopf im eigenen Bereich tippen
 (er öffnet Safari und kopiert den Link), in Safari Teilen → „Zum
 Home-Bildschirm“, dann in der App vom Home-Bildschirm „Einfügen“. Siehe
 „Amys Bereich“ → **Sachen** und `sachen/README.md`.
@@ -24,7 +25,7 @@ Sechs Reiter (welche davon unten stehen und in welcher Reihenfolge, wählt jedes
 | --- | --- |
 | **Rezepte** | 50 Rezepte als Boxen mit Kreppband und ehrlicher Gesamtzeit – auf das **Ziel pro Box** der Liste gerechnet (siehe unten), dazu **neue Rezepte nach Wunsch** im gemeinsamen Katalog („Kürbissuppe“ – die KI schreibt es, jede Liste bekommt es auf ihr Ziel und ihre Boxen gerechnet, siehe unten), daneben die **Speisekammer** (was zu Hause ist – füllt sich beim Einkaufen, leert sich beim Kochen, die KI kocht daraus, siehe unten), **Zwei auf einmal** (zwei Rezepte zusammen kochen – welche gut zusammen gehen, ein gemeinsamer Plan, siehe unten) und die **Speisekarte** (welches Gericht im Restaurant passt) – Suchfeld (Name, Zutat, Gericht), Filter (Hähnchen, Rind, Pute, Reis, Nudeln, Kartoffel & Co., Bulgur & Co., unter 1½ Std., auf der Liste), dazu **Preis** („Bis 2 €“ pro Box, mit der Zahl der Rezepte) und **Sortieren** (Empfohlen, Günstigste, Schnellste) – beides lässt sich mit jedem Filter kombinieren und bleibt auf dem Handy gemerkt. Im Rezept: Nährwerte pro Box gegen das Ziel, Zutaten mit Packungsgrößen und was davon übrig bleibt (siehe unten), **Zubereitung als Mise en place** (siehe unten), **Kochmodus** fürs iPad (ein Schritt groß, Bildschirm bleibt an – mit der **Waage** zählt er mit, siehe unten), „Bildschirm anlassen“, Portionsrechner (Topf leer/voll → Gramm pro Box), Aufbewahren, Tipps, die ganze Nährwertrechnung. **Daumen** hoch, zur Seite oder runter: einer pro Gericht für euch beide, mit Namen, wer zuletzt gedrückt hat; steht auch auf der Box, Filter „Daumen hoch“ |
 | **Einkaufsliste** | **Urlaub** (v98, Tobi in Breslau): unten „Urlaub: neue, leere Liste“ legt die Liste und die Speisekammer von zu Hause beiseite (`urlaub` in liste.json, `opUrlaub`) – im Urlaub eine leere Liste und eine leere Speisekammer (andere Küche), oben ein Streifen; „Zurück nach Hause“ fragt einmal und holt beides zurück, was im Urlaub noch offen ist, kommt dazu, Abgehaktes und die Urlaubs-Speisekammer fallen weg. Eine ältere App-Fassung, die den Urlaub nicht kennt, kann ihn nicht verlieren (speicher.js `listeNachtrag`). Den Bereich **Amazon** (v97) gibt es seit v103 nicht mehr (Amy hat kein Prime mehr); alte Zeilen mit Abteilung `amazon` stehen unter Sonstiges. In Einkaufsreihenfolge: **Frisches** → **Tierisches** (erst Fleisch, dann Milchprodukte) → **Trockenes** (auch Konserven und TK) → **Gewürze** → **Extras** (Haushalt wie Backpapier oder Döschen, nur wenn nötig). Gleiche Zutaten aus mehreren Rezepten stehen in einer Zeile und werden addiert (Reis 280 g + 240 g = 520 g), mit Herkunft und Packungshinweis. Abhaken, eigene Einträge, löschen mit Rückgängig, Erledigtes weg, Frühstück für 7 Tage. **Eine Zeile antippen:** **Mehr davon** (Amy will zu den 250 g Sahne fürs Rezept noch 500 g für sich – steht als „Amy dazu 500 g“ in der Zeile, wird addiert und bleibt, wenn das Rezept von der Liste kommt; bei eigenen Einträgen einfach die Menge), in eine andere Abteilung verschieben („Nuggets“ gehört zu Fleisch) oder mit einer anderen Zeile zusammenlegen („leckere Dino nuggies“ ist dasselbe wie „Dino nuggets“), bei eigenen Einträgen **„Gemeint ist …“** („chicki nuggies“ sind Chicken Nuggets) – alles gemerkt, für beide und fürs nächste Mal; zwei Zeilen, die dasselbe sein könnten, schlägt die App über der Liste selbst vor (siehe unten). Im Laden: **„Bei Aldi nicht bekommen“** (bleibt für den nächsten Einkauf), **was es gekostet hat** (dann rechnen die Kosten mit euren Preisen) und ein **Preisalarm**. **„Ich kaufe bei Aldi“** über der Liste: Dann merkt sich das Handy, in welcher Reihenfolge abgehakt wird, und beim nächsten Einkauf dort steht die Liste nach Abteilungen in der Reihenfolge eures Wegs durch den Markt (siehe unten). **Liste kopieren** gibt alles Offene als Text aus, Bereich für Bereich („Frisches:“, „300 g Zwiebeln (≈ 3 Stück)“ …) – zum Einfügen in eine andere Einkaufsliste. Unten **„Bleibt übrig“**: was von den Packungen übrig bleibt und welche Rezepte es aufbrauchen (siehe Was übrig bleibt) |
-| **Amys Bereich** | Oben ein Schalter **Rezepte · Notizen · Verträglich · Vorschläge**, darunter der Knopf **„Sachen ist jetzt eine eigene App – öffnen“** (seit v83; in einer eigenen Liste „Marielles Bereich“, in ihrer Farbe: **Rezepte · Notizen · Verträglich · Sachen**, ohne Vorschläge und ohne den Knopf), rosa und verspielt. **Rezepte:** Amys eigene, mit ihren Tags zum Filtern und Sortieren; **Im Internet suchen** – sag, worauf du Lust hast, Claude findet bis zu drei passende Rezepte und füllt den Editor; **Rezept übernehmen** aus einem Foto, einem Link oder Text; ihre Zutaten kommen auf dieselbe gemeinsame Liste. **Notizen:** Blätter wie bei OneNote – je Thema eins, mit Farbe und Tags, für Ideen, die bleiben; der Essensplan zeigt sie beim Planen als Inspiration. **Verträglich:** was Amy verträgt, nur wenig oder gar nicht – die App sagt es an Rezepten, Zutaten und im Essensplan. **Sachen** (Amys in der eigenen App, siehe oben; in einer Gästeliste hier im Bereich): eigene Listen für Kleidung, Make-up und was sie will – je Sache Foto, Name, Marke, Tags, Notiz und Strichcode, sortieren und suchen; **Scannen** schlägt die Sache nach (Open Beauty Facts & Co., sonst Claude) und legt sie gleich an, mit Bild; „Hab ich das schon?“ per Scan (siehe unten). **Vorschläge:** was Tobi besser machen soll; er hakt ab und antwortet (siehe unten) |
+| **Amys Bereich** | Oben ein Schalter **Rezepte · Notizen · Verträglich · Vorschläge**, darunter der Knopf **„Sachen ist jetzt eine eigene App – öffnen“** (seit v83; in einer eigenen Liste „Marielles Bereich“, in ihrer Farbe: **Rezepte · Notizen · Verträglich**, ohne Vorschläge, mit demselben Knopf – seit v111), rosa und verspielt. **Rezepte:** Amys eigene, mit ihren Tags zum Filtern und Sortieren; **Im Internet suchen** – sag, worauf du Lust hast, Claude findet bis zu drei passende Rezepte und füllt den Editor; **Rezept übernehmen** aus einem Foto, einem Link oder Text; ihre Zutaten kommen auf dieselbe gemeinsame Liste. **Notizen:** Blätter wie bei OneNote – je Thema eins, mit Farbe und Tags, für Ideen, die bleiben; der Essensplan zeigt sie beim Planen als Inspiration. **Verträglich:** was Amy verträgt, nur wenig oder gar nicht – die App sagt es an Rezepten, Zutaten und im Essensplan. **Sachen** (in der eigenen App, siehe oben – Amys seit v83, die eines Gasts seit v111): eigene Listen für Kleidung, Make-up und was sie will – je Sache Foto, Name, Marke, Tags, Notiz und Strichcode, sortieren und suchen; **Scannen** schlägt die Sache nach (Open Beauty Facts & Co., sonst Claude) und legt sie gleich an, mit Bild; „Hab ich das schon?“ per Scan (siehe unten). **Vorschläge:** was Tobi besser machen soll; er hakt ab und antwortet (siehe unten) |
 | **Essensplan** | Die nächsten Tage und Wochen: je Tag Mittag und Abend, wer isst mit, dazu **Kochtage** („Chili kochen, 8 Boxen“) mit **Boxen verteilen** auf die Tage danach – und mit einem Tipp **die Woche auf die Einkaufsliste** (siehe unten) |
 | **Angebote** | Die Angebote dieser und der nächsten Woche, die Empfehlung, wo es sich lohnt, welche Rezepte davon profitieren, **Preisalarm** (die Glocke am Angebot) und **Preisverlauf** („Tiefstpreis seit 8 Wochen“) (siehe unten) |
 | **Haushalt** | Der **Putzplan**: je Raum oder Putztag eine Liste zum Abhaken, an festen Wochentagen (jede, jede 2./3./4. Woche) oder ohne festen Tag, für euch beide oder einen; oben, was heute dran ist („Heute ist Küche dran“), was noch offen ist und was demnächst kommt. Ein Putztag geht im **eigenen Fenster** auf: oben, was man an Material braucht (fehlt etwas: auf die Einkaufsliste), darunter die Aufgaben – einzelne auch nur **jedes 2. Mal** (die Armaturen); Aufgaben und Material selbst dazu, weg, umstellen. Auf Wunsch eine Push-Nachricht morgens, mittags oder abends und alles auch in **Microsoft To Do**. Dazu die **Haushaltssachen**: was ihr so braucht, nach Bereichen, mit Vorschlägen – antippen setzt es auf die Einkaufsliste (siehe unten) |
@@ -495,8 +496,9 @@ Der Reiter „Amys Bereich“ (am Rechner über die Kachel bei den Rezepten,
 direkt mit `#amy` in der Adresse) hat oben einen Schalter: **Rezepte ·
 Notizen · Verträglich · Vorschläge** (mit Zahlen; was zuletzt offen war,
 merkt sich das Gerät). In der eigenen Liste eines Gasts („Marielles
-Bereich“) heißt er **Rezepte · Notizen · Verträglich · Sachen** – ohne
-Vorschläge, aber mit den Sachen.
+Bereich“) heißt er **Rezepte · Notizen · Verträglich** – ohne Vorschläge;
+die Sachen hat der Gast seit v111 wie Amy in der Sachen-App (bis v110 hieß
+der Schalter dort **Rezepte · Notizen · Verträglich · Sachen**).
 
 **Sachen als eigene App** (v83): Amy wollte ihre Sachen als eigene App
 haben, nicht als Teil von Boxenstopp. **Vorher** (bis v82) standen sie im
@@ -513,6 +515,23 @@ mehr; ein gemerkter Teil „Sachen“ öffnet die Rezepte
 Teil **Sachen** unten beschreibt es; der Code dafür ist derselbe
 (`js/ansicht-inventar.js` und Co. laufen in beiden Apps).
 
+**Auch für Marielle** (v111): Tobi: „ich will auch ne Sachen und Listen app
+für marielle. Kann man ja 1:1 wie bei amy machen“. **Vorher** (v83–v110)
+blieben die Sachen eines Gasts als Teil **Sachen** in seinem Bereich in
+Boxenstopp und in seiner `liste.json`. **Jetzt** ist es dieselbe App unter
+`sachen/`, die sich nach dem Zugang richtet: Mit dem Zugang eines Gasts
+(`daten` = sein Repo) liest und schreibt sie `sachen.json` in **seinem** Repo
+(`sachenOrt()` in `js/sachen.js`), nimmt den KI-Schlüssel aus seinem
+`ki.json`, heißt „Marielles Sachen“ („für Marielle ♡“, Status „Gespeichert“
+statt „Geteilt“) und trägt die Farbe seiner Liste – in Lila mit eigenem
+Symbol und Manifest (`sachen/manifest-lila.webmanifest`, `sachen/icon-lila*`;
+dieselbe Kennung `/Boxenstopp/sachen/` – es ist eine App, die auf jedem Handy
+eine Liste kennt). Seine Sachen ziehen aus seiner `liste.json` dorthin um wie
+Amys (siehe Der Umzug der Sachen); in seinem Bereich in Boxenstopp steht wie
+bei Amy nur noch der Knopf, und er bekommt einmal den Hinweis.
+Boxenstopp-Daten berührt das nicht: Kein Gerät eines Gasts schreibt dort
+etwas, und Tobis Dashboard liest seine Sachen aus seiner `sachen.json`.
+
 - **Der Knopf** (`js/ansicht-sachen-app.js`): unter dem Schalter
   „Sachen ist jetzt eine eigene App – öffnen“ (`data-act="sachen-app"`) mit
   dem Tipp für den Home-Bildschirm darunter – auf Android „Im Browser:
@@ -524,17 +543,19 @@ Teil **Sachen** unten beschreibt es; der Code dafür ist derselbe
   Speicher (gleicher Ursprung): Der Knopf öffnet `…/sachen/` ohne `#`, die
   App nimmt Zugang und KI-Schlüssel von hier. Auf iPhone und iPad hat eine
   App vom Home-Bildschirm ihren eigenen Speicher – dort öffnet der Knopf
-  `…/sachen/#zugang=…&fuer=Amy&ki=…` (wie der Link fürs zweite Gerät) und
-  legt denselben Link in die Zwischenablage.
+  `…/sachen/#zugang=…&fuer=Amy&ki=…` (wie der Link fürs zweite Gerät; beim
+  Gast mit `daten=` und `farbe=` seiner Liste) und legt denselben Link in die
+  Zwischenablage.
 - **Der Hinweis** (`#sachen-hinweis-dlg`, in Rosa): einmal je Gerät für
-  Amy (der Name beginnt mit „Amy“), in eurer gemeinsamen Liste – „Sachen ist
+  Amy (der Name beginnt mit „Amy“) in eurer gemeinsamen Liste und seit v111
+  für einen Gast in seiner eigenen Liste – „Sachen ist
   jetzt eine eigene App“, mit „Sachen öffnen“ und „Später“. Er kommt erst,
   wenn die Liste abgeglichen ist, kein anderes Fenster offen ist (etwa der
   Hinweis aufs Dashboard – dann ein paar Sekunden danach) und in
   `liste.json` nichts mehr umziehen muss („Alles kam mit“ soll stimmen).
-  Gemerkt wird er beim Zeigen (`boxenstopp.sachen.hinweis.v1`). Tobi und
-  Gäste bekommen ihn nie; in einer Gästeliste gibt es weder Knopf noch
-  Hinweis.
+  Gemerkt wird er beim Zeigen (`boxenstopp.sachen.hinweis.v1`). Tobi
+  bekommt ihn nie (bis v110 auch kein Gast – dort gab es weder Knopf noch
+  Hinweis).
 
 Die Teile:
 
@@ -575,9 +596,9 @@ Die Teile:
 - **Sachen** (`js/inventar.js` rechnet, `js/ansicht-inventar.js` zeichnet,
   `js/inventar-ki.js` fragt die KI, `js/inventar-netz.js` schlägt nach): bei
   Amy seit v83 die eigene **Sachen-App** (`sachen/`, Daten in `sachen.json`,
-  siehe oben) – in der eigenen Liste eines Gasts (Marielle) weiter dieser
-  Teil in Boxenstopp, mit den Sachen in ihrer `liste.json`. Beide können
-  dasselbe: eigene Listen für alles, was sie hat –
+  siehe oben) – seit v111 auch für einen Gast (Marielle), mit `sachen.json`
+  in seinem Repo; bis v110 war es dort ein Teil in seinem Bereich. Die App
+  kann: eigene Listen für alles, was sie hat –
   Kleidung, Schuhe, Make-up, Pflege, Schmuck, Taschen, Bücher oder was sie
   sich selbst anlegt, je mit Name und Bildchen (16 zur Wahl). Zum Anfangen
   stehen Vorschläge da, ein Tipp legt die Liste an. Je Sache: **Foto**, Name,
@@ -611,8 +632,8 @@ Die Teile:
     als das Foto reicht –, doppelt tippen zoomt 2,5-fach an der Stelle und
     wieder zurück; am Rechner Mausrad, + und −; × oder Esc schließt. Die
     Seite selbst zoomt dabei nicht mit (`touch-action: none`). In der
-    Sachen-App und in einer Gästeliste gleich (`test-sachen.mjs` spielt es
-    durch, `test-inventar.mjs` kurz).
+    Sachen-App für Amy und für einen Gast gleich (`test-sachen.mjs` spielt
+    es durch, `test-inventar.mjs` kurz).
   - **Mit Foto** (in einer Liste): fotografieren – mit KI-Schlüssel füllt
     die KI gleich Name, Marke, die passende Liste, bis zu drei Tags und die
     Nummer aus, wenn ein Strichcode zu sehen ist; „Mit KI ausfüllen“ geht
@@ -685,25 +706,28 @@ Die Teile:
     die Nummer, an Claude die Nummer und die Namen der Listen.
   - In der Sachen-App sind es Amys Sachen in `sachen.json` (Tobi sieht sie
     auch – in der Sachen-App mit demselben Schlüssel und in seinem Dashboard,
-    so sagt es der Hinweis über den Listen), in einer eigenen Liste die des
-    Gasts – Tobi sieht sie in seinem Dashboard, auch das steht im Hinweis.
-    Im Commit steht nur „Sachen“ („Amy: Sachen, 2 Änderungen“ an
-    `sachen.json`, in einer Gästeliste „…: Einkaufsliste, 1 Änderung –
-    Sachen“), nie, was es ist; keine Push-Nachricht. Was dazukam oder sich
+    so sagt es der Hinweis über den Listen), mit dem Zugang eines Gasts
+    seine, in der `sachen.json` in seinem Repo – Tobi sieht sie in seinem
+    Dashboard, auch das steht im Hinweis. Im Commit steht nur „Sachen“
+    („Amy: Sachen, 2 Änderungen“, „Marielle: Sachen, 1 Änderung“; bis v110
+    in einer Gästeliste „…: Einkaufsliste, 1 Änderung – Sachen“), nie, was
+    es ist; keine Push-Nachricht. Was dazukam oder sich
     änderte, steht in den Einzelheiten des Dashboards (bei einer Änderung nur,
     welche Felder, nie der Text der Notiz).
   - **Die Sachen-App** (`sachen/app.js`, mehr in `sachen/README.md`): eine
-    Seite in Amys Rosa ohne Reiter, oben der Status („Geteilt“, „Speichert…“,
+    Seite in Amys Rosa (mit dem Zugang eines Gasts in der Farbe seiner
+    Liste, Lila oder Rosa) ohne Reiter, oben der Status („Geteilt“, beim
+    Gast „Gespeichert“, „Speichert…“,
     „Offline“, „Schlüssel prüfen“), darunter die Sachen. Verbunden ist sie
     mit demselben Schlüssel wie Boxenstopp (`boxenstopp.zugang.v1`, der
     KI-Schlüssel ebenso, auch der für alle Handys geteilte aus `ki.json`):
     über den Link aus dem Knopf, „Einfügen“ in der App vom Home-Bildschirm
-    auf dem iPhone oder die Karte „Mit eurer Liste verbinden“ (Link oder
+    auf dem iPhone oder die Karte „Mit deiner Liste verbinden“ (Link oder
     Schlüssel und Name). Nach einem Link in Safari sagt sie, was die App vom
     Home-Bildschirm noch braucht („Jetzt noch auf den Home-Bildschirm“ mit
-    „Link kopieren“). Der Link oder Zugang einer eigenen Liste (ein Gast)
-    verbindet hier nicht – die Karte zeigt den Weg zurück zu Boxenstopp, wo
-    die Sachen des Gasts stehen. Steht beim ersten Start noch nichts da,
+    „Link kopieren“). Seit v111 verbindet auch der Link oder Zugang einer
+    eigenen Liste (ein Gast) – dann mit `sachen.json` in deren Repo (bis
+    v110 zeigte die Karte den Weg zurück zu Boxenstopp). Steht beim ersten Start noch nichts da,
     wartet die Ansicht auf den ersten Abgleich und den Umzug, statt kurz die
     leeren Vorschläge zu zeigen (ein Tipp darauf legte sonst eine Liste
     doppelt an); geht der Umzug schief, versucht sie es beim nächsten
@@ -1428,7 +1452,8 @@ jetzt ein Dashboard … wann du was änderst“, `DASH_HINWEIS`).
 - **Ohne Netz:** nichts gemerkt; es geht beim nächsten Mal.
 - **Kommt der Verlauf einer Liste nicht** (Schlüssel abgelaufen, GitHub
   hakt), steht sie nicht in `p_listen`. Die Übersicht behält dann ihre Tage,
-  statt sie zu leeren.
+  statt sie zu leeren. Seit v111 gilt das auch, wenn nur der Verlauf der
+  zweiten Datei fehlt (`sachen.json` – eure oder die eines Gasts).
 - **Liste:** „haupt“ für eure, „gast:<Name>“ für die eines Gasts.
 
 Wer Boxenstopp nur öffnet und nichts ändert, taucht so nicht auf. Das ist
@@ -1442,7 +1467,8 @@ Absicht, denn mehr als „wann du was änderst“ wurde niemandem gesagt.
   echte):
   - Tobis Gerät meldet Amy, Marielle und sich
   - nicht noch einmal binnen einer Stunde
-  - ohne Marielles Verlauf nur eure Liste
+  - ohne Marielles Verlauf nur eure Liste – auch, wenn nur der ihrer
+    Sachen-App fehlt
   - ohne Netz nichts gemerkt, mit `online` nachgeholt
   - Amys und Marielles Gerät schicken nichts
 
@@ -1906,7 +1932,12 @@ Dashboard (`nachrichtLesen`: niemand, kein Ablauf), auch das von v82, das
 „Umzug“ noch nicht als Ablauf kennt und sonst eine Person „Umzug“ mit
 lauter gelöschten Sachen zeigte. Die nachgeholten Löschungen („Umzug:
 Sachen – 1 Löschung von vorher“) zählen dort ebenfalls als „Sachen
-umgezogen“. Die Schlüssel der Gäste stehen nur in Tobis localStorage
+umgezogen“. Seit v111 hat auch die Liste eines Gasts diese zwei Dateien –
+`liste.json` und `sachen.json` in seinem Repo („Marielle: Sachen, 1
+Änderung“): je Gast ein zweiter Verlauf (`<repo>:sachen` in
+`boxenstopp.verlauf.v1`, `teilVon` in `listen()` in `js/ansicht-gaeste.js`),
+gezählt als seine Liste – Marielle steht einmal da, keine eigene Karte für
+ihre Sachen. Die Schlüssel der Gäste stehen nur in Tobis localStorage
 (`boxenstopp.gaeste.v1`); „Entfernen“ vergisst den Gast auf diesem Gerät,
 seine Liste bleibt.
 
@@ -1954,7 +1985,10 @@ Tobi).
 **Je Person ein Reiter** (`js/dashboard.js` rechnet, `js/ansicht-gaeste.js`
 zeichnet): oben ihre Karte aus der Aktivität, Kacheln mit Zahlen, dann, was
 gerade in der Liste steht – bei einem **Gast** (Marielle) die Sachen in ihren
-Listen mit Foto, Marke, Tags und Notiz, die offene Einkaufsliste, der
+Listen mit Foto, Marke, Tags und Notiz (seit v111 aus der `sachen.json` in
+ihrem Repo, geholt nach ihrer `liste.json` – dazu, was dort noch nicht
+umgezogen ist; ist `sachen.json` nicht zu lesen, ein Satz dazu, der Rest
+steht trotzdem), die offene Einkaufsliste, der
 Essensplan der nächsten sieben Tage, die eigenen Rezepte und die Titel der
 Notizen; bei **Amy** (in eurer Liste, auf einem Gerät, das nicht ihres ist)
 ihr Bereich wie in der App – Notiztitel, Rezepte und wie viele Vorschläge
@@ -1990,9 +2024,9 @@ er was ändert) und was nicht, Amy in Rosa, dass Tobi ihren Bereich auf einen
 Blick sieht – wie in der App – und sie die Aktivität selbst unter Einstellungen
 → Gäste & Überblick → Dashboard findet. Ein neuer Gast liest es schon im
 Willkommen, der Hinweis kommt dann nicht extra; auf Tobis Gerät kommt keiner.
-Auch unter „Sachen“ steht es bei einem Gast. Bei Amy kommt danach (seit
-v83) noch einmal der Hinweis, dass Sachen jetzt eine eigene App ist – nie
-zwei Fenster zugleich (siehe Amys Bereich).
+Auch über den Listen der Sachen-App steht es. Bei Amy (seit v83) und einem
+Gast (seit v111) kommt danach noch einmal der Hinweis, dass Sachen jetzt
+eine eigene App ist – nie zwei Fenster zugleich (siehe Amys Bereich).
 
 ### Wie der Abgleich funktioniert (js/speicher.js)
 
@@ -2024,6 +2058,12 @@ zwei Fenster zugleich (siehe Amys Bereich).
   (`boxenstopp.sachen.github.v1`, `boxenstopp.sachen.offen.v1`), getrennt von
   denen der Liste – auf Android teilen sich Boxenstopp und die Sachen-App
   den localStorage; „Trennen“ in Boxenstopp vergisst auch diese beiden.
+  Offenes gehört zur Liste des gemerkten Stands: Ist der von einer anderen
+  Liste (ein Gerät, das bis v110 die Liste wechselte, ohne Stand und Offenes
+  der Sachen zu vergessen), verwirft `github()` das Offene, statt es in diese
+  zu schicken (seit v111) – sonst landeten Amys Sachen in Marielles
+  `sachen.json`. Die Sachen-App zählt einen solchen Stand auch ohne Netz
+  nicht als „schon gelesen“ („Ohne Netz – …“ statt leerer Vorschläge).
   Sonst alles wie oben: sofort angezeigt, ein Commit nach ~0,7 s, 409 → neu
   holen, alle 8 s nachsehen, `rev` + 1. Die Nachricht sagt
   nur „Amy: Sachen, 2 Änderungen“ – nie, was es ist, ohne „· Bescheid“ und
@@ -2037,7 +2077,13 @@ Bis v82 standen Amys Sachen in `liste.json` unter `inventar`, seit v83 in
 `sachen.json` (siehe Amys Bereich). Was in der gemeinsamen Liste noch unter
 `inventar` steht – von vor v83 oder von einer älteren App-Fassung wieder
 hingeschrieben –, zieht dorthin um (`js/sachen.js`, in Boxenstopp
-`sachenUmzug` in `js/app.js`):
+`sachenUmzug` in `js/app.js`). Seit v111 genauso in der eigenen Liste eines
+Gasts: von seiner `liste.json` in die `sachen.json` im **selben Repo**
+(seinem) – alles unten gilt dort ebenso, mit seinem Schlüssel und von seinen
+Geräten; die gemerkten Schlüssel (`boxenstopp.sachen.umzug.v1`,
+`….weg.v1`) tragen bei einem Gast sein Repo hinten dran (`…:Finanzdienste/
+Boxenstopp-Marielle`, `jeListe()` in `js/app.js`), damit nichts in die
+falsche Liste umzieht:
 
 - **Zusammenführen** (`umzugZusammen`): je Liste und Sache nach `id` – fehlt
   sie in `sachen.json`, kommt sie dazu; ist die aus der Liste neuer
@@ -2070,27 +2116,30 @@ hingeschrieben –, zieht dorthin um (`js/sachen.js`, in Boxenstopp
   Schreiben weg, legt Boxenstopp es in der gemeinsamen Liste nicht wieder
   dazu (`listeNachtrag` in `js/speicher.js`) – bis v82 tat es das wie für
   jeden Teil, den es kannte. Was das Gerät davon kannte, geht stattdessen an
-  den Umzug: In der gemeinsamen Liste ist `ohneInventar` eine Funktion
+  den Umzug: In jeder Liste (seit v111 auch der eines Gasts) ist `ohneInventar` eine Funktion
   (`sachenVormerken` in `js/app.js`), die es in `boxenstopp.sachen.umzug.v1`
   vormerkt und nach `sachen.json` bringt. So gehen die Sachen nicht verloren, wenn eine
   Fassung vor v70 (die `inventar` gar nicht kennt) sie weglässt, bevor sie
   umgezogen sind; was `sachen.json` schon hat, bleibt (die neuere Fassung
   gewinnt). In `liste.json` kommen sie nie zurück. Für alles andere (Amys
-  Rezepte, Wege …) bleibt der Nachtrag, wie er war, in der eigenen Liste
-  eines Gasts auch für `inventar`.
+  Rezepte, Wege …) bleibt der Nachtrag, wie er war (bis v110 in der eigenen
+  Liste eines Gasts auch für `inventar`).
 - **Löschungen von vorher:** Hat ein Gerät mit einer älteren Fassung
   (bis v82) Sachen gelöscht und das noch nicht abgeschickt (`dingWeg`,
   `invListeWeg` in `boxenstopp.offen.v1`), gehen diese Änderungen weiter an
   `liste.json` – sind die Sachen dort schon umgezogen, liefen sie ins Leere.
-  Darum merkt Boxenstopp sie beim Start (gemeinsame Liste) auch in
+  Darum merkt Boxenstopp sie beim Start (jede Liste) auch in
   `boxenstopp.sachen.umzug.weg.v1` vor und wendet sie vor dem Umzug auf
   `sachen.json` an (`wegInSachen` in `js/sachen.js`, mit Grabstein; Commit
   „Umzug: Sachen – 1 Löschung von vorher“, nur wenn sich etwas ändert). Was
-  gelöscht ist, bleibt so auch beim nächsten Umzug weg.
+  gelöscht ist, bleibt so auch beim nächsten Umzug weg. Steht danach im
+  selben Offenen ein „Rückgängig“ (die Sache oder Liste per `zusammen`
+  zurück), gilt die Löschung nicht und wird nicht vorgemerkt (seit v111 –
+  vorher bekam die Sache einen Grabstein und verschwand trotz Rückgängig).
 - **Wann:** bei jeder Änderung und jedem Abgleich, aber erst, wenn die Liste
   in dieser Sitzung einmal frisch gelesen ist (der zwischengespeicherte
-  Stand kann veraltet sein und Gelöschtes wiederbringen); nur in der
-  gemeinsamen Liste, nie zweimal gleichzeitig, und mit denselben Sachen wie
+  Stand kann veraltet sein und Gelöschtes wiederbringen); in jeder Liste
+  (bis v110 nur in der gemeinsamen), nie zweimal gleichzeitig, und mit denselben Sachen wie
   beim letzten Versuch frühestens nach **60 s** wieder – nach einem Fehler,
   und damit eine ältere Fassung, die sie zurückschreibt, nicht alle paar
   Sekunden zwei Commits auslöst (für die Tests kürzer: `__umzugPause` im
@@ -2103,7 +2152,8 @@ hingeschrieben –, zieht dorthin um (`js/sachen.js`, in Boxenstopp
   Liste gelesen ist; was dort nicht mehr hineinpasst, bleibt gemerkt, bis
   Platz ist. Geht es nicht, sagt die App „Die Sachen von diesem Gerät sind
   noch nicht in der Sachen-App: … Die App versucht es gleich noch einmal.“
-  In eine eigene Liste (Gast) kommen sie wie bisher in ihre `liste.json`.
+  Seit v111 auch in eine eigene Liste (Gast) – bis v110 kamen sie dort in
+  ihre `liste.json`.
   Dasselbe beim Start, wenn ein Zugang da ist und noch eine lokale Liste
   (`boxenstopp.liste.lokal.v1`): So ist es, wenn die Sachen-App auf Android
   verbunden hat (derselbe Speicher) – Boxenstopp übernimmt sie wie beim
@@ -2119,8 +2169,11 @@ hingeschrieben –, zieht dorthin um (`js/sachen.js`, in Boxenstopp
   etwas Neues, holt sie `sachen.json` gleich frisch. Geht das schief, beim
   nächsten Abgleich noch einmal (frühestens nach einer Minute). Aus
   `liste.json` heraus nimmt es nur Boxenstopp.
-- **Marielle bleibt unberührt:** Ihre Sachen stehen weiter in ihrer
-  `liste.json` – kein Umzug, keine `sachen.json`, kein Knopf, kein Hinweis.
+- **Marielle** (seit v111): Ihre Sachen ziehen aus ihrer `liste.json` in
+  die `sachen.json` in ihrem Repo – von ihren Geräten mit der neuen Fassung
+  (Boxenstopp oder Sachen-App), so oft nötig. Tobis Geräte ziehen bei ihr
+  nichts um (er liest ihre Liste nur im Dashboard); in Boxenstopp-Daten
+  kommt nichts von ihr an. Bis v110 blieb bei ihr alles in `liste.json`.
 - Im Dashboard ist der Umzug ein Ablauf („Sachen umgezogen“), einmal
   gezählt über den Commit an `sachen.json`; den an `liste.json` übergeht es
   (ohne „Name:“, siehe Eigene Listen für Gäste).
@@ -2256,16 +2309,18 @@ Wunschpreise (`u`: kg, l oder Stk), `haushalt` Haushaltssachen und Putzplan (Woc
 `wer` leer: beide; siehe Haushalt), `leute` wer die Liste teilt, `profil` was die Liste festlegt: `ziel`
 (Makros pro Box, siehe Ziel pro Box), `boxen` (1–8, siehe Boxen pro Rezept; gespeichert wird es immer
 ausdrücklich, auch 8 – lässt eine ältere Fassung es weg, kommt es wieder dazu), in einer eigenen Liste auch `person` (wessen Rezepte der eigene Reiter
-zeigt) und `farbe` (`lila`); `inventar` die Sachen in eigenen Listen (`{ listen: { "sl-…": { name, bild, reihe, at, geaendert, by } }, dinge: { "sd-…": { liste, name, marke, notiz, tags, code, foto: { pfad, sha }, quelle: { name, url }, reihe, at, geaendert, by } } }`, siehe Amys Bereich → Sachen) – seit v83 nur noch in der eigenen Liste eines Gasts; in eurer gemeinsamen Liste ist es leer, Amys Sachen liegen in `sachen.json` (unten), und was hier noch steht, zieht dorthin um (siehe Der Umzug der Sachen). Von Hand bearbeiten geht, die App bereinigt beim Lesen alles, was
+zeigt) und `farbe` (`lila`); `inventar` die Sachen in eigenen Listen (`{ listen: { "sl-…": { name, bild, reihe, at, geaendert, by } }, dinge: { "sd-…": { liste, name, marke, notiz, tags, code, foto: { pfad, sha }, quelle: { name, url }, reihe, at, geaendert, by } } }`, siehe Amys Bereich → Sachen) – seit v83 in eurer gemeinsamen Liste, seit v111 auch in der eines Gasts leer: Die Sachen liegen in `sachen.json` (unten) im selben Repo, und was hier noch steht, zieht dorthin um (siehe Der Umzug der Sachen). Von Hand bearbeiten geht, die App bereinigt beim Lesen alles, was
 nicht passt; schreibt eine ältere App-Fassung die Liste ohne die neueren Teile, legt das Handy, das sie
-kennt, sie wieder dazu (`js/speicher.js`) – in eurer gemeinsamen Liste außer `inventar`: Das geht an den
+kennt, sie wieder dazu (`js/speicher.js`) – außer `inventar` (in eurer Liste seit v83, in der eines Gasts seit v111): Das geht an den
 Umzug nach `sachen.json` (siehe Der Umzug der Sachen, „Nie zurück“). Jeder Start liest die Datei einmal
 ganz frisch, bevor er schreibt: Der zwischengespeicherte Stand kann von einer älteren App-Fassung
 stammen, die beim Lesen weggeräumt hat, was sie nicht kannte – darauf weiterzuschreiben löschte es (so
 ging am 29.10. Amys „Chicken Ceasar Wrap“ verloren; am 1.11. wiederhergestellt).
 
 **`sachen.json`** (seit v83, `js/sachen.js`) liegt neben `liste.json` im
-selben privaten Repo und hält Amys Sachen für die Sachen-App:
+selben privaten Repo und hält die Sachen für die Sachen-App – Amys in
+Boxenstopp-Daten, seit v111 die eines Gasts in seinem Repo
+(Boxenstopp-Marielle; `sachenOrt()` sagt, wo):
 
 ```json
 {
@@ -2292,7 +2347,7 @@ wieder heraus. Es schickt die Zeit der Löschung mit, die es zurücknimmt
 offline, sein Grabstein ist neuer), bleibt sie weg. Von Hand bearbeiten geht
 auch hier, die App bereinigt beim Lesen (fehlt die Datei oder ist sie
 kaputt, gilt ein leerer Stand). Ihre
-Commits: „Amy: Sachen, 2 Änderungen“ aus der Sachen-App, „Umzug: Sachen
+Commits: „Amy: Sachen, 2 Änderungen“ (beim Gast „Marielle: Sachen, …“) aus der Sachen-App, „Umzug: Sachen
 aus der Liste – …“ vom Umzug und „Umzug: Sachen – 1 Löschung von vorher“
 für Löschungen, die eine ältere Fassung nicht mehr abgeschickt hatte.
 
@@ -2367,12 +2422,12 @@ die Action „Rezeptfotos“.
 | `js/notizbuch.js`, `js/ansicht-notizen.js` | Amys Notizen: Blätter mit Farbe und Tags, Ideen fürs Planen |
 | `js/vertraeglich.js`, `js/ansicht-vertraeglich.js` | Was Amy verträgt: Liste, Abgleich mit Rezepten, Hinweise |
 | `js/wuensche.js`, `js/ansicht-wuensche.js` | Vorschläge für Tobi: schreiben, abhaken, antworten |
-| `js/inventar.js`, `js/ansicht-inventar.js` | Sachen in eigenen Listen: Listen, Sachen, Ordnen, Suchen, Strichcode, `opUmgezogen` – und die Ansicht mit Fotos im Daten-Repo, in der Sachen-App und im Bereich eines Gasts |
-| `js/sachen.js` | Amys Sachen in `sachen.json`: bereinigen, anwenden, Grabsteine (`weg`), Commit-Nachricht, `ART_SACHEN` für den Abgleich, der Umzug aus `liste.json` (`umzugZusammen`, `umzugInSachen`, `umzugAusListe`) und Löschungen von vorher (`wegInSachen`) – ohne DOM |
-| `js/ansicht-sachen-app.js` | In Amys Bereich (gemeinsame Liste): der Knopf zur Sachen-App mit dem Tipp zum Home-Bildschirm, der einmalige Hinweis für Amy |
+| `js/inventar.js`, `js/ansicht-inventar.js` | Sachen in eigenen Listen: Listen, Sachen, Ordnen, Suchen, Strichcode, `opUmgezogen` – und die Ansicht mit Fotos im Daten-Repo, in der Sachen-App (bis v110 auch im Bereich eines Gasts) |
+| `js/sachen.js` | Die Sachen in `sachen.json` (Amys in Boxenstopp-Daten, die eines Gasts in seinem Repo – `sachenOrt()`): bereinigen, anwenden, Grabsteine (`weg`), Commit-Nachricht, `ART_SACHEN` für den Abgleich, der Umzug aus `liste.json` (`umzugZusammen`, `umzugInSachen`, `umzugAusListe`) und Löschungen von vorher (`wegInSachen`) – ohne DOM |
+| `js/ansicht-sachen-app.js` | In Amys Bereich (gemeinsame Liste) und seit v111 im Bereich eines Gasts: der Knopf zur Sachen-App mit dem Tipp zum Home-Bildschirm, der einmalige Hinweis für Amy und den Gast |
 | `js/foto.js` | Fotos verkleinern, als JPEG und base64 – für die Sachen-App ohne den Rest; `js/ansicht-ki.js` gibt es weiter |
 | `js/bildzoom.js` | Ein Foto groß und zum Zoomen (zwei Finger, doppelt tippen, Mausrad, + und −) – für die Sachen, ohne DOM der App (der Dialog entsteht selbst) |
-| `sachen/` | Amys Sachen-App (siehe `sachen/README.md`): `index.html` (mit dem Skript für den ersten Besuch unter einem fremden Worker), `app.js` (Zugang, Abgleich, Umzug, Service Worker anmelden), `sw.js` (eigener Worker, Vorrat `sachen-<VERSION>`, gibt die App nur ganz aus dem Vorrat), `manifest.webmanifest` (Kennung `/Boxenstopp/sachen/`), `icon.svg` und die PNGs, `sachen.css` – den Rest lädt sie aus `js/` und `css/styles.css` |
+| `sachen/` | Die Sachen-App für Amy und (seit v111) Gäste (siehe `sachen/README.md`): `index.html` (mit dem Skript für den ersten Besuch unter einem fremden Worker), `app.js` (Zugang, Abgleich, Umzug, Service Worker anmelden), `sw.js` (eigener Worker, Vorrat `sachen-<VERSION>`, gibt die App nur ganz aus dem Vorrat), `manifest.webmanifest` (Kennung `/Boxenstopp/sachen/`), `icon.svg` und die PNGs, für eine lila Liste `manifest-lila.webmanifest` und `icon-lila*` (dieselbe Kennung), `sachen.css` – den Rest lädt sie aus `js/` und `css/styles.css` |
 | `js/inventar-ki.js` | Sachen erkennen: das Foto an die KI (Name, Marke, Liste, Tags, Strichcode) – ohne DOM |
 | `js/scanner.js` | Der Scanner für Strichcodes: Kamera in der App mit Rahmen, Taschenlampe, Live-Lesen (BarcodeDetector) oder „Auslösen“, sonst die Kamera-App |
 | `js/inventar-netz.js` | Sachen nachschlagen: die Nummer in Open Beauty Facts & Co. (Name, Marke, Bild, Quelle), sonst Claudes Websuche – Anfrage und Treffer bereinigen; das Bild der Shopseite über die Supabase-Funktion `produkt-bild` – ohne DOM |
@@ -2391,7 +2446,7 @@ die Action „Rezeptfotos“.
 | `js/doppel.js` | Zwei auf einmal: Arbeit und Warten je Schritt, der Plan für zwei Rezepte (ein Koch, ein Ofen), Partner und beste Paare, Schalen, Geräte – ohne DOM |
 | `js/ansicht-doppel.js` | Zwei auf einmal in der App: die Partner im Rezept, der Plan mit Ablauf, je halbe Boxen, beide auf die Liste, Kochmodus für beide |
 | `js/profil.js` | wessen Liste: eigene Liste, Name am eigenen Reiter, Farbe samt Symbol und Manifest, Link fürs zweite Gerät |
-| `js/gaeste.js`, `js/ansicht-gaeste.js` | Gäste mit eigener Liste: einladen, merken; das Dashboard – die Aktivität aus den Commits (an `liste.json` und `sachen.json`), je Person ein Reiter (Amys Sachen aus `sachen.json`), der Hinweis für Gäste und Amy |
+| `js/gaeste.js`, `js/ansicht-gaeste.js` | Gäste mit eigener Liste: einladen, merken; das Dashboard – die Aktivität aus den Commits (an `liste.json` und `sachen.json`), je Person ein Reiter (Amys Sachen aus `sachen.json`, die eines Gasts aus der in seinem Repo), der Hinweis für Gäste und Amy |
 | `js/einzelheiten.js` | Dashboard: was ein Commit genau getan hat, aus liste.json (oder sachen.json) davor und danach – ohne DOM |
 | `js/dashboard.js` | Dashboard: was in einer Liste steht (Sachen, Einkaufsliste, Essensplan, Rezepte, Notiztitel, Vorschläge) – ohne Gesundheit, ohne KI-Texte, ohne DOM |
 | `js/ansicht-willkommen.js` | das Willkommen für einen Gast (Makros, aufs Handy, wem die Liste gehört) |
@@ -2403,7 +2458,7 @@ die Action „Rezeptfotos“.
 | `js/ansicht-rezepte.js`, `js/ansicht-liste.js` | Rezepte (mit Preis und Sortierung) und Einkaufsliste |
 | `js/amy.js` | Amys Rezepte: Zeilen lesen, Einkaufsliste, Nährwerte, Kosten (mit der Schätzung der KI), Schritte – ohne DOM |
 | `js/amy-werte.js` | Werte schätzen: die Anfrage an die KI für unbekannte Zutaten und ihre Antwort – ohne DOM |
-| `js/ansicht-amy.js` | Reiter Amys Rezepte: Liste mit Tags zum Filtern und Sortieren, Rezept, Editor; der Schalter oben (Sachen nur in der Liste eines Gasts) |
+| `js/ansicht-amy.js` | Reiter Amys Rezepte: Liste mit Tags zum Filtern und Sortieren, Rezept, Editor; der Schalter oben (ohne Sachen – die sind in der Sachen-App, seit v111 auch für Gäste) |
 | `js/ansicht-tablet.js` | Popup: die App aufs iPad oder Tablet |
 | `js/ansicht-iphone.js` | iPhone/iPad: nach dem Link in Safari „Jetzt noch deine App“, in der App vom Home-Bildschirm ohne Liste gleich „Einfügen“ |
 | `js/amy-import.js` | Rezept übernehmen: Anfrage aus Foto, Link oder Text, Antwort als Entwurf; Im Internet suchen: Anfrage, Treffer bereinigen, Quelle in die Notiz – ohne DOM |
@@ -2502,7 +2557,7 @@ liest einen Link) und „Im Internet suchen“: die Anfrage mit und ohne
 Unverträgliches, ausgedachte Treffer fallen weg, Nehmen, Rückgängig,
 Speichern mit Quelle, `pause_turn`, Ausweichen ohne Seiten lesen,
 Websuche aus, Abbrechen und der Hinweis mit Googles
-Schlüssel. `test-inventar.mjs` prüft die Sachen in Node (Bereinigen, Änderungen von zwei Geräten, eine gelöschte Liste, höchstens 400, Sortieren, Suchen, Prüfziffern, die Anfrage an die KI, Fotos hochladen, holen, löschen) und spielt im Browser Marielle durch: eine Liste aus dem Vorschlag, eine Sache mit Name, Marke, Notiz und Tag, das Foto ins Repo, den Strichcode (das Handy selbst), sortieren, ordnen, filtern, suchen, „Hab ich das schon?“, ihr zweites Gerät ohne Leser (die KI liest Foto und Code, eine falsche Prüfziffer nicht), Löschen mit Rückgängig (das Foto kommt danach weg), eine ältere Fassung ohne `inventar` – im Browser also nur noch die Sachen einer Gästeliste (Amys spielt seit v83 `test-sachen.mjs` in der Sachen-App durch); in Amys Bereich der gemeinsamen Liste kein Teil „Sachen“, nur der Knopf zur Sachen-App. Dazu das Nachschlagen gegen nachgebaute Datenbanken (Open Beauty Facts & Co., `DATENBANK_HOSTS` in `tests/hilfe.mjs` – die echten fragt kein Test) und eine nachgebaute Claude-Suche: Adressen, Bilder nur von den Datenbanken, der Verweis auf eine andere Datenbank, die Kennung im Kopf, mehr Daten (Kategorie, Siegel, Menge, Haltbarkeit, Inhaltsstoffe; bei Claude Angaben, Preis, Beschreibung), Claudes Treffer nur mit einer Seite oder Website aus Suche oder Lesen, die Quelle in der Sache; im Browser „Scannen“ in einer Liste (gleich angelegt, das Bild als Foto im Repo, noch einmal gescannt „Hast du schon“), „Hab ich das schon?“ mit Namen und „Eintragen“, mit Gemini keine Suche, mit Anthropic Claude (ohne Berater), eine ausgedachte Seite zählt nicht, „Im Netz nachschlagen“ fragt beide und schreibt nichts doppelt in die Notiz; der Hinweis beim Scannen bleibt stehen (auch nach ein paar Sekunden), ein Foto am neu gezeichneten Feld kommt an, der Scanner mit nachgebauter Kamera (Live-Bild, Taschenlampe an und aus, das Handy liest den Code von selbst; ohne Leser und Taschenlampe „Auslösen“ an die KI und der Tipp mit dem Blitz, ohne zu suchen; mehrere Kameras hinten wie bei Samsung – die App wechselt von der Weitwinkel-Kamera zur Hauptkamera mit Licht, merkt sie sich und nimmt sie beim nächsten Mal gleich, die vorn nie; × macht die Kamera aus – ohne Kamera geht das Foto über „Mit der Kamera-App“), „Abbrechen“ und „Anlegen“ im Formular „Neue Liste“; das Bild der Shopseite über die nachgebaute Funktion (an sie nur Seite und Prüfsumme, ohne Bild auch ohne Fehlermeldung – `FUNKTIONEN` in `tests/hilfe.mjs` lässt keinen Test an die echten Supabase-Funktionen). `test-werte.mjs` prüft das Schätzen unbekannter Zutaten: erst
+Schlüssel. `test-inventar.mjs` prüft die Sachen in Node (Bereinigen, Änderungen von zwei Geräten, eine gelöschte Liste, höchstens 400, Sortieren, Suchen, Prüfziffern, die Anfrage an die KI, Fotos hochladen, holen, löschen) und spielt im Browser Marielle durch: eine Liste aus dem Vorschlag, eine Sache mit Name, Marke, Notiz und Tag, das Foto ins Repo, den Strichcode (das Handy selbst), sortieren, ordnen, filtern, suchen, „Hab ich das schon?“, ihr zweites Gerät ohne Leser (die KI liest Foto und Code, eine falsche Prüfziffer nicht), Löschen mit Rückgängig (das Foto kommt danach weg) – seit v111 in der Sachen-App mit ihrem Zugang („Marielles Sachen“, `sachen.json` in ihrem Repo, ihre `liste.json` bekommt keine Sachen); Amys Sachen spielt seit v83 `test-sachen.mjs` durch. In Amys Bereich der gemeinsamen Liste kein Teil „Sachen“, nur der Knopf zur Sachen-App. Dazu das Nachschlagen gegen nachgebaute Datenbanken (Open Beauty Facts & Co., `DATENBANK_HOSTS` in `tests/hilfe.mjs` – die echten fragt kein Test) und eine nachgebaute Claude-Suche: Adressen, Bilder nur von den Datenbanken, der Verweis auf eine andere Datenbank, die Kennung im Kopf, mehr Daten (Kategorie, Siegel, Menge, Haltbarkeit, Inhaltsstoffe; bei Claude Angaben, Preis, Beschreibung), Claudes Treffer nur mit einer Seite oder Website aus Suche oder Lesen, die Quelle in der Sache; im Browser „Scannen“ in einer Liste (gleich angelegt, das Bild als Foto im Repo, noch einmal gescannt „Hast du schon“), „Hab ich das schon?“ mit Namen und „Eintragen“, mit Gemini keine Suche, mit Anthropic Claude (ohne Berater), eine ausgedachte Seite zählt nicht, „Im Netz nachschlagen“ fragt beide und schreibt nichts doppelt in die Notiz; der Hinweis beim Scannen bleibt stehen (auch nach ein paar Sekunden), ein Foto am neu gezeichneten Feld kommt an, der Scanner mit nachgebauter Kamera (Live-Bild, Taschenlampe an und aus, das Handy liest den Code von selbst; ohne Leser und Taschenlampe „Auslösen“ an die KI und der Tipp mit dem Blitz, ohne zu suchen; mehrere Kameras hinten wie bei Samsung – die App wechselt von der Weitwinkel-Kamera zur Hauptkamera mit Licht, merkt sie sich und nimmt sie beim nächsten Mal gleich, die vorn nie; × macht die Kamera aus – ohne Kamera geht das Foto über „Mit der Kamera-App“), „Abbrechen“ und „Anlegen“ im Formular „Neue Liste“; das Bild der Shopseite über die nachgebaute Funktion (an sie nur Seite und Prüfsumme, ohne Bild auch ohne Fehlermeldung – `FUNKTIONEN` in `tests/hilfe.mjs` lässt keinen Test an die echten Supabase-Funktionen). `test-werte.mjs` prüft das Schätzen unbekannter Zutaten: erst
 keine Zahlen auf der Karte, die Anfrage nur mit den offenen Zeilen, danach
 kcal und Preis, die Schätzung in der Liste und bei Tobi ohne eigene Anfrage,
 nach dem Bearbeiten nur die neue Zeile und nicht gleich noch einmal.
@@ -2564,11 +2619,12 @@ Gerät, ein drittes als „Marielli“ (heißt dann Marielle, die alten Einträg
 werden zusammengeführt) und Tobis Dashboard (Einzelheiten aus den Ständen
 mit `?ref=`, nur eine Person, lange Zeilen, das Neue beim nächsten Öffnen ohne
 alles neu zu holen; die Reiter Aktivität, Amy und Marielle: ihre Liste erst
-mit dem Reiter und ohne `?ref=`, Sachen mit Foto aus ihrem Repo,
-Einkaufsliste, Essensplan, Rezepte, Notiztitel ohne Text, nichts, was sie
+mit dem Reiter und ohne `?ref=`, Sachen mit Foto aus ihrem Repo (seit v111
+auch aus ihrer `sachen.json`, ihr Commit der Sachen-App in ihrer Aktivität;
+ist `sachen.json` kaputt, ein Satz dazu und der Rest steht), Einkaufsliste, Essensplan, Rezepte, Notiztitel ohne Text, nichts, was sie
 verträgt, beim nächsten Öffnen neu geholt; Amys Bereich) – dazu
 `inhaltVon` in Node und der Hinweis: im Willkommen statt extra, für einen Gast
-mit älterer App einmal (und bei den Sachen), für Amy in Rosa, für Tobi keiner.
+mit älterer App einmal (in ihrem Bereich seit v111 nur der Knopf zur Sachen-App), für Amy in Rosa, für Tobi keiner.
 Seit v83 auch das Dashboard mit `sachen.json`: in Node die Nachricht der
 Sachen-App („Amy: Sachen, 2 Änderungen“ → Amy, 2 Änderungen, Bereich
 Sachen), der Umzug als Automatik, beide Dateien als eine Liste (Amy einmal,
@@ -2645,8 +2701,13 @@ die Datei nachgezogen ist. Manifest (eigene Kennung,
 die Symbole mit ihrer Größe laut PNG-Kopf) und Seite (nichts aus Boxenstopps
 Wurzel). Im Browser unter `sachen/index.html` gegen die nachgebaute
 GitHub-API: ohne Zugang die Karte, Links ohne und mit Namen, der
-KI-Schlüssel aus dem Link, ein Gast und der Link einer eigenen Liste (keine
-Anfrage an GitHub), Amy legt eine Liste aus dem Vorschlag und Sachen an (in
+KI-Schlüssel aus dem Link, seit v111 Marielle mit ihrem Link (verbunden mit
+`sachen.json` in ihrem Repo, ihre Sachen ziehen aus ihrer `liste.json` um,
+ohne dass die App sie schreibt, in Lila mit Manifest und Symbol, „Marielles
+Sachen“, ihr Commit in ihr Repo, `ki.json` aus ihrem Repo, keine Anfrage an
+Boxenstopp-Daten, ohne Netz ihre Sachen in Lila, Offenes kommt bei
+`online` an; ein Gast mit blauer Liste bleibt rosa; Stand und Offenes, die
+noch von eurer Liste auf dem Gerät liegen, gehen nicht in ihr Repo), Amy legt eine Liste aus dem Vorschlag und Sachen an (in
 `sachen.json`, „Amy: Sachen, n Änderungen“, `rev` je Schreiben + 1, 1
 Leerzeichen Einrückung, `liste.json` nie geschrieben), sortiert, sucht, „Hab
 ich das schon?“, ein Foto ins Repo, Tobis Handy sieht alles samt Foto,
@@ -2680,9 +2741,9 @@ gewinnt, die gelöschte bleibt weg, nichts geht verloren, dreimal dasselbe
 ändert nichts, was inzwischen in `liste.json` geändert wurde, bleibt für den
 nächsten; eine Sache, deren Liste in `sachen.json` danach gelöscht wurde,
 kommt nicht zurück; Rückgängig mit `at` lässt einen späteren Grabstein
-stehen; der Nachtrag legt `inventar` in der gemeinsamen Liste nie wieder
-dazu (als Funktion bekommt `ohneInventar` die bekannten Sachen), in einer
-Gästeliste schon; die Nachricht nur des Umzugs ohne „Name:“ (niemand, kein
+stehen; der Nachtrag legt `inventar` mit `ohneInventar` nie wieder dazu
+(als Funktion bekommt es die bekannten Sachen), ohne schon (bis v110 die
+Gästeliste); die Nachricht nur des Umzugs ohne „Name:“ (niemand, kein
 Ablauf), gemischt nur die eigene Änderung, gezählt einmal über den Commit an
 `sachen.json` – und im Browser (Boxenstopp): Tobis Gerät zieht um (erst
 `sachen.json`, dann `liste.json`, je `rev` + 1), eine eigene Änderung im
@@ -2692,16 +2753,18 @@ Gerät kennt `inventar` noch aus dem Zwischenspeicher und legt nichts zurück,
 eine Fassung vor v70 lässt `inventar` ganz weg (die Sachen kommen trotzdem
 nach `sachen.json`, nie zurück in `liste.json`), eine Löschung aus einer älteren Fassung
 wartet noch auf dem Gerät (sie kommt auf `sachen.json`, „Umzug: Sachen – 1
-Löschung von vorher“), Trennen vergisst auch Stand und Offenes der
+Löschung von vorher“; mit „Rückgängig“ danach kein Grabstein), Trennen vergisst auch Stand und Offenes der
 Sachen-App, `sachen.json` geht kurz nicht (mehrere Versuche, höchstens einer je Pause –
 im Test `__umzugPause` –, `liste.json` bleibt, der Fehler unter „Über die
 App“, der Hinweis wartet), dann klappt es; Amy bekommt danach den Hinweis
 („Sachen öffnen“ öffnet die Sachen-App, gemerkt, nach dem Neuladen nicht
 wieder), im Schalter kein Teil „Sachen“ (ein gemerkter zeigt die Rezepte),
 der Knopf mit dem Tipp öffnet `…/sachen/` ohne `#`, auf dem iPhone mit dem
-Link, der auch in der Zwischenablage liegt; Marielles Liste bleibt, wie sie
-ist (ihr `inventar`, ihr Teil „Sachen“ ohne Knopf, kein Hinweis, keine
-`sachen.json`); Sachen nur auf dem Gerät kommen beim Verbinden nach
+Link, der auch in der Zwischenablage liegt; seit v111 Marielle: ihre Sachen
+ziehen in die `sachen.json` in ihrem Repo (Boxenstopp-Daten bleibt
+unberührt), eine ältere Fassung schreibt zurück und es zieht wieder um, ihr
+Bereich ohne Teil „Sachen“, mit dem Knopf, der Hinweis einmal, auf ihrem
+iPhone der Link mit `daten=` und `farbe=lila`; Sachen nur auf dem Gerät kommen beim Verbinden nach
 `sachen.json`, nie in `liste.json` (geht es nicht: eine Meldung, gemerkt bis
 danach), ebenso beim Start, wenn die Sachen-App auf Android verbunden hat
 (Zugang da, die lokale Liste noch voll), und bei voller `sachen.json`

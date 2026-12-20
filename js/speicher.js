@@ -245,10 +245,9 @@ export const UMZUG_NACHRICHT = 'Umzug der Sachen nach sachen.json';
  * Eine ältere App-Fassung kennt die neueren Teile (Amys Rezepte und Tags,
  * Wege, verschobene und zusammengelegte Zeilen …) nicht und lässt sie beim
  * Schreiben weg. Dann kommt, was dieses Handy davon kannte (bekannt), wieder
- * dazu – als Änderungen, die gleich mitgehen. ohneInventar: die gemeinsame
- * Liste von Tobi und Amy – deren Sachen liegen seit v83 in sachen.json, in
- * liste.json kommen sie nie wieder zurück (nur eigene Listen von Gästen haben
- * inventar). Lässt eine Fassung vor v70 (die inventar gar nicht kennt) die
+ * dazu – als Änderungen, die gleich mitgehen. ohneInventar: Die Sachen liegen
+ * in sachen.json (Amys seit v83, die eines Gasts seit v111), in liste.json
+ * kommen sie nie wieder zurück. Lässt eine Fassung vor v70 (die inventar gar nicht kennt) die
  * Sachen weg, bevor sie umgezogen sind, wären sie sonst aus beiden Dateien
  * verschwunden: Darum ist ohneInventar eine Funktion, die bekommt, was dieses
  * Handy davon kannte – app.js gibt es dem Umzug nach sachen.json.
@@ -300,9 +299,9 @@ export const ART_LISTE = { pfad: '', leer, bereinigen, anwenden, nachricht: list
 /**
  * rezeptName(rid): der kurze Name eines Rezepts für die Commit-Nachricht
  * („Chili auf die Liste“) – die App kennt ihn, die Datei nicht.
- * art: welche Datei (ART_LISTE, sachen.js ART_SACHEN). ohneInventar: die
- * gemeinsame Liste – fehlendes inventar kommt nicht wieder dazu, sondern geht an
- * diese Funktion (listeNachtrag; true: einfach weglassen).
+ * art: welche Datei (ART_LISTE, sachen.js ART_SACHEN). ohneInventar: Fehlendes
+ * inventar kommt nicht wieder dazu, sondern geht an diese Funktion
+ * (listeNachtrag; true: einfach weglassen; false: wie bis v110 bei Gästen dazu).
  */
 export function github({ token, name = '', api = API, takt = 8000, ort = DATEN, rezeptName = () => '', art = ART_LISTE, ohneInventar = false }) {
   const { leer, bereinigen, anwenden } = art;
@@ -341,7 +340,12 @@ export function github({ token, name = '', api = API, takt = 8000, ort = DATEN, 
   // ohne „If-None-Match“, sein Stand ersetzt den zwischengespeicherten, und
   // geschrieben wird erst danach.
   let frischGelesen = false;
-  let offen = (() => { const o = lese(OFFEN, []); return Array.isArray(o) ? o : []; })();
+  // Offenes gehört zur Liste des gemerkten Stands: Ist der von einer anderen Liste (ein Gerät, das bis v110 die Liste
+  // wechselte, ohne Stand und Offenes der Sachen zu vergessen), geht davon nichts in diese – sonst landeten Amys
+  // Sachen in Marielles sachen.json
+  const fremd = !!roh0 && !g;
+  let offen = (() => { const o = fremd ? [] : lese(OFFEN, []); return Array.isArray(o) ? o : []; })();
+  if (fremd) { try { localStorage.removeItem(OFFEN); } catch { /* egal */ } }
   let imFlug = 0; // so viele Änderungen vorn in `offen` sind gerade unterwegs zu GitHub
 
   let melden = () => {};
