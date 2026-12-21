@@ -1,6 +1,6 @@
 {
- "stand": "2026-12-20T15:17:40.778Z",
- "woche": "2026-51",
+ "stand": "2026-12-21T11:58:55.610Z",
+ "woche": "2026-52",
  "gesperrt": [
   "Rewe",
   "Edeka"
@@ -9,9 +9,9 @@
   {
    "laden": "Aldi",
    "ok": true,
-   "anzahl": 221,
-   "hinweis": "Aldi Nord, bundesweit, mit Vorschau auf nächste Woche (99)",
-   "stand": "2026-12-20T15:17:33.463Z"
+   "anzahl": 230,
+   "hinweis": "Aldi Nord, bundesweit, mit Vorschau auf nächste Woche (100)",
+   "stand": "2026-12-21T11:58:47.634Z"
   },
   {
    "laden": "Lidl",
@@ -36,14 +36,14 @@
    "ok": true,
    "anzahl": 344,
    "hinweis": "bundesweite Angebote, regional kann es abweichen; nächste Woche 2",
-   "stand": "2026-12-20T15:17:36.487Z"
+   "stand": "2026-12-21T11:58:50.412Z"
   },
   {
    "laden": "Penny",
    "ok": true,
    "anzahl": 71,
    "hinweis": "KW 52, bundesweit",
-   "stand": "2026-12-20T15:17:40.631Z"
+   "stand": "2026-12-21T11:58:55.529Z"
   }
  ],
  "angebote": [
@@ -69,7 +69,7 @@
    "bis": "2027-01-06",
    "von": "2026-12-30",
    "k": "olivenoel",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1045172_53_2026_olivenoelsqueezer_01_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/products/17_outdoorleisure/17-34_sport-camping-leisure/17-34-04_bbq-accessories/de/10310030000/0/1045172_53_2026_olivenoelsqueezer_01_on.png?wid=200&hei=200"
   },
   {
    "id": "a-0clld3d",
@@ -93,7 +93,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-31",
    "k": "brokkoli",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1041692_25_2026_stangenbrokkoli_bimilogo_on_071226_171909?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1041692_25_2026_stangenbrokkoli_bimilogo_on_071226_171909.png?wid=200&hei=200"
   },
   {
    "id": "a-0aqod7c",
@@ -105,7 +105,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "moehren",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/6269_31_2026_moehren_02_bio_logo_on_071226_130247?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/6269_31_2026_moehren_02_bio_logo_on_071226_130247.png?wid=200&hei=200"
   },
   {
    "id": "a-06l6cdy",
@@ -117,7 +117,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "kirschtomaten",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/6210_1005532_1013395_46_2026_cherrydatteltomaten_on_071226_134436?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/6210_1005532_1013395_46_2026_cherrydatteltomaten_on_071226_134436.png?wid=200&hei=200"
   },
   {
    "id": "a-1n6sm3c",
@@ -165,7 +165,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "haehnchenbrust",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/6775_43_2026_haehnchengeschnetzeltes_pack_2_neu_on_081026_113332?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/products/pds-asset-migration/67750000002/de/6775_43_2026_haehnchengeschnetzeltes_pack_2_neu_on_081026_113332.png?wid=200&hei=200"
   },
   {
    "id": "a-0as2vq7",
@@ -201,7 +201,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "ketchup",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1032822_53_2026_hela_ketchup_sammeldisplay_2_on_comp?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1032822_53_2026_hela_ketchup_sammeldisplay_2_on_comp.png?wid=200&hei=200"
   },
   {
    "id": "a-0lr07ir",
@@ -213,7 +213,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "butter",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/4704_53_2026_kerrygold_original_250g_2_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/4704_53_2026_kerrygold_original_250g_2_on.png?wid=200&hei=200"
   },
   {
    "id": "a-18skmjv",
@@ -249,7 +249,7 @@
    "bis": "2027-01-06",
    "von": "2026-12-30",
    "k": "joghurt",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1005440_53_2026_joghurt_erdbeere_on_comp2_101226_182427?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1005440_53_2026_joghurt_erdbeere_on_comp2_101226_182427.png?wid=200&hei=200"
   },
   {
    "id": "a-1num8xx",
@@ -261,7 +261,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "limette",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/6137_01_2026_limette_02_greener_tz3_on_101226_154420?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/6137_01_2026_limette_02_greener_tz3_on_101226_154420.png?wid=200&hei=200"
   },
   {
    "id": "a-0vz75b2",
@@ -273,7 +273,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "joghurt",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1030539_53_2026_joghurtnachgriechischerart_02_on_comp_021226_114453?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1030539_53_2026_joghurtnachgriechischerart_02_on_comp_021226_114453.png?wid=200&hei=200"
   },
   {
    "id": "a-1hwwyjz",
@@ -285,7 +285,7 @@
    "bis": "2027-01-06",
    "von": "2026-12-30",
    "k": "oliven",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1043777_53_2026_olivenstange_01_an_ai_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1043777_53_2026_olivenstange_01_an_ai_on.png?wid=200&hei=200"
   },
   {
    "id": "a-1tkc9kk",
@@ -336,6 +336,18 @@
    "bild": "https://s7g10.scene7.com/is/image/aldinord/1018476_6257_14_2026_cherryrispentomaten_on_011226_131300?wid=200&hei=200"
   },
   {
+   "id": "a-17t8kcf",
+   "laden": "Aldi",
+   "name": "Mini-Gurken",
+   "preis": 1.29,
+   "menge": null,
+   "einheit": "",
+   "bis": "2026-12-26",
+   "von": "2026-12-21",
+   "k": "gurke",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/1009612_17_2026_minigurke_539629866_on_300326_183513?wid=200&hei=200"
+  },
+  {
    "id": "a-0fw6jld",
    "laden": "Aldi",
    "name": "Mini-Gurken",
@@ -345,7 +357,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "gurke",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1009612_17_2026_minigurke_on_071226_143101?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1009612_17_2026_minigurke_on_071226_143101.png?wid=200&hei=200"
   },
   {
    "id": "a-04l22sq",
@@ -369,7 +381,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "frischkaese",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1013440_45_2026_philadelphiapromo_04_on_comp2_171126_141229_091226_162020?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1013440_45_2026_philadelphiapromo_04_on_comp2_171126_141229_091226_162020.png?wid=200&hei=200"
   },
   {
    "id": "a-00pfhim",
@@ -381,7 +393,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "kartoffeln",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1029359_6101_38_2025_biospeisekartoffeln_2_on_071226_144432?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1029359_6101_38_2025_biospeisekartoffeln_2_on_071226_144432.png?wid=200&hei=200"
   },
   {
    "id": "a-121r0fm",
@@ -393,7 +405,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "butter",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1041592_53_2026_rama_ungesalzen_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1041592_53_2026_rama_ungesalzen_on.png?wid=200&hei=200"
   },
   {
    "id": "a-0nkbqx7",
@@ -405,7 +417,19 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "feta",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1019261_53_2026_salakis_tradition_feta_150g_1_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1019261_53_2026_salakis_tradition_feta_150g_1_on.png?wid=200&hei=200"
+  },
+  {
+   "id": "a-180fe6l",
+   "laden": "Aldi",
+   "name": "Speisekartoffeln XXL",
+   "preis": 3.33,
+   "menge": 5,
+   "einheit": "kg",
+   "bis": "2026-12-26",
+   "von": "2026-12-21",
+   "k": "kartoffeln",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/6104_18_2026_speisekartoffeln_on_251126_115620?wid=200&hei=200"
   },
   {
    "id": "a-0be7ars",
@@ -417,7 +441,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "kartoffeln",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1042923_53_2026_kartoffelgratinroesti_400g_1_on_comp?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1042923_53_2026_kartoffelgratinroesti_400g_1_on_comp.png?wid=200&hei=200"
   },
   {
    "id": "a-0lcauc0",
@@ -453,7 +477,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-31",
    "k": "aepfel",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/6128_6126_30_2025_biobraeburn_02_on_191126_105627?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/products/08_fruits-vegetables/08-58_fruits/08-58-01_apples/de/61210000/0/6121_6126_6128_08_2026_biobraeburn_02_on_090226_151750.png?wid=200&hei=200"
   },
   {
    "id": "a-12e8d9e",
@@ -501,7 +525,19 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "zucchini",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/6194_25_2026_zucchini_04_on_071226_143655?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/6194_25_2026_zucchini_04_on_071226_143655.png?wid=200&hei=200"
+  },
+  {
+   "id": "a-0au6sbg",
+   "laden": "Aldi",
+   "name": "Zwiebeln gelb",
+   "preis": 1.59,
+   "menge": 2,
+   "einheit": "kg",
+   "bis": "2026-12-26",
+   "von": "2026-12-21",
+   "k": "zwiebeln",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/1017034_sweet_onion_01_on_161226_140729?wid=200&hei=200"
   },
   {
    "id": "a-17q2yz1",
@@ -513,7 +549,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "rote-zwiebeln",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1041180_5136_08_2026_zwiebelnrot_01_on_071226_125930?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1041180_5136_08_2026_zwiebelnrot_01_on_071226_125930.png?wid=200&hei=200"
   },
   {
    "id": "a-12sj0el",
@@ -1125,7 +1161,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1013479_53_2026_tk_xxl_beerenmischung_1000_g_1_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1013479_53_2026_tk_xxl_beerenmischung_1000_g_1_on.png?wid=200&hei=200"
   },
   {
    "id": "a-14cb65t",
@@ -1137,7 +1173,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1034366_53_2026_tk_buttergemuese_xxl_750g_1_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1034366_53_2026_tk_buttergemuese_xxl_750g_1_on.png?wid=200&hei=200"
   },
   {
    "id": "a-02jwmxb",
@@ -1149,7 +1185,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/4131_53_2026_heidelbeeren_580_ml_glas_1_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/4131_53_2026_heidelbeeren_580_ml_glas_1_on.png?wid=200&hei=200"
   },
   {
    "id": "a-1xedw0j",
@@ -1161,7 +1197,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/4107_53_2026_obst_im_glas_3_on_comp?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/4107_53_2026_obst_im_glas_3_on_comp.png?wid=200&hei=200"
   },
   {
    "id": "a-0ba8bxs",
@@ -1173,7 +1209,7 @@
    "bis": "2027-01-06",
    "von": "2026-12-30",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1003033_53_2026_alpenhain_camembert_creme_125g_2_on_comp?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1003033_53_2026_alpenhain_camembert_creme_125g_2_on_comp.png?wid=200&hei=200"
   },
   {
    "id": "a-08wwour",
@@ -1185,7 +1221,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/0532_31_2025_aperini_01_neu_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/products/01_alcoholic-beverages/01-01_spirits/01-01-02_liqueurs-schnapps/de/5320000/0/0532_31_2025_aperini_01_neu_on.png?wid=200&hei=200"
   },
   {
    "id": "a-1cn21yv",
@@ -1197,7 +1233,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1011532_53_2026_aperitivo_aperini_alkoholfrei_07l_1_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1011532_53_2026_aperitivo_aperini_alkoholfrei_07l_1_on.png?wid=200&hei=200"
   },
   {
    "id": "a-0vskfrq",
@@ -1281,7 +1317,7 @@
    "bis": "2027-01-06",
    "von": "2026-12-30",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1010817_53_2026_mini_babybel_10x20g_1_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1010817_53_2026_mini_babybel_10x20g_1_on.png?wid=200&hei=200"
   },
   {
    "id": "a-0i9urh9",
@@ -1293,7 +1329,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1024168_53_2026_bad_reichenhaller_alpensalz_1kg_1_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1024168_53_2026_bad_reichenhaller_alpensalz_1kg_1_on.png?wid=200&hei=200"
   },
   {
    "id": "a-1nkbl7h",
@@ -1305,7 +1341,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1040777_53_2026_baileys_lebkuchen_on_comp_021226_131012?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1040777_53_2026_baileys_lebkuchen_on_comp_021226_131012.png?wid=200&hei=200"
   },
   {
    "id": "a-0wy293n",
@@ -1389,7 +1425,7 @@
    "bis": "2027-01-06",
    "von": "2026-12-30",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1021585_53_2026_becel_streichfett_225_g_4_on_comp?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1021585_53_2026_becel_streichfett_225_g_4_on_comp.png?wid=200&hei=200"
   },
   {
    "id": "a-0orhuf3",
@@ -1401,7 +1437,7 @@
    "bis": "2027-01-06",
    "von": "2026-12-30",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1044288_53_2026_bens_original_streetfood_4_on_comp?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1044288_53_2026_bens_original_streetfood_4_on_comp.png?wid=200&hei=200"
   },
   {
    "id": "a-079xoqf",
@@ -1413,7 +1449,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1044760_53_2026_blackangusrindfondueschale_ps_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/products/13_fashion/13-16_ladies-textiles/13-16-05_jackets-vests/de/10295900000/0/1044760_53_2026_blackangusrindfondueschale_ps_on.png?wid=200&hei=200"
   },
   {
    "id": "a-1nt7q1t",
@@ -1437,7 +1473,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1001998_53_2026_buerger_maultaschen_sortiert_4_on_comp?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1001998_53_2026_buerger_maultaschen_sortiert_4_on_comp.png?wid=200&hei=200"
   },
   {
    "id": "a-1b3mos3",
@@ -1461,7 +1497,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1031012_53_2026_super_knicks_minis_225g_1_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1031012_53_2026_super_knicks_minis_225g_1_on.png?wid=200&hei=200"
   },
   {
    "id": "a-1a6r6od",
@@ -1521,7 +1557,7 @@
    "bis": "2027-01-06",
    "von": "2026-12-30",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/9532_53_2026_tk_cuw_sahnerolle_erdbeer_2_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/9532_53_2026_tk_cuw_sahnerolle_erdbeer_2_on.png?wid=200&hei=200"
   },
   {
    "id": "a-0ysi4cw",
@@ -1533,7 +1569,7 @@
    "bis": "2027-01-06",
    "von": "2026-12-30",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/9549_53_2026_tk_cuw_sahnerolle_zitrone_1_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/9549_53_2026_tk_cuw_sahnerolle_zitrone_1_on.png?wid=200&hei=200"
   },
   {
    "id": "a-1745hw6",
@@ -1569,7 +1605,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1036102_53_2026_taschki_pelmeni_mit_schweinefleisch_1_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1036102_53_2026_taschki_pelmeni_mit_schweinefleisch_1_on.png?wid=200&hei=200"
   },
   {
    "id": "a-1kvgnfc",
@@ -1581,7 +1617,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1043512_53_2026_on_111226_102535?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1043512_53_2026_on_111226_102535.png?wid=200&hei=200"
   },
   {
    "id": "a-10bbg7z",
@@ -1605,7 +1641,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1045272_53_2026_miniberliner_on_comp?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/products/07_freezer/07-77_ice-cream-desserts/07-77-01_bakery-products/de/10316160000/0/1045272_53_2026_miniberliner_on_comp.png?wid=200&hei=200"
   },
   {
    "id": "a-0p45uzs",
@@ -1641,7 +1677,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/8680_32_2026_hackfleischgemischt_neuesetikett_on_240726_125529?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/products/pds-asset-migration/86800000001/de/8680_32_2026_hackfleischgemischt_neuesetikett_on_240726_125529.png?wid=200&hei=200"
   },
   {
    "id": "a-1xsshgm",
@@ -1653,7 +1689,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/3465_53_2026_glueckskekse_72_g_1_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/3465_53_2026_glueckskekse_72_g_1_on.png?wid=200&hei=200"
   },
   {
    "id": "a-1ylie8o",
@@ -1677,7 +1713,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1046610_53_2026_karpfen_pack_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1046610_53_2026_karpfen_pack_on.png?wid=200&hei=200"
   },
   {
    "id": "a-1ych7tt",
@@ -1860,6 +1896,18 @@
    "bild": "https://s7g10.scene7.com/is/image/aldinord/1022996_52_2026_gourmet_tiramisu_u_tartufo_mix_90g_2_on_comp?wid=200&hei=200"
   },
   {
+   "id": "a-0w2f7xu",
+   "laden": "Aldi",
+   "name": "Granatapfel",
+   "preis": 0.99,
+   "menge": 1,
+   "einheit": "Stk",
+   "bis": "2026-12-26",
+   "von": "2026-12-21",
+   "k": "",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/6130_19_2026_granatapfel_0037_on_181126_125115?wid=200&hei=200"
+  },
+  {
    "id": "a-0yuh9dy",
    "laden": "Aldi",
    "name": "Gulasch XXL",
@@ -1869,7 +1917,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1031125_53_2026_rind_gulasch_pack_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1031125_53_2026_rind_gulasch_pack_on.png?wid=200&hei=200"
   },
   {
    "id": "a-1gfsnjj",
@@ -1881,7 +1929,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1027576_53_2026_2025_gefluegel_mortadella_xxl_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1027576_53_2026_2025_gefluegel_mortadella_xxl_on.png?wid=200&hei=200"
   },
   {
    "id": "a-065x69c",
@@ -1893,7 +1941,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1028286_53_2026_xxlherzhafteedelsalami_01_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1028286_53_2026_xxlherzhafteedelsalami_01_on.png?wid=200&hei=200"
   },
   {
    "id": "a-00sisxu",
@@ -1941,7 +1989,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1013111_53_2026_hak_apfelmus_355g_1_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1013111_53_2026_hak_apfelmus_355g_1_on.png?wid=200&hei=200"
   },
   {
    "id": "a-0ibmqry",
@@ -1989,7 +2037,7 @@
    "bis": "2027-01-06",
    "von": "2026-12-30",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1012097_53_2026_heinz_feinkostsaucen_220_ml_4_on_comp?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1012097_53_2026_heinz_feinkostsaucen_220_ml_4_on_comp.png?wid=200&hei=200"
   },
   {
    "id": "a-1wymetp",
@@ -2013,7 +2061,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1007854_53_2026_homann_beilagensalate_400g_2_on_comp_021226_103428?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1007854_53_2026_homann_beilagensalate_400g_2_on_comp_021226_103428.png?wid=200&hei=200"
   },
   {
    "id": "a-171f2bi",
@@ -2049,7 +2097,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1042179_53_2026_tk_iglo_filegro_mk_240250g_3_on_comp_021226_115021?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1042179_53_2026_tk_iglo_filegro_mk_240250g_3_on_comp_021226_115021.png?wid=200&hei=200"
   },
   {
    "id": "a-1h12ozm",
@@ -2061,7 +2109,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1025228_53_2026_jim_beam_black_cherry_10_vol033_l_1_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1025228_53_2026_jim_beam_black_cherry_10_vol033_l_1_on.png?wid=200&hei=200"
   },
   {
    "id": "a-1nmyumn",
@@ -2085,7 +2133,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1033894_53_2026_kelloggs_crunchy_nut_cereals_1_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1033894_53_2026_kelloggs_crunchy_nut_cereals_1_on.png?wid=200&hei=200"
   },
   {
    "id": "a-1l7oanb",
@@ -2097,7 +2145,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1617_53_2026_kerrygold_extra_250g_2_on_comp?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1617_53_2026_kerrygold_extra_250g_2_on_comp.png?wid=200&hei=200"
   },
   {
    "id": "a-00vqnjh",
@@ -2109,7 +2157,19 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/6158_51_2026_kiwi_ohnelogo_on_301126_145712?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/products/pds-asset-migration/61580000001/de/6158_51_2026_kiwi_ohnelogo_on_301126_145712.png?wid=200&hei=200"
+  },
+  {
+   "id": "a-0yfn43k",
+   "laden": "Aldi",
+   "name": "Kiwis rot",
+   "preis": 1.99,
+   "menge": null,
+   "einheit": "",
+   "bis": "2026-12-26",
+   "von": "2026-12-21",
+   "k": "",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/1031875_52_2025_kiwi_rot_on_251126_111212?wid=200&hei=200"
   },
   {
    "id": "a-0qnojwm",
@@ -2121,7 +2181,19 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1040786_53_2026_kleinerklopfer_pack02_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1040786_53_2026_kleinerklopfer_pack02_on.png?wid=200&hei=200"
+  },
+  {
+   "id": "a-1rvu0e9",
+   "laden": "Aldi",
+   "name": "Kulturheidelbeeren",
+   "preis": 3.99,
+   "menge": 300,
+   "einheit": "g",
+   "bis": "2026-12-26",
+   "von": "2026-12-21",
+   "k": "",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/6208_6331_6184_0387_28_2025_heidelbeeren_01_on_170626_165807?wid=200&hei=200"
   },
   {
    "id": "a-165wpng",
@@ -2205,7 +2277,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-30",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1022666_20_2024_leerdammerscheibenkaesesortiert_original7s140g_on_comp?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/products/04_dairy/04-84_cheese-cheese-alternatives/04-84-09_sliced-cheese/de/10226660000/0/1022666_20_2024_leerdammerscheibenkaesesortiert_original7s140g_on_comp.png?wid=200&hei=200"
   },
   {
    "id": "a-19p8t8j",
@@ -2217,7 +2289,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1041522_53_2026_lenor_weichspueler_71wl_8_on_comp?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1041522_53_2026_lenor_weichspueler_71wl_8_on_comp.png?wid=200&hei=200"
   },
   {
    "id": "a-0dqhfjh",
@@ -2229,7 +2301,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1022963_53_2026_lillet_blanc_17_vol_075_l_1_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1022963_53_2026_lillet_blanc_17_vol_075_l_1_on.png?wid=200&hei=200"
   },
   {
    "id": "a-1841v7c",
@@ -2241,7 +2313,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1022964_53_2026_lillet_rose_17_vol_075_l_1_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1022964_53_2026_lillet_rose_17_vol_075_l_1_on.png?wid=200&hei=200"
   },
   {
    "id": "a-0ekde4x",
@@ -2253,7 +2325,19 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1032947_53_2026_lipton_zitzero_on_comp_021226_122737?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1032947_53_2026_lipton_zitzero_on_comp_021226_122737.png?wid=200&hei=200"
+  },
+  {
+   "id": "a-1k18ypz",
+   "laden": "Aldi",
+   "name": "Litschis",
+   "preis": 0.45,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2026-12-26",
+   "von": "2026-12-21",
+   "k": "",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/1004872_25_2021_litschis_02_on_171226_124955?wid=200&hei=200"
   },
   {
    "id": "a-0hh0ccf",
@@ -2278,6 +2362,18 @@
    "von": "2026-12-23",
    "k": "",
    "bild": "https://s7g10.scene7.com/is/image/aldinord/1039639_52_2026_lukullsaucehollandaise250ml_01_on?wid=200&hei=200"
+  },
+  {
+   "id": "a-1s864bj",
+   "laden": "Aldi",
+   "name": "Mango",
+   "preis": 1.29,
+   "menge": 1,
+   "einheit": "Stk",
+   "bis": "2026-12-26",
+   "von": "2026-12-21",
+   "k": "",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/6286_dam_2026_mango_on_301126_154413?wid=200&hei=200"
   },
   {
    "id": "a-00mroe7",
@@ -2325,7 +2421,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1008913_53_2026_haehnchenracletteplatte_ps_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1008913_53_2026_haehnchenracletteplatte_ps_on.png?wid=200&hei=200"
   },
   {
    "id": "a-1uew8rs",
@@ -2349,7 +2445,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1028175_53_2026_schweinkasselernackenbraten_ps_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1028175_53_2026_schweinkasselernackenbraten_ps_on.png?wid=200&hei=200"
   },
   {
    "id": "a-1m4bezd",
@@ -2361,7 +2457,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1025206_53_2026_minischnitzel_pac_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1025206_53_2026_minischnitzel_pac_on.png?wid=200&hei=200"
   },
   {
    "id": "a-1glplzr",
@@ -2397,7 +2493,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1034904_53_2026_rindraclette_ps_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1034904_53_2026_rindraclette_ps_on_1.png?wid=200&hei=200"
   },
   {
    "id": "a-01ykig7",
@@ -2457,7 +2553,7 @@
    "bis": "2027-01-06",
    "von": "2026-12-30",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1013697_53_2026_milram_auflaufliebe_150g_1_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1013697_53_2026_milram_auflaufliebe_150g_1_on.png?wid=200&hei=200"
   },
   {
    "id": "a-1dphgrf",
@@ -2481,7 +2577,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1039626_53_2026_milsani_raclettekaese_ohnesiegel_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1039626_53_2026_milsani_raclettekaese_ohnesiegel_on.png?wid=200&hei=200"
   },
   {
    "id": "a-0gz9boi",
@@ -2493,7 +2589,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-31",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/6149_02_2021_miniromanasalatherzen_0152_on_071226_172702?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/6149_02_2021_miniromanasalatherzen_0152_on_071226_172702.png?wid=200&hei=200"
   },
   {
    "id": "a-0b2ncxa",
@@ -2505,7 +2601,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1016314_53_2026_schweinminutensteak800g_pack_on_021226_172443?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1016314_53_2026_schweinminutensteak800g_pack_on_021226_172443.png?wid=200&hei=200"
   },
   {
    "id": "a-19ynh8a",
@@ -2517,7 +2613,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/0840_34_2023_miracelwhip_02_on_comp?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/products/09_pantry/09-52_dressings-oils-sauces/09-52-03_mayonnaise/de/8400002/0/0840_34_2023_miracelwhip_02_on_comp.png?wid=200&hei=200"
   },
   {
    "id": "a-0kn0di9",
@@ -2553,7 +2649,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/7026_53_2026_mumm_sekt_dry_075_l_1_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/7026_53_2026_mumm_sekt_dry_075_l_1_on.png?wid=200&hei=200"
   },
   {
    "id": "a-0qho5l2",
@@ -2601,7 +2697,7 @@
    "bis": "2027-01-06",
    "von": "2026-12-30",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1032354_53_2026_orangina_1l_bulby_ew_pet_2_on_comp?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1032354_53_2026_orangina_1l_bulby_ew_pet_2_on_comp.png?wid=200&hei=200"
   },
   {
    "id": "a-01c5g94",
@@ -2625,7 +2721,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-31",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1025645_38_2026_pilzmix_on_071226_170221?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1025645_38_2026_pilzmix_on_071226_170221.png?wid=200&hei=200"
   },
   {
    "id": "a-004dkws",
@@ -2649,7 +2745,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-31",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/6136_pomelo_on_011226_135136?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/products/08_fruits-vegetables/08-58_fruits/08-58-06_citrus/de/61360000/0/6136_pomelo_on_011226_135136.png?wid=200&hei=200"
   },
   {
    "id": "a-0adj4o5",
@@ -2661,7 +2757,7 @@
    "bis": "2027-01-06",
    "von": "2026-12-30",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/7150_53_2026_president_camembert_original_250g_1_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/7150_53_2026_president_camembert_original_250g_1_on.png?wid=200&hei=200"
   },
   {
    "id": "a-0h0t15m",
@@ -2673,7 +2769,7 @@
    "bis": "2027-01-06",
    "von": "2026-12-30",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/8755_53_2026_president_camembert_aromatique_1_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/8755_53_2026_president_camembert_aromatique_1_on.png?wid=200&hei=200"
   },
   {
    "id": "a-0lgsduz",
@@ -2685,7 +2781,7 @@
    "bis": "2027-01-06",
    "von": "2026-12-30",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1046267_53_2026_ruecken_am_stueck_qs_kg_ca_500_g_vom_schwein_1_on_031226_082104?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1046267_53_2026_ruecken_am_stueck_qs_kg_ca_500_g_vom_schwein_1_on_031226_082104.png?wid=200&hei=200"
   },
   {
    "id": "a-1261qn3",
@@ -2721,7 +2817,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1034902_52_2026_schweinracletteplatte_fs_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/products/06_fresh-meat-fish/06-68_fresh-pork/06-68-01_fresh-pork/de/10349020000/0/1034902_52_2026_schweinracletteplatte_fs_on.png?wid=200&hei=200"
   },
   {
    "id": "a-10t9uhr",
@@ -2781,7 +2877,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1020664_53_2026_rotkaeppchen_tradi_alkoholfrei02l_1_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1020664_53_2026_rotkaeppchen_tradi_alkoholfrei02l_1_on.png?wid=200&hei=200"
   },
   {
    "id": "a-03wpyl5",
@@ -2829,7 +2925,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1023000_53_2026_pommersche_haehnchenleberwurst_125g_3_on_comp?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1023000_53_2026_pommersche_haehnchenleberwurst_125g_3_on_comp.png?wid=200&hei=200"
   },
   {
    "id": "a-0a14byt",
@@ -2877,7 +2973,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/3311_53_2026_schweppes_tonic_on_comp?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/3311_53_2026_schweppes_tonic_on_comp.png?wid=200&hei=200"
   },
   {
    "id": "a-0a95zy3",
@@ -2889,7 +2985,7 @@
    "bis": "2027-01-06",
    "von": "2026-12-30",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1033030_53_2026_schwipschwapdivers_02_on_comp?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1033030_53_2026_schwipschwapdivers_02_on_comp.png?wid=200&hei=200"
   },
   {
    "id": "a-1ewvpp2",
@@ -2937,7 +3033,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/2119_53_2026_party_suppen_800_g_3_on_comp?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/2119_53_2026_party_suppen_800_g_3_on_comp.png?wid=200&hei=200"
   },
   {
    "id": "a-0imz6hr",
@@ -2997,7 +3093,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/2464_53_2026_nimm2_lachgummi_softies_225g_4_on_comp2_161226_130611?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/2464_53_2026_nimm2_lachgummi_softies_225g_4_on_comp2_161226_130611.png?wid=200&hei=200"
   },
   {
    "id": "a-0wezir9",
@@ -3009,7 +3105,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1006867_53_2026_nimm2_lachgummi_veggie_4_on_comp_021226_181640?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1006867_53_2026_nimm2_lachgummi_veggie_4_on_comp_021226_181640.png?wid=200&hei=200"
   },
   {
    "id": "a-1utd2mx",
@@ -3033,7 +3129,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/6236_02_2021_traubenhellkernlos_0071_on_251126_163439?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/products/08_fruits-vegetables/08-58_fruits/08-58-05_grapes/de/62360000/0/6236_02_2021_traubenhellkernlos_0071_on_060326_095816.png?wid=200&hei=200"
   },
   {
    "id": "a-0hte8af",
@@ -3072,6 +3168,18 @@
    "bild": "https://s7g10.scene7.com/is/image/aldinord/1007534_33_2026_knusperkracher_200g_1_on_010926_122854?wid=200&hei=200"
   },
   {
+   "id": "a-0tndxqd",
+   "laden": "Aldi",
+   "name": "Trader Joe’s Nussmischung",
+   "preis": 2.79,
+   "menge": 200,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://prd.an-pcm.com/dam/products/11_snacking/11-87_nuts-dried-fruits/11-87-01_nuts/de/10316710000/0/1031671_30_2024_nussmischung_03_on_comp.png?wid=200&hei=200"
+  },
+  {
    "id": "a-1cscn6x",
    "laden": "Aldi",
    "name": "Trader Joe’s Pistazien-Mix",
@@ -3081,7 +3189,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-30",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1009970_50_2022_pistazienmix_02_on_comp?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/products/11_snacking/11-87_nuts-dried-fruits/11-87-01_nuts/de/10099700000/0/1009970_50_2022_pistazienmix_02_on_comp.png?wid=200&hei=200"
   },
   {
    "id": "a-1un9k9h",
@@ -3093,7 +3201,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1023205_53_2026_true_fruits_smoothie_sort_750_ml_2_on_comp_021226_112020?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1023205_53_2026_true_fruits_smoothie_sort_750_ml_2_on_comp_021226_112020.png?wid=200&hei=200"
   },
   {
    "id": "a-1tifhi8",
@@ -3117,7 +3225,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1037073_53_2026_tk_wagner_piccolinis_3_kaese_720g_1_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1037073_53_2026_tk_wagner_piccolinis_3_kaese_720g_1_on.png?wid=200&hei=200"
   },
   {
    "id": "a-1xhs4qv",
@@ -3129,7 +3237,7 @@
    "bis": "2027-01-06",
    "von": "2026-12-30",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1040917_53_2026_weihenstephanextrazarte_01_on?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1040917_53_2026_weihenstephanextrazarte_01_on.png?wid=200&hei=200"
   },
   {
    "id": "a-163y76j",
