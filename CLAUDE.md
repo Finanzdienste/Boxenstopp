@@ -185,6 +185,17 @@ Rangliste. Nicht erlaubt bleibt, was man selbst dazuerfindet.
   durchrechnen, was es dort üblicherweise geben kann, deftig wie süß (Tobi,
   16.12.2026: „Du sollst selbstverständlich alles berücksichtigen“) – nicht
   erst nach und nach Gerichte nachschieben, sonst ändert sich die Rangfolge.
+  Die Gewichtung der Kriterien kommt aus Tobis Zielen (Defizit,
+  Muskelaufbau, Ziel pro Box, der Shake), nicht aus einer freien Formel wie
+  „je ein Drittel“ – Tobi, 16.12.2026: „korrekt heißt dass die Gewichtung
+  der Kriterien auf meinen Gesundheits-, Makro-, Kalorien-, Ernährungs-,
+  Muskelaufbau- und Ernährungszielen basiert“, und zum Vorschlag, eine
+  Formel festzuschreiben, damit jede Liste gleich gerechnet wird: „es geht
+  mir nicht um Gleichheit sondern es geht mir um Korrektheit“. Maßstab ist,
+  was die Mahlzeit nach Plan ersetzt (z. B. Box + Shake); wie viel ein Gramm
+  Eiweiß gegen eine Kalorie zählt, aus dem Plan herleiten und dazusagen
+  (Claudes Lesart). Fehlt dafür eine Angabe (Gewicht, Tagesziele, ein
+  Gesundheitsziel), das sagen statt raten.
 
 ## Rezepte
 - 8 Boxen, ordentlich gewürzt, Mengen in handelsüblichen Packungsgrößen.
