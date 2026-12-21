@@ -107,8 +107,44 @@ await a.click('#d-toepfe [data-act="topf-weg"][aria-label^="Bräter"]');
 check(await bis(() => !Object.values(liste().toepfe || {}).some((x) => x.name === 'Bräter')), '×: der Bräter ist vergessen');
 await a.click('#toast button');
 check(await bis(() => Object.values(liste().toepfe || {}).some((x) => x.name === 'Bräter')), 'Rückgängig: wieder da');
+// Tobi, 21.12.2026: „Amy hat Gewichte eingetragen aber ich kann sie nicht sehen“ – Tobi hat das Chili die
+// ganze Zeit offen, Amy tippt, ohne das Feld zu verlassen (kein „change“)
+await t.locator('#pot-full').blur();
+await a.fill('#pot-empty', '1456');
+await a.fill('#pot-full', '4980');
+check(await bis(() => liste().topfZuletzt?.leer?.g === 1456 && liste().topfZuletzt.leer.by === 'Amy' && liste().topfZuletzt.voll?.g === 4980 && liste().topfZuletzt.voll.rid === 'chili', 8000), 'Nur getippt: nach einer kurzen Pause stehen Amys Gewichte in der Liste');
+check(await bis(async () => (await t.inputValue('#pot-empty')) === '1456' && (await t.inputValue('#pot-full')) === '4980', 8000), 'Bei Tobi ist das Chili offen: Amys Gewichte rücken nach, ohne das Rezept neu zu öffnen');
+check((await t.locator('#per-box b').innerText()) !== '– g', '… und „Pro Box“ rechnet damit');
+// Ohne Netz, und die App geht gleich in den Hintergrund: vorgemerkt, sobald Netz da ist, in der Liste
+gh.zustand.netzWeg = true;
+await a.fill('#pot-full', '5010');
+await a.evaluate(() => window.dispatchEvent(new window.PageTransitionEvent('pagehide')));
+const offenOps = await a.evaluate(() => JSON.parse(localStorage.getItem('boxenstopp.offen.v1') || '[]'));
+check(offenOps.some((o) => o?.typ === 'topfGewogen' && o.art === 'voll' && o.g === 5010), 'In den Hintergrund: „Mit Essen“ ist sofort vorgemerkt, nicht erst nach der Pause');
+await a.waitForTimeout(2000);
+check(liste().topfZuletzt?.voll?.g === 4980, 'Ohne Netz: noch nicht in der Liste');
+gh.zustand.netzWeg = false;
+await a.evaluate(() => window.dispatchEvent(new window.Event('online')));
+check(await bis(() => liste().topfZuletzt?.voll?.g === 5010, 12000), 'Netz wieder da: „Mit Essen“ kommt nach');
+check(await bis(async () => (await t.inputValue('#pot-full')) === '5010', 8000), '… und rückt bei Tobi nach');
 check(gh.zustand.nachrichten.some((x) => /Töpfe/.test(x)), 'Im Commit steht „Töpfe“');
 check(tobi.fehler.length === 0 && amy.fehler.length === 0, `keine Fehler im Browser (${[...tobi.fehler, ...amy.fehler].join(' | ')})`);
+
+// Bis v116 lag ein nur getipptes „Mit Essen“ allein auf dem Handy: beim nächsten Start zieht es in die Liste
+const gh2 = githubAttrappe();
+const alt = await handy(browser, { attrappe: gh2, skript: () => { if (!localStorage.getItem('__topfAlt')) { localStorage.setItem('boxenstopp.topf-voll.v1', JSON.stringify({ rid: 'chili', g: 5600 })); localStorage.setItem('__topfAlt', '1'); } } });
+const p = alt.page;
+await p.click('.tab[data-tab="einkauf"]');
+await p.click('[data-act="z-oeffnen"]');
+await p.fill('#z-name', 'Amy');
+await p.fill('#z-token', SCHLUESSEL);
+await p.click('#z-los');
+check(await bis(async () => (await p.locator('#sync-text').innerText()) === 'Geteilt'), 'Ein Handy mit altem „Mit Essen“: an einer neuen Liste');
+check(await bis(() => gh2.liste()?.topfZuletzt?.voll?.g === 5600 && gh2.liste().topfZuletzt.voll.by === 'Amy' && gh2.liste().topfZuletzt.voll.rid === 'chili'), 'Gleich nach dem Start ist es in der Liste, mit wem – ohne das Rezept zu öffnen');
+await p.click('.tab[data-tab="rezepte"]');
+await p.click('#grid [data-open="chili"]');
+check(await p.inputValue('#pot-full') === '5600', '… und steht im Rechner');
+check(alt.fehler.length === 0, `keine Fehler im Browser (${alt.fehler.join(' | ')})`);
 
 await browser.close();
 ende();

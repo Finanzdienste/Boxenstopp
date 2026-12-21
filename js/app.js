@@ -30,7 +30,7 @@ import { hatInventar, opUmgezogen, inventarZusammen } from './inventar.js';
 import { umzugInSachen, umzugNoetig, umzugZusammen, wegInSachen, ART_SACHEN } from './sachen.js';
 import { preiseMitBons } from './kosten.js';
 import { ladeZugang, speichereZugang, loescheZugang, linkAusAdresse, kiAusAdresse, speichereKi, ortVon, eigeneListe, KI_DATEI, geteiltenKiUebernehmen, geteiltenErsatzUebernehmen, ladeKiErsatz } from './zugang.js';
-import { filterZeichnen, rasterZeichnen, oeffneRezept, schliesseRezept, offenesRezept, detailAktualisieren, klickRezepte, eingabeRezepte, aenderungRezepte, absendenRezepte, timerZeichnen, zuSchritt, abschnittGeklappt, kochstandZeichnen, pinsPruefen } from './ansicht-rezepte.js';
+import { filterZeichnen, rasterZeichnen, oeffneRezept, schliesseRezept, offenesRezept, detailAktualisieren, topfJetzt, topfUmziehen, klickRezepte, eingabeRezepte, aenderungRezepte, absendenRezepte, timerZeichnen, zuSchritt, abschnittGeklappt, kochstandZeichnen, pinsPruefen } from './ansicht-rezepte.js';
 import { timerAnmelden, leisteHTML, klickTimer } from './timer.js';
 import { listeZeichnen, zahlZeichnen, statusZeichnen, zugangZeichnen, formularMitSchluessel, klickListe, absendenListe, aenderungListe, wegPruefen, eingabeZugang, GETRENNT, anderesGeraet } from './ansicht-liste.js';
 import { kiStart, kiAbgleichen, resteZeichnen, klickKi, eingabeKi, aenderungKi, absendenKi } from './ansicht-ki.js';
@@ -250,6 +250,7 @@ app.rezepteNeu = () => {
   listeZeichnen();
 };
 let einePersonGeschickt = '';
+let topfUmgezogen = ''; // für welche Liste (Token) das gemerkte „Mit Essen“ schon geprüft ist
 function beiAenderung(stand) {
   app.stand = stand;
   app.listeDa = true;
@@ -277,6 +278,8 @@ function beiAenderung(stand) {
   const ich = app.zugang?.name?.trim();
   const neuDabei = (s) => !!ich && !s.leute?.[ich.toLowerCase()] && !(istEigen() && Object.keys(s.leute || {}).length);
   if (neuDabei(stand)) setTimeout(() => { if (app.zugang?.name?.trim() === ich && neuDabei(app.stand)) app.aendern(opPerson(ich)); }, 0);
+  // Ein „Mit Essen“, das nur auf diesem Handy lag (bis v116), einmal je Liste in die Liste (ansicht-rezepte.js)
+  if (app.zugang?.token && topfUmgezogen !== app.zugang.token) { topfUmgezogen = app.zugang.token; setTimeout(() => topfUmziehen(), 0); }
   // Was ihr wirklich bezahlt habt (Bons auf der Liste), gilt vor dem Richtpreis
   app.preise = preiseMitBons(app.richtpreise, stand.bons, app.naehrwerte);
   // Hat dieselbe Person auf einem anderen Gerät weitergekocht? Dann gilt hier ihr Stand (kochstand.js)
@@ -511,6 +514,9 @@ document.addEventListener('touchstart', wischStart, { passive: true });
 document.addEventListener('touchend', wischEnde, { passive: true });
 // Ein Einkauf, der lange ruht, ist vorbei – auch wenn die App zwischendurch zu war
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { wegPruefen(); setTimeout(() => aktivMelden(), aktivPause()); } });
+// Ein getipptes Topfgewicht, das noch auf die Tipp-Pause wartet: vor dem Wegwischen in die Liste (gemerkt bleibt es ohnehin)
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') topfJetzt(); });
+window.addEventListener('pagehide', () => topfJetzt());
 // Bereiche im Rezept auf- und zuklappen: „toggle“ steigt nicht auf, darum in der Capture-Phase
 document.addEventListener('toggle', (ev) => abschnittGeklappt(ev.target), true);
 document.addEventListener('submit', (ev) => {

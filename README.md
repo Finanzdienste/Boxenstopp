@@ -333,6 +333,14 @@ entscheidet `js/wiegen.js` (ohne DOM):
   Handy gewogen – so kennt jedes Handy es, und Claude kann es in liste.json
   nachlesen. Ein Leergewicht, das vor v104 nur auf einem Handy lag, kommt
   beim nächsten Öffnen eines Rezepts dort in die Liste.
+  Seit v117 (Tobi: „Amy hat Gewichte eingetragen aber ich kann sie nicht
+  sehen“): Ist das Rezept offen, während auf einem anderen Handy gewogen
+  wird, rücken Leergewicht und „Mit Essen“ im Rechner nach – nie in ein Feld,
+  in dem gerade jemand tippt. Getipptes geht nach 1,5 Sekunden Pause in die
+  Liste, beim Verlassen des Feldes und wenn die App in den Hintergrund geht
+  sofort (vorher erst beim Verlassen des Feldes); ohne Netz vorgemerkt. Ein
+  „Mit Essen“, das bis v116 nur auf einem Handy blieb, zieht beim nächsten
+  Start in die Liste, wenn dort noch keins steht.
 - **Portionieren:** „Topf leer wiegen“ und „mit dem Essen wiegen“ zeigen
   das Gewicht mit **Übernehmen** – es landet im Rechner. „8 Boxen
   nacheinander auf die Waage“ zählt dann Box für Box bis zur Menge aus dem
