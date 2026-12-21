@@ -56,7 +56,7 @@
  * ../js/ ein Import dazu, gehört er auch hierher.
  */
 
-const VERSION = 'v25';
+const VERSION = 'v26';
 const CACHE = `sachen-${VERSION}`;
 /** So lange wartet die App aufs Netz, dann nimmt sie den Vorrat (die Antwort kommt trotzdem noch hinein). */
 const GEDULD = 4000;
@@ -65,6 +65,7 @@ const SHELL = [
   './',
   './index.html',
   './app.js',
+  './push.js',
   './sachen.css',
   './manifest.webmanifest',
   './icon.svg',
@@ -193,6 +194,33 @@ self.addEventListener('activate', (event) => {
 // Kommt die App nach einer Weile wieder nach vorn (app.js): nach einer neuen Fassung schauen
 self.addEventListener('message', (event) => {
   if (event.data?.boxenstopp === 'aktualisieren') event.waitUntil(self.registration.update().catch(() => null));
+});
+
+/*
+ * Mitteilungen (seit v26, ./push.js): Die Edge Function sachen-push schickt
+ * { titel, text, tag, farbe } – jede zeigt sich als Mitteilung (auf iPhone und
+ * iPad muss das so sein), mit dem Symbol in der Farbe der Liste. Antippen holt
+ * die App nach vorn oder öffnet sie.
+ */
+self.addEventListener('push', (event) => {
+  let d = {};
+  try { d = event.data ? event.data.json() : {}; } catch { d = { text: event.data ? event.data.text() : '' }; }
+  const symbol = d.farbe === 'lila' ? './icon-lila-192.png' : './icon-192.png';
+  event.waitUntil(self.registration.showNotification(String(d.titel || 'Sachen').slice(0, 80), {
+    body: String(d.text || '').slice(0, 300),
+    tag: String(d.tag || 'sachen').slice(0, 40),
+    renotify: true,
+    icon: symbol,
+    badge: symbol,
+  }));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((fenster) => {
+    const da = fenster.find((c) => c.url.startsWith(self.registration.scope));
+    return da ? da.focus() : self.clients.openWindow('./');
+  }));
 });
 
 self.addEventListener('fetch', (event) => {

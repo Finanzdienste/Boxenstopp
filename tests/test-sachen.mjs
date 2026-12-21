@@ -304,7 +304,7 @@ const seiteLaedt = TAGS.map((t) => t.attr.href || t.attr.src).filter((x) => x &&
 const appImporte = [...readFileSync(path.join(ROOT, 'sachen', 'app.js'), 'utf8').matchAll(/^\s*import\s[^;]*?\bfrom\s*'([^']+)'/gm)].map((m) => imRepo('sachen', m[1]));
 const alles = [...seiteLaedt, ...GELADEN, ...SHELL_REPO, ...cssUrls, ...BILDCHEN_S.map((x) => imRepo('sachen', `../bilder/zutaten/${x}.svg`))];
 const ausDerWurzel = [...new Set(alles.filter((f) => !ERLAUBT.test(f)))];
-check(!ausDerWurzel.length && appImporte.length > 5 && appImporte.every((f) => /^js\//.test(f)) && seiteLaedt.every((f) => SHELL_REPO.includes(f)), `Keine Seite der App lädt etwas aus Boxenstopps Wurzel – nur sachen/, ../js, ../css, ../schrift, ../bilder; alles von der Seite liegt im Vorrat${ausDerWurzel.length ? ` – doch: ${ausDerWurzel.join(', ')}` : ''}`);
+check(!ausDerWurzel.length && appImporte.length > 5 && appImporte.every((f) => /^(?:js|sachen)\//.test(f)) && seiteLaedt.every((f) => SHELL_REPO.includes(f)), `Keine Seite der App lädt etwas aus Boxenstopps Wurzel – nur sachen/, ../js, ../css, ../schrift, ../bilder; alles von der Seite liegt im Vorrat${ausDerWurzel.length ? ` – doch: ${ausDerWurzel.join(', ')}` : ''}`);
 check(/serviceWorker\.register\('\.\/sw\.js'\)/.test(readFileSync(path.join(ROOT, 'sachen', 'app.js'), 'utf8')), 'sachen/app.js meldet ./sw.js an (den eigenen Worker, nicht ../sw.js)');
 
 /* --------------------------------------------------------------- Browser */

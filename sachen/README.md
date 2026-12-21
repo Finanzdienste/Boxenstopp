@@ -127,11 +127,45 @@ Kein eigener Code für die Sachen – die App lädt die Module von Boxenstopp
   Nach dem ersten Zeichnen `html[data-bereit="1"]` (darauf warten die
   Tests). Für die Tests: `__api`, `__takt` und `__umzugPause` im
   localStorage.
+- `push.js` – Mitteilungen (seit Sachen v26, siehe unten): Knopf unten,
+  Fenster, einmal der Hinweis in einer eigenen Liste, An- und Abmelden bei
+  Supabase.
 - `sachen.css` – nur, was die App zusätzlich braucht (Seite, Karte, Fuß).
 - `sw.js`, `manifest.webmanifest`, `icon.svg` und die PNGs; für eine lila
   Liste `manifest-lila.webmanifest`, `icon-lila.svg` und
   `icon-lila-192.png`, `icon-lila-512.png`, `icon-lila-maskable-512.png`
   (alle in `SHELL`).
+
+## Mitteilungen
+
+Seit Sachen v26 (20.12.2026, Tobi: „Ja, bau Push für ihre Sachen-App ein“ –
+für Marielle, deren Liste keine Push-Nachrichten hatte). Unten auf der Seite
+„Mitteilungen“ / „Mitteilungen an“; in einer eigenen Liste fragt die App
+einmal von selbst („Neu: Mitteilungen“ mit „Einschalten“ und „Nicht jetzt“,
+nicht, wenn ein anderes Fenster offen ist, nicht auf einem Gerät, das es
+nicht kann). Auf iPhone und iPad nur in der App vom Home-Bildschirm.
+
+- **Anmelden:** Erlaubnis, dann der öffentliche Schlüssel von der Funktion
+  `sachen-push` (GET), dann das Abo beim Push-Dienst, dann
+  `sachen_push_melden` mit einer zufälligen Kennung des Geräts, dem Namen
+  klein („marielle“), dem Gerät und der Farbe („lila“ – die Mitteilung
+  trägt dann das lila Symbol). Ohne Netz sagt Einschalten in einem Satz,
+  dass es Netz braucht.
+- **Auf dem Gerät** (`boxenstopp.sachen.push.v1`): Kennung, an/aus,
+  Schlüssel, die gemeldete Adresse, wann gemeldet, ob etwas nachzuschicken
+  ist. Beim Start und bei „online“ schickt die App Offenes nach (etwa ein
+  Ausschalten ohne Netz), meldet sich neu an, wenn sich Adresse, Name oder
+  Farbe geändert haben oder drei Tage vergangen sind, und meldet sich ab,
+  wenn Mitteilungen inzwischen verboten sind.
+- **Senden** tut nur die Funktion `sachen-push` (Repo Finanzdienste/Amy,
+  dort beschrieben): Was in `sachen_nachricht` für diese Person steht, geht
+  an alle ihre Geräte, nie doppelt, und wartet 14 Tage. Eine Nachricht legt
+  Tobi über Claude an:
+  `insert into sachen_nachricht (an, titel, text) values ('marielle', 'Neu in Sachen', '…');`
+  „Probe schicken“ im Fenster schickt eine an dieses Gerät (höchstens fünf
+  am Tag).
+- **Der Worker** zeigt eine Mitteilung (`push`: Titel, Text, Symbol nach der
+  Farbe) und öffnet beim Antippen die App (`notificationclick`).
 
 ## Service Worker
 
@@ -220,6 +254,11 @@ Amys Bereich – prüft `tests/test-umzug.mjs`.
 Verbrauch (auch ohne Netz), „Passt dazu“ in beide Richtungen, das × je Liste,
 Zurück auf dem gekommenen Weg, Löschen mit Unterlisten und Rückgängig, ein
 Bild aus der Datenbank ohne Hintergrund, „Hintergrund weg“ mit Rückgängig und
-auf unruhigem Grund, Dashboard und Aktivität. `tests/test-freistellen.mjs`
+auf unruhigem Grund, Dashboard und Aktivität. `tests/test-sachen-push.mjs` prüft
+die Mitteilungen (mit dem vollen Chromium, nachgebautem Supabase und
+Push-Dienst): Hinweis einmal bei Marielle, Einschalten mit Name, Lila und
+Abo, Probe, die Mitteilung aus dem Worker mit lila Symbol, Auffrischen nach
+drei Tagen, Aus- und Einschalten ohne Netz, entzogene Erlaubnis, Amy ohne
+Hinweis, iPhone in Safari. `tests/test-freistellen.mjs`
 prüft `../js/freistellen.js` allein (in Node und im Browser, mit erfundenen
 Bildern).

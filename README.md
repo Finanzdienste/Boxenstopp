@@ -2375,6 +2375,30 @@ VAPID über das npm-Paket `web-push`):
    Häkchen wählen, was ankommt (Einkaufsliste, Amys Rezepte, Preisalarm, Putzplan);
    „Probe schicken“ lässt den Lauf eine Probe schicken (ca. eine Minute).
 
+#### Mitteilungen in der Sachen-App (Sachen v26)
+
+Tobi (20.12.2026), nachdem Marielles Skizze eingebaut war: „Gut, dann lass
+ihr ne push Nachricht schicken dass alles eingebaut ist“ – ging nicht:
+Marielles Liste hatte keine Push-Nachrichten (`push.json` gibt es nur im
+Daten-Repo, und an das kommt sie mit ihrem Schlüssel nicht heran). Dann: „Ja,
+bau Push für ihre Sachen-App ein“.
+
+Die Sachen-App schickt darum nicht über GitHub, sondern über Supabase (das
+Projekt von „Frag mal“; Funktion `sachen-push` und
+`supabase/sql/sachen-push.sql` im Repo Finanzdienste/Amy, das Schlüsselpaar
+das von Freizeit). Unten auf der Seite „Mitteilungen“ (`sachen/push.js`):
+Einschalten meldet das Gerät mit seinem Abo, dem Namen (klein, „marielle“)
+und der Farbe an; Ausschalten meldet ab (ohne Netz kommt das nach). In
+einer eigenen Liste (Marielle) fragt die App einmal von selbst („Neu:
+Mitteilungen“, `boxenstopp.sachen.push.hinweis.v1`), in der gemeinsamen
+Liste nicht – Amy und Tobi haben Boxenstopps eigene Push-Nachrichten. Was
+ankommt, schreibt nur Tobi (über Claude, per SQL in `sachen_nachricht`):
+Eine Nachricht geht an alle Geräte dieser Person, nie doppelt, und wartet 14
+Tage auch auf ein Gerät, das sich erst später anmeldet. Die App selbst
+schickt nichts – auch nicht, wenn jemand etwas einträgt. Geprüft in
+`tests/test-sachen-push.mjs` (Seite und Service Worker, mit nachgebautem
+Supabase) und im Repo Amy in `tests/sachen-push.test.mjs` (das Senden).
+
 ### `liste.json`
 
 ```json

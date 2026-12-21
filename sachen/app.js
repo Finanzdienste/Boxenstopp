@@ -39,6 +39,9 @@
  * fehl, beim nächsten Abgleich noch einmal (frühestens nach einer Minute).
  * Das geht beliebig oft ohne Schaden.
  *
+ * Mitteilungen (seit Sachen v26): ./push.js – Anmelden bei Supabase, das
+ * Fenster und der Knopf unten; einmal ein Hinweis in einer eigenen Liste.
+ *
  * Für die Tests lassen sich über den localStorage verstellen: __api (statt
  * https://api.github.com), __takt (Abgleich in ms) und __umzugPause (die
  * Pause nach einem fehlgeschlagenen Umzug in ms, sonst 60 s – wie Boxenstopp).
@@ -55,6 +58,7 @@ import { hatInventar } from '../js/inventar.js';
 import { ladeZugang, speichereZugang, linkAusAdresse, kiAusAdresse, speichereKi, ladeKi, schluesselAus, linkExtras, kiAus, eigeneListe, ortVon, einladungsLink, KI_DATEI, geteiltenKiUebernehmen, geteiltenErsatzUebernehmen, ladeKiErsatz } from '../js/zugang.js';
 import { person, wessen } from '../js/profil.js';
 import { inventarHTML, inventarAktualisieren, klickInventar, eingabeInventar, aenderungInventar, tasteInventar, absendenInventar } from '../js/ansicht-inventar.js';
+import { pushBereit, klickPush } from './push.js';
 
 // Die Bildchen liegen eine Ebene höher (../bilder/zutaten/) – vor allem anderen, sonst zeigen sie ins Leere
 bildBasis('../');
@@ -245,6 +249,8 @@ function freigeben() {
   ohneNetz = false;
   app.listeDa = true;
   try { zeichnen(); } finally { bereit(); }
+  // Mitteilungen: der Knopf unten, die Anmeldung auffrischen, einmal der Hinweis (eigene Liste)
+  sicher('Mitteilungen', () => pushBereit({ name: besitzer(), farbe: document.documentElement.dataset.farbe || '', gast: eigen() }));
 }
 
 function beiAenderung(stand) {
@@ -346,7 +352,7 @@ function zugangSetzen(z) {
   sicher('Kopf', kopfZeichnen);
   statusZeichnen();
   zeichnen();
-  if (!z) return;
+  if (!z) { sicher('Mitteilungen', () => pushBereit({ name: '' })); return; }
   app.speicher = github({ token: z.token, name: z.name, api: apiBasis(), takt: takt(), ort: sachenOrt(ortVon(z)), art: ART_SACHEN });
   app.speicher.start((stand) => sicher('Anzeigen', () => beiAenderung(stand)), beiStatus);
   geteiltenKiHolen().catch(() => null);
@@ -485,7 +491,7 @@ function klickSachen(el) {
     case 's-abbrechen': karte = grundKarte(); karteZeichnen(); return true;
     case 's-ios-zu': dialogZu(); return true;
     case 's-ios-link': linkKopieren(el); return true;
-    default: return false;
+    default: return klickPush(el);
   }
 }
 

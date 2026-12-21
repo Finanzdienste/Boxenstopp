@@ -87,7 +87,7 @@ offline funktionieren.“ Das gilt für jede Änderung und jede neue Funktion:
   Bewerbungszentrale kopieren.
   Ohne Verbinden-Link (`#bildschirmzeit=…`) tut das Modul nichts.
 - **Finanzdienste/Amy**: Amys App „Frag mal“ und die Supabase-Funktionen, die
-  Boxenstopp nutzt (`api-kosten`, `produkt-bild`). Änderungen über einen PR;
+  Boxenstopp nutzt (`api-kosten`, `produkt-bild`, `sachen-push` für die Mitteilungen der Sachen-App). Änderungen über einen PR;
   ist die Prüfung grün und gibt es keine Konflikte, merged Claude ihn selbst.
   Funktionen spielt Claude nach den Tests selbst in Supabase ein.
 
