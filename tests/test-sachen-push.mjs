@@ -7,11 +7,12 @@
  * nachgebaut, der Push-Dienst auch (Headless-Chromium hat keinen) – die
  * Mitteilung selbst stellen die DevTools dem Service Worker zu.
  *
- * Geprüft: der Hinweis einmal (nur in einer eigenen Liste), Einschalten mit
+ * Geprüft: der Hinweis einmal (bei Marielle, seit Sachen v28 auch bei Amy –
+ * „Deren beiden Apps können ja einfach identisch sein“), Einschalten mit
  * Name, Farbe und Abo, Probe, die Mitteilung aus dem Service Worker (lila
  * Symbol), kein zweiter Hinweis, Auffrischen nach drei Tagen, ohne Netz
  * (Einschalten sagt es, Ausschalten kommt nach), Erlaubnis entzogen →
- * abgemeldet, Amy ohne Hinweis, iPhone in Safari.
+ * abgemeldet, Amy mit Hinweis wie Marielle, Tobi ohne, iPhone in Safari.
  */
 import { pruefer, starteBrowser, handy, bis, githubAttrappe, SACHEN_URL, SCHLUESSEL } from './hilfe.mjs';
 
@@ -154,7 +155,7 @@ await p.reload({ waitUntil: 'load' });
 check(await bis(() => sb.melden.length === 5, 8000) && sb.melden[4].p_an === false && await bis(async () => (await knopf(p)) === 'Mitteilungen'), 'Erlaubnis entzogen: abgemeldet, unten „Mitteilungen“');
 await h.ctx.close();
 
-// --- Amy (gemeinsame Liste): kein Hinweis von selbst, der Knopf unten ist da
+// --- Amy (gemeinsame Liste): genauso wie Marielle – einmal der Hinweis (seit Sachen v28)
 const amy = githubAttrappe();
 const sbA = supabase();
 const ha = await handy(browser, { attrappe: amy, adresse: SACHEN_URL, ohneWorker: false, skript: fakePush, rechte: ['notifications'], hinweise: true, push: sbA });
@@ -162,12 +163,25 @@ alleFehler.push(ha.fehler);
 await ha.page.evaluate((k) => localStorage.setItem('boxenstopp.zugang.v1', JSON.stringify({ token: k, name: 'Amy' })), SCHLUESSEL);
 await ha.page.reload({ waitUntil: 'load' });
 await ha.page.waitForSelector('#inv');
-await ha.page.waitForTimeout(3000);
-check(!(await offen(ha.page)) && (await knopf(ha.page)) === 'Mitteilungen' && sbA.melden.length === 0, 'Amy: kein Hinweis von selbst, unten „Mitteilungen“');
-await ha.page.click('#s-push-knopf');
+check(await bis(() => offen(ha.page), 8000) && (await ha.page.locator('#s-push-dlg').innerText()).includes('Neu') && sbA.melden.length === 0, 'Amy: der Hinweis kommt von selbst, wie bei Marielle');
 await ha.page.click('#s-push-dlg [data-act="s-push-an"]');
-check(await bis(() => sbA.melden.length === 1, 8000) && sbA.melden[0].p_wer === 'amy' && sbA.melden[0].p_farbe === '', 'Amy kann sie selbst einschalten („amy“, ohne Lila)');
+check(await bis(() => sbA.melden.length === 1, 8000) && sbA.melden[0].p_wer === 'amy' && sbA.melden[0].p_farbe === '', 'Amy schaltet sie ein („amy“, ohne Lila)');
+await ha.page.reload({ waitUntil: 'load' });
+await ha.page.waitForSelector('#inv');
+await ha.page.waitForTimeout(3000);
+check(!(await offen(ha.page)) && (await knopf(ha.page)) === 'Mitteilungen an', 'Amy, neu geladen: kein zweiter Hinweis, unten „Mitteilungen an“');
 await ha.ctx.close();
+
+// --- Tobi (gemeinsame Liste, sein Handy): kein Hinweis von selbst – er schreibt die Nachrichten; der Knopf unten ist da
+const sbT = supabase();
+const ht = await handy(browser, { attrappe: githubAttrappe(), adresse: SACHEN_URL, ohneWorker: false, skript: fakePush, rechte: ['notifications'], hinweise: true, push: sbT });
+alleFehler.push(ht.fehler);
+await ht.page.evaluate((k) => localStorage.setItem('boxenstopp.zugang.v1', JSON.stringify({ token: k, name: 'Tobi' })), SCHLUESSEL);
+await ht.page.reload({ waitUntil: 'load' });
+await ht.page.waitForSelector('#inv');
+await ht.page.waitForTimeout(3000);
+check(!(await offen(ht.page)) && (await knopf(ht.page)) === 'Mitteilungen' && sbT.melden.length === 0, 'Tobi: kein Hinweis von selbst, unten „Mitteilungen“');
+await ht.ctx.close();
 
 // --- iPhone in Safari (ohne Home-Bildschirm): kein Hinweis, das Fenster sagt, wo es geht
 const ios = await handy(browser, {

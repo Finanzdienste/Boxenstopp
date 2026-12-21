@@ -28,11 +28,23 @@
  * Supabase-Funktion produkt-bild (Repo Amy) wie eine Linkvorschau
  * (shopBild): Sie bekommt die Adresse der Seite und die Prüfsumme des
  * Schlüssels, nie den Schlüssel.
+ *
+ * Der Preis (seit v118, Tobi, 21.12.2026: „Lass noch den Preis automatisch
+ * einfügen“) kommt ins eigene Feld preis, als „4,95 € bei dm (Dez. 2026)“:
+ * erst aus Open Prices (prices.openfoodfacts.org, frei, mit CORS – Preise,
+ * die Leute in Läden fotografiert haben; nur aus Deutschland, der neueste,
+ * kein Angebotspreis – preisAusPreisen), sonst mit dem KI-Schlüssel aus einer
+ * kurzen Websuche nur nach dem Preis (rumpfPreis, preisBereinigen; mit Claude
+ * höchstens drei Suchen und zwei gelesene Seiten, ohne Claude Tavily und
+ * Gemini wie in web.js). Hat Claude die Sache ohnehin gesucht
+ * (rumpfNachschlagen), bringt diese Suche den Preis mit (gesuchtBereinigen).
+ * Ein Preis zählt nur mit Euro-Betrag und mit einer Seite, die in den Such-
+ * oder Leseergebnissen stand.
  */
 import { ANBIETER, schluesselPruefsumme } from './ki.js';
 import { WEBSUCHE, SEITE_LESEN, sichereUrl, urlSchluessel } from './amy-import.js';
 import { tagsBereinigen } from './amy.js';
-import { codeBereinigen, quelleBereinigen, MAX_NAME, MAX_MARKE, MAX_NOTIZ, MAX_FARBE } from './inventar.js';
+import { codeBereinigen, quelleBereinigen, MAX_NAME, MAX_MARKE, MAX_NOTIZ, MAX_FARBE, MAX_PREIS } from './inventar.js';
 import { MAX_LISTEN_KI } from './inventar-ki.js';
 
 export const DATENBANKEN = {
@@ -246,7 +258,7 @@ So soll die Antwort aussehen – je mehr davon, desto besser, aber nur, was wirk
 - liste: ${namen.length ? `welche dieser Listen passt – genau so geschrieben: ${namen.join(', ')}. Mit › sind Unterlisten gemeint – nimm die genaueste, die passt. Passt keine, leer.` : 'leer.'}
 - tags: bis zu vier kurze Tags, etwa Art, Farbe, Stoff oder Anlass.
 - details: kurze Angaben als „Feld: Wert“, etwa „Farbe: Schwarz“, „Größe: M“, „Material: 100 % Baumwolle“, „Inhalt: 50 ml“, „Nuance: 102“, „Passform: Regular Fit“ – höchstens acht.
-- preis: der Preis auf der Seite mit Währung, etwa „29,99 €“ – sonst leer.
+- preis: der normale Preis in Euro auf einer deutschen Shopseite, etwa „29,99 €“ – kein Angebot, kein Grundpreis je Liter oder Kilo; sonst leer.
 - beschreibung: ein, zwei Sätze, was es ist, auf Deutsch – sonst leer.
 - url: die Adresse der Seite, auf der die Nummer steht – genau so, wie sie in den Such- oder Leseergebnissen stand.
 - seite: die Seite, kurz, etwa „douglas.de“.
@@ -267,21 +279,24 @@ export function rumpfNachschlagen({ code, listen = [] }) {
   };
 }
 
-const MONATE = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.'];
+/** Stand die Seite (oder wenigstens ihre Website) in einem Such- oder Leseergebnis (quellen aus kiMitWerkzeugen)? */
+function belegt(url, quellen) {
+  const qs = (Array.isArray(quellen) ? quellen : []).map((q) => sichereUrl(q?.url)).filter(Boolean);
+  return !!url && (qs.some((q) => urlSchluessel(q) === urlSchluessel(url)) || qs.some((q) => hostVon(q) === hostVon(url)));
+}
 
 /**
  * Was Claude gefunden hat, als Treffer wie bei produktAus (ohne Bild; in der
- * Notiz die Angaben, der Preis mit Seite und Monat, die Beschreibung) – oder
- * null: nichts gefunden, oder weder die Seite noch ihre Website kam in einem
- * Such- oder Leseergebnis vor (quellen aus kiMitWerkzeugen) – das wäre
- * ausgedacht. listen: [{ id, name }]; heute für den Monat beim Preis.
+ * Notiz die Angaben und die Beschreibung, der Preis mit Seite und Monat in
+ * preis) – oder null: nichts gefunden, oder weder die Seite noch ihre Website
+ * kam in einem Such- oder Leseergebnis vor (quellen aus kiMitWerkzeugen) –
+ * das wäre ausgedacht. listen: [{ id, name }]; heute für den Monat beim Preis.
  */
 export function gesuchtBereinigen(roh, { quellen = [], listen = [], heute = new Date() } = {}) {
   const r = roh && typeof roh === 'object' ? roh : {};
   if (r.gefunden === false) return null;
   const url = sichereUrl(r.url);
-  const qs = (Array.isArray(quellen) ? quellen : []).map((q) => sichereUrl(q?.url)).filter(Boolean);
-  if (!url || !(qs.some((q) => urlSchluessel(q) === urlSchluessel(url)) || qs.some((q) => hostVon(q) === hostVon(url)))) return null;
+  if (!belegt(url, quellen)) return null;
   const name = zeile(r.name, MAX_NAME);
   const marke = zeile(r.marke, MAX_MARKE);
   if (!name && !marke) return null;
@@ -289,8 +304,8 @@ export function gesuchtBereinigen(roh, { quellen = [], listen = [], heute = new 
   const listeId = wunsch ? (listen.find((l) => String(l.name || '').trim().toLocaleLowerCase('de') === wunsch)?.id || '') : '';
   const seite = zeile(r.seite, 40) || seiteVon(url);
   const details = liste(r.details).map((d) => zeile(d, 80)).filter((d) => /^[^:]{2,30}:\s*\S/.test(d)).slice(0, 8);
-  const preis = zeile(r.preis, 30);
-  const zeilen = [details.join(' · '), preis ? `Preis: ${preis} bei ${seite} (${MONATE[heute.getMonth()]} ${heute.getFullYear()})` : '', zeile(r.beschreibung, 400)].filter(Boolean);
+  const betrag = preisBetrag(r.preis);
+  const zeilen = [details.join(' · '), zeile(r.beschreibung, 400)].filter(Boolean);
   return {
     name,
     marke,
@@ -298,11 +313,142 @@ export function gesuchtBereinigen(roh, { quellen = [], listen = [], heute = new 
     liste: listeId,
     tags: tagsBereinigen(liste(r.tags).slice(0, 4)),
     notiz: zeilen.join('\n').slice(0, MAX_NOTIZ),
+    preis: betrag ? preisText(betrag, seite, heute) : '',
     bild: '',
     klein: '',
     seite: url,
     quelle: quelleBereinigen({ name: seite, url }),
   };
+}
+
+/* -------------------------------------------------------------- Der Preis */
+
+const MONATE = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.'];
+/** Andere Währungen als Euro – so ein Preis zählt nicht. */
+const FREMD = /[$£¥₹₽]|\b(?:USD|GBP|CHF|SFr|Fr\.|PLN|zł|SEK|NOK|DKK|kr|CZK|Kč|HUF|Ft|JPY|CAD|AUD|TRY)\b/i;
+const tausender = (s) => s.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+/**
+ * Ein Euro-Betrag als „4,95 €“ (über 999 mit Punkt: „1.299,00 €“) – aus 4.95
+ * oder einem Text mit Euro wie „4,95 €“, „€ 4.95“, „ab 29,99 EUR“,
+ * „1.299,00 €“. '' ohne Betrag, ohne „€“ oder „EUR“ im Text, mit einer
+ * anderen Währung oder bei 0 und über 20.000 €.
+ */
+export function preisBetrag(v) {
+  let n = typeof v === 'number' ? v : NaN;
+  if (typeof v === 'string') {
+    const t = v.replace(/\u00a0/g, ' ');
+    if (FREMD.test(t) || !/€|\bEUR\b|\bEuro\b/i.test(t)) return '';
+    const m = t.match(/\d{1,3}(?:[.,\s]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?/);
+    if (!m) return '';
+    let z = m[0].replace(/\s/g, '');
+    const letzt = Math.max(z.lastIndexOf(','), z.lastIndexOf('.'));
+    // Ein Trennzeichen mit ein oder zwei Ziffern dahinter ist das Komma, die anderen trennen die Tausender
+    if (letzt >= 0 && z.length - letzt - 1 <= 2) z = `${z.slice(0, letzt).replace(/[.,]/g, '')}.${z.slice(letzt + 1)}`;
+    else z = z.replace(/[.,]/g, '');
+    n = Number(z);
+  }
+  if (!Number.isFinite(n) || n <= 0 || n > 20000) return '';
+  const [ganz, rest] = (Math.round(n * 100) / 100).toFixed(2).split('.');
+  return `${tausender(ganz)},${rest} €`;
+}
+
+/** „4,95 € bei dm (Dez. 2026)“ – wo und wann, so kurz, dass es ins Feld passt. */
+export function preisText(betrag, wo = '', wann = new Date()) {
+  const d = wann instanceof Date && !Number.isNaN(wann.getTime()) ? wann : new Date();
+  const ort = zeile(wo, 30);
+  return `${betrag}${ort ? ` bei ${ort}` : ''} (${MONATE[d.getMonth()]} ${d.getFullYear()})`.slice(0, MAX_PREIS);
+}
+
+/** Open Prices: Preise, die Leute in Läden fotografiert oder online gesehen haben (Open Food Facts, frei, mit CORS). */
+export const PREISE = 'https://prices.openfoodfacts.org';
+export const preiseAdresse = (code) => `${PREISE}/api/v1/prices?product_code=${encodeURIComponent(codeBereinigen(code))}&size=100&order_by=-date`;
+/** Älter als zwei Jahre zählt ein Preis nicht mehr. */
+const PREIS_ALTER = 730 * 86400000;
+
+/**
+ * Der neueste Preis aus Deutschland in der Antwort von Open Prices – als Text
+ * (preisText) oder ''. Nur Produktpreise in Euro, aus einem Laden in
+ * Deutschland oder einem Shop mit .de; im Angebot der Preis ohne Rabatt (fehlt
+ * er, zählt der Preis nicht); höchstens zwei Jahre alt.
+ */
+export function preisAusPreisen(json, { heute = new Date() } = {}) {
+  const items = Array.isArray(json?.items) ? json.items : [];
+  const da = [];
+  for (const it of items) {
+    if (!it || typeof it !== 'object' || (it.type && it.type !== 'PRODUCT')) continue;
+    const l = it.location && typeof it.location === 'object' ? it.location : {};
+    const online = l.type === 'ONLINE';
+    const deutsch = String(l.osm_address_country_code || '').toUpperCase() === 'DE' || /^(?:deutschland|germany)$/i.test(String(l.osm_address_country || '').trim()) || (online && /\.de$/.test(hostVon(l.website_url)));
+    if (!deutsch || (it.currency && String(it.currency).toUpperCase() !== 'EUR')) continue;
+    const betrag = preisBetrag(it.price_is_discounted ? Number(it.price_without_discount) : Number(it.price));
+    const wann = new Date(String(it.date || it.created || ''));
+    if (!betrag || Number.isNaN(wann.getTime()) || heute - wann > PREIS_ALTER || wann - heute > 2 * 86400000) continue;
+    da.push({ betrag, wann, wo: zeile(l.osm_brand || l.osm_name || (online ? hostVon(l.website_url) : ''), 30) });
+  }
+  da.sort((a, b) => b.wann - a.wann);
+  return da.length ? preisText(da[0].betrag, da[0].wo, da[0].wann) : '';
+}
+
+/**
+ * Den Preis zur Nummer bei Open Prices nachsehen: der Text (preisAusPreisen)
+ * oder '' (keiner bekannt). Ohne Netz, oder wenn sie nicht richtig antwortet,
+ * ein Fehler. holen ist fetch (die Tests geben ihr eigenes).
+ */
+export async function preisNachschlagen(code, { holen = (...a) => fetch(...a), signal } = {}) {
+  const c = codeBereinigen(code);
+  if (!/^\d{8,14}$/.test(c)) return '';
+  const res = await holen(preiseAdresse(c), { headers: { 'X-User-Agent': KENNUNG }, signal: signal || zeitlimit() });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return preisAusPreisen(await res.json().catch(() => null));
+}
+
+/** Für den Preis reicht weniger: höchstens drei Suchen und zwei gelesene Seiten (Rossmann nicht, CLAUDE.md). */
+export const SUCHE_PREIS = { ...WEBSUCHE, max_uses: 3 };
+export const LESEN_PREIS = { ...SEITE_LESEN(2), max_content_tokens: 8000, blocked_domains: ['rossmann.de'] };
+
+export const preisSystem = () => `Du suchst für eine App den Preis eines Produkts in Deutschland. Such mit der Websuche nach genau diesem Produkt – mit der Nummer unter dem Strichcode, wenn es eine gibt, sonst mit Marke und Name – auf deutschen Shopseiten (etwa dm, Müller, Douglas, Flaconi, Notino, Amazon.de oder dem Shop der Marke) und lies, wenn nötig, eine Produktseite mit dem Werkzeug zum Lesen von Seiten.
+
+Ein Preis zählt nur, wenn er auf einer Seite genau zu diesem Produkt steht – dieselbe Marke, dieselbe Sorte oder Farbe, dieselbe Größe – und in Euro. Nimm den normalen Preis: kein Angebot, keinen Preis im Abo oder im Set, keinen Grundpreis je Liter oder Kilo, keine gebrauchte Ware. Nichts raten, nichts schätzen: Findest du keinen, ist gefunden false.
+
+Antworte zum Schluss nur mit diesem JSON, ohne Text davor oder danach:
+{"gefunden": true, "preis": "", "url": "", "seite": ""}
+- preis: der Preis mit Währung, etwa „4,95 €“.
+- url: die Adresse der Seite mit dem Preis – genau so, wie sie in den Such- oder Leseergebnissen stand.
+- seite: der Laden kurz, etwa „dm.de“.`;
+
+/** Was die Suche über das Produkt weiß: Marke, Name, Farbe und die Nummer – nie die Notiz. */
+const preisWas = ({ code = '', name = '', marke = '', farbe = '' } = {}) => [['Marke', zeile(marke, MAX_MARKE)], ['Name', zeile(name, MAX_NAME)], ['Farbe oder Sorte', zeile(farbe, MAX_FARBE)], ['Nummer unter dem Strichcode', codeBereinigen(code)]].filter(([, w]) => w);
+
+/** Lässt sich danach suchen? Mit einer Nummer oder wenigstens Name oder Marke. */
+export const preisSuchbar = (d) => preisWas(d).some(([k]) => k !== 'Farbe oder Sorte');
+
+/** Die Anfrage an Claude (kiMitWerkzeugen, ohne Berater) nur nach dem Preis. */
+export function rumpfPreis(d) {
+  return {
+    model: ANBIETER.anthropic.modell,
+    max_tokens: 4000,
+    system: preisSystem(),
+    tools: [SUCHE_PREIS, LESEN_PREIS],
+    messages: [{ role: 'user', content: [{ type: 'text', text: `Das Produkt:\n${preisWas(d).map(([k, w]) => `${k}: ${w}`).join('\n')}` }] }],
+  };
+}
+
+/** Die Suche ohne Claude (Tavily, web.js): Marke und Name mit „Preis“, sonst die Nummer. */
+export function preisSuche(d) {
+  const w = Object.fromEntries(preisWas(d));
+  const text = [w.Marke, w.Name, w['Farbe oder Sorte']].filter(Boolean).join(' ');
+  return { q: text ? `${text} Preis` : w['Nummer unter dem Strichcode'] || '', max: 5, seiten: true };
+}
+
+/** Die Antwort der Preissuche als Text (preisText) – '' ohne Euro-Betrag oder ohne belegte Seite. */
+export function preisBereinigen(roh, { quellen = [], heute = new Date() } = {}) {
+  const r = roh && typeof roh === 'object' ? roh : {};
+  if (r.gefunden === false) return '';
+  const url = sichereUrl(r.url);
+  const betrag = preisBetrag(r.preis);
+  if (!betrag || !belegt(url, quellen)) return '';
+  return preisText(betrag, zeile(r.seite, 30) || seiteVon(url), heute);
 }
 
 /* --------------------------------------------- Das Bild von der Shopseite */

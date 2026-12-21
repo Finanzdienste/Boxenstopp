@@ -48,6 +48,13 @@
  * nach „Hab ich das schon?“; „Im Netz nachschlagen“ fragt beide, für alles,
  * was es gibt. Name, Marke und Liste nur, wenn sie noch leer sind; Tags und
  * Notiz kommen dazu. Die Sache zeigt, wo es herkommt.
+ *
+ * Den Preis (seit v118) sucht die App danach von selbst, wenn das Feld noch
+ * leer ist – auch nach „Mit KI ausfüllen“ und nach dem Scannen in einer
+ * Sache (preisFuer): erst Open Prices zur Nummer, sonst mit dem KI-Schlüssel
+ * eine kurze Websuche nur nach dem Preis. „Suchen“ am Feld sucht von Hand
+ * (und ersetzt, was dasteht). Blendet eine Liste den Preis aus, sucht sie
+ * ihn nicht.
  */
 import { app, $, $$, melde, lese, schreibe } from './kern.js';
 import { esc } from './format.js';
@@ -62,13 +69,13 @@ import { mitWebsuche } from './web.js';
 import { fotoVorbereiten } from './foto.js';
 import { jsonAus } from './amy-import.js';
 import { rumpfErkennen, erkanntBereinigen } from './inventar-ki.js';
-import { nachschlagen, rumpfNachschlagen, gesuchtBereinigen, shopBild } from './inventar-netz.js';
+import { nachschlagen, rumpfNachschlagen, gesuchtBereinigen, shopBild, preisNachschlagen, rumpfPreis, preisBereinigen, preisSuche, preisSuchbar } from './inventar-netz.js';
 import { scannen } from './scanner.js';
 import { bildZoomen } from './bildzoom.js';
 import { freistellen } from './freistellen.js';
 import {
   FOTO_PFAD, LISTEN_VORSCHLAEGE, SORTEN, MAX_NAME, MAX_MARKE, MAX_NOTIZ, MAX_LISTEN, MAX_DINGE, WERTUNG_MAX, wertungBereinigen,
-  MAX_TIEFE, MAX_FARBE, MAX_PASST, MAX_LAEDEN, MAX_LADEN, FELDER_AUS, LADEN_VORSCHLAEGE,
+  MAX_TIEFE, MAX_FARBE, MAX_PASST, MAX_LAEDEN, MAX_LADEN, MAX_PREIS, FELDER_AUS, LADEN_VORSCHLAEGE,
   neueListeId, neueDingId, fotoPfad, codeBereinigen, opInvListe, opInvListeWeg, opDing, opDingWeg,
   listenVon, dingeIn, naechsteReihe, sortiert, tagsVon, mitTag, suchen, mitCode, dingLeer, dingName, verschieben,
   elternVon, unterlisten, listenPfad, nachfahren, listenBaum, tiefeVon, dingeUnter, ausVon, ausBereinigen,
@@ -102,6 +109,7 @@ const FELD_IC = {
   verbrauch: ic('<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 4.5v3.8H16"/><path d="M12 8.5V12l2.3 1.6"/>'),
   passt: ic('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/>'),
   laeden: ic('<path d="M5.5 8.5h13l-1 11a1.5 1.5 0 0 1-1.5 1.4H8a1.5 1.5 0 0 1-1.5-1.4z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/>'),
+  preis: ic('<circle cx="12" cy="12" r="8.5"/><path d="M15.4 8.7a4 4 0 1 0 0 6.6M7.6 10.9h5.6M7.6 13.1h5.6"/>'),
   notiz: ic('<path d="M6 3.5h8.5L18 7v13.5H6z"/><path d="M14.5 3.5V7H18M8.8 11.5h6.4M8.8 15h6.4"/>'),
   code: ic('<path d="M4 6v12M7 6v12M10.5 6v12M13 6v12M16.5 6v12M20 6v12"/>'),
   name: ic('<path d="M4 7V5h16v2M12 5v14M9 19h6"/>'),
@@ -549,6 +557,7 @@ function dingAnsichtHTML(d) {
   if (!aus.has('verbrauch')) z.push(eigHTML('verbrauch', 'Verbrauch', `<div id="inv-verbrauch">${verbrauchHTML(d)}</div>`));
   if (!aus.has('passt') && passend.length) z.push(eigHTML('passt', 'Passt dazu', passend.map((x) => `<button type="button" class="inv-chip passt" data-inv-ding="${esc(x.id)}">${bildHTML(x)}<span>${esc(dingName(x))}</span></button>`).join('')));
   if (!aus.has('laeden') && d.laeden.length) z.push(eigHTML('laeden', 'Erhältlich bei', d.laeden.map((x) => filterKnopf('laden', x, 'laden')).join('')));
+  if (!aus.has('preis') && String(d.preis || '').trim()) z.push(eigHTML('preis', 'Preis', `<span class="inv-wert inv-preis-t">${esc(d.preis)}</span>`));
   if (d.code) z.push(eigHTML('code', 'Strichcode', `<span class="inv-wert inv-code-t">${esc(d.code)}</span>`));
   return `<div class="inv-ding inv-blatt" id="inv-blatt" data-id="${esc(d.id)}">
 ${zurueckHTML('inv-ding-zu')}
@@ -609,7 +618,7 @@ ${da.length < MAX_TAGS && vorschlaege.length ? `<div class="nb-tag-vorschlaege">
 function fotoTeilHTML(d, blatt = false) {
   const lauf = laeuft.get(d.id);
   const hat = !!(d.foto || vorschau.has(d.id));
-  const text = { foto: 'Foto wird gespeichert …', frei: 'Nimmt den Hintergrund weg …', ki: 'Die KI schaut es sich an …', code: 'Liest den Strichcode …', netz: 'Schlägt im Netz nach …', suche: 'Claude sucht im Internet …', bild: 'Holt das Bild vom Shop …' }[lauf] || '';
+  const text = { foto: 'Foto wird gespeichert …', frei: 'Nimmt den Hintergrund weg …', ki: 'Die KI schaut es sich an …', code: 'Liest den Strichcode …', netz: 'Schlägt im Netz nach …', suche: 'Claude sucht im Internet …', bild: 'Holt das Bild vom Shop …', preis: 'Sucht den Preis …' }[lauf] || '';
   // Mit Foto: antippen zeigt es ganz und groß, zum Hineinzoomen (bildzoom.js)
   const gross = hat ? `<button type="button" class="inv-zoom-k" data-act="inv-zoom" aria-label="Foto groß ansehen und zoomen">${bildHTML(d, true)}<span class="inv-zoom-ic" aria-hidden="true">${LUPE}</span></button>` : bildHTML(d, true);
   if (blatt) return `<div class="inv-gross">${gross}${text ? `<span class="inv-lauf" role="status">${text}</span>` : ''}</div>${d.quelle ? `<p class="fine inv-quelle">Gefunden bei <a href="${esc(d.quelle.url)}" target="_blank" rel="noopener">${esc(d.quelle.name)}</a></p>` : ''}`;
@@ -621,6 +630,17 @@ ${d.quelle ? `<p class="fine inv-quelle">Gefunden bei <a href="${esc(d.quelle.ur
 /** Eine Nummer, die sich nachschlagen lässt (8 bis 14 Ziffern). */
 const nachschlagbar = (d) => /^\d{8,14}$/.test(String(d?.code || ''));
 const fehltWas = (d) => !String(d.name || '').trim() || !String(d.marke || '').trim() || !d.foto || !String(d.notiz || '').trim();
+/** Mit einem Schlüssel (Claude, Gemini oder ein Ersatz) sucht die App auch im Internet. */
+const kiSuche = () => { const s = ladeKi(); return anbieterVon(s) === 'anthropic' || anbieterVon(s) === 'gemini' || !!ersatzSchluessel(); };
+/** Lässt sich der Preis suchen? Mit einer Nummer (Open Prices) oder mit Schlüssel und Name oder Marke. */
+const preisMoeglich = (d) => !!d && (nachschlagbar(d) || (kiSuche() && preisSuchbar(d)));
+
+/** Der Knopf „Suchen“ am Preis – nur, wenn es etwas zu suchen gibt. */
+function preisKnopfHTML(d) {
+  if (!preisMoeglich(d)) return '';
+  const lauf = laeuft.get(d.id);
+  return `<button type="button" class="amy-btn" data-act="inv-preis-suchen"${lauf ? ' disabled' : ''}>${LUPE}${lauf === 'preis' ? 'Sucht …' : String(d.preis || '').trim() ? 'Neu suchen' : 'Suchen'}</button>`;
+}
 
 /** Unter dem Strichcode: welche Sachen ihn schon tragen – sonst „Im Netz nachschlagen“. */
 function gleichHTML(d) {
@@ -647,7 +667,8 @@ ${aus.has('wertung') ? '' : `<div class="inv-feld">${feldKopf('wertung', 'Bewert
 ${aus.has('verbrauch') ? '' : `<div class="inv-feld">${feldKopf('verbrauch', 'Verbrauch', d)}<div id="inv-verbrauch">${verbrauchHTML(d)}</div></div>`}
 ${aus.has('passt') ? '' : `<div class="inv-feld">${feldKopf('passt', 'Passt dazu', d)}<div class="inv-passt-teil" id="inv-passt-teil">${passtHTML(d)}</div></div>`}
 ${aus.has('laeden') ? '' : `<div class="inv-feld">${feldKopf('laeden', 'Erhältlich bei', d)}<div class="nb-tag-teil" id="inv-laden-teil">${laedenHTML(d)}</div></div>`}
-<label class="inv-feld"><span>${FELD_IC.notiz}Notizen</span><textarea id="inv-notiz" maxlength="${MAX_NOTIZ}" placeholder="Größe, wann gekauft, was es gekostet hat …">${esc(d.notiz)}</textarea></label>
+${aus.has('preis') ? '' : `<div class="inv-feld">${feldKopf('preis', 'Preis', d)}<div class="inv-code inv-preis"><input id="inv-preis" type="text" maxlength="${MAX_PREIS}" value="${esc(d.preis || '')}" placeholder="z. B. 4,95 € bei dm" autocomplete="off" enterkeyhint="done" aria-label="Preis"><span id="inv-preis-knopf">${preisKnopfHTML(d)}</span></div></div>`}
+<label class="inv-feld"><span>${FELD_IC.notiz}Notizen</span><textarea id="inv-notiz" maxlength="${MAX_NOTIZ}" placeholder="Größe, wann gekauft …">${esc(d.notiz)}</textarea></label>
 <div class="inv-feld"><span>${FELD_IC.code}Strichcode</span><div class="inv-code"><input id="inv-code" type="text" inputmode="numeric" maxlength="40" value="${esc(d.code)}" placeholder="Nummer unter dem Strichcode" autocomplete="off" aria-label="Nummer unter dem Strichcode"><button type="button" class="amy-btn" data-act="inv-scannen" data-zweck="code">${STRICHCODE}Scannen</button></div><div id="inv-gleich">${gleichHTML(d)}</div></div>
 <div id="inv-ausgeblendet">${ausgeblendetHTML(d)}</div>
 <div class="nb-fuss"><span class="nb-stand" id="inv-stand" role="status">${esc(standText(d))}</span><button type="button" class="amy-btn inv-fertig" data-act="inv-fertig">Fertig</button><button type="button" class="btn btn-quiet" data-act="inv-ding-weg">Sache löschen</button></div>
@@ -709,9 +730,9 @@ export function inventarAktualisieren(el) {
   const d = ding(zustand.ding);
   if (offen && d && offen.dataset.id === d.id) {
     if (!timer) {
-      for (const [sel, k] of [['#inv-name', 'name'], ['#inv-marke', 'marke'], ['#inv-farbe', 'farbe'], ['#inv-notiz', 'notiz'], ['#inv-code', 'code']]) {
+      for (const [sel, k] of [['#inv-name', 'name'], ['#inv-marke', 'marke'], ['#inv-farbe', 'farbe'], ['#inv-preis', 'preis'], ['#inv-notiz', 'notiz'], ['#inv-code', 'code']]) {
         const f = el.querySelector(sel);
-        if (f && document.activeElement !== f && f.value !== d[k]) f.value = d[k];
+        if (f && document.activeElement !== f && f.value !== (d[k] || '')) f.value = d[k] || '';
       }
       const st = el.querySelector('#inv-stand');
       if (st) st.textContent = standText(d);
@@ -764,12 +785,21 @@ export function inventarAktualisieren(el) {
 }
 
 function fotoTeilNeu(id) {
+  preisKnopfNeu(id);
   const t = $('#inv-foto-teil');
   const d = ding(id);
   const offen = $('#inv-ding') || $('#inv-blatt');
   if (!t || !d || offen?.dataset.id !== id) return;
   const neu = fotoTeilHTML(d, offen.id === 'inv-blatt');
   if (t.dataset.html !== neu) { t.innerHTML = neu; t.dataset.html = neu; dateiFelderAnbinden(t); fotosEinsetzen(t); }
+}
+
+/** Der Knopf am Preis – wie das Foto bei jedem Wechsel dessen, was gerade läuft (laeuft). */
+function preisKnopfNeu(id) {
+  const k = $('#inv-preis-knopf');
+  if (!k || $('#inv-ding')?.dataset.id !== id) return;
+  const neu = preisKnopfHTML(aktuell(id) || {});
+  if (k.innerHTML !== neu) k.innerHTML = neu;
 }
 
 /* -------------------------------------------------------------- Speichern */
@@ -785,6 +815,7 @@ function ausFormular() {
     name: $('#inv-name')?.value ?? alt.name,
     marke: $('#inv-marke')?.value ?? alt.marke,
     farbe: $('#inv-farbe')?.value ?? alt.farbe,
+    preis: $('#inv-preis')?.value ?? alt.preis ?? '',
     notiz: $('#inv-notiz')?.value ?? alt.notiz,
     code: codeBereinigen($('#inv-code')?.value ?? alt.code),
     liste: wahl === undefined ? alt.liste : wahl || null,
@@ -809,7 +840,7 @@ function speichern(d) {
   const alt = ding(d.id);
   // In eine andere Liste: dort ans Ende
   const neu = alt && d.liste !== alt.liste ? { ...d, reihe: naechsteReihe(dingeIn(inv(), d.liste)) } : d;
-  if (alt && ['name', 'marke', 'farbe', 'notiz', 'code', 'liste', 'reihe', 'wertung', 'verbrauch'].every((k) => (alt[k] ?? '') === (neu[k] ?? '')) && JSON.stringify(alt.tags) === JSON.stringify(tagsBereinigen(neu.tags)) && JSON.stringify(alt.laeden || []) === JSON.stringify(laedenBereinigen(neu.laeden)) && JSON.stringify(alt.passt || []) === JSON.stringify(neu.passt || []) && JSON.stringify(alt.foto) === JSON.stringify(neu.foto || null) && JSON.stringify(alt.quelle || null) === JSON.stringify(neu.quelle || null)) return;
+  if (alt && ['name', 'marke', 'farbe', 'preis', 'notiz', 'code', 'liste', 'reihe', 'wertung', 'verbrauch'].every((k) => (alt[k] ?? '') === (neu[k] ?? '')) && JSON.stringify(alt.tags) === JSON.stringify(tagsBereinigen(neu.tags)) && JSON.stringify(alt.laeden || []) === JSON.stringify(laedenBereinigen(neu.laeden)) && JSON.stringify(alt.passt || []) === JSON.stringify(neu.passt || []) && JSON.stringify(alt.foto) === JSON.stringify(neu.foto || null) && JSON.stringify(alt.quelle || null) === JSON.stringify(neu.quelle || null)) return;
   app.aendern(opDing(neu, app.name()));
 }
 
@@ -1119,6 +1150,7 @@ async function kiAusfuellen(id) {
   if (!schluessel) { melde('Dafür braucht es einen KI-Schlüssel (Einstellungen → KI-Schlüssel).'); return; }
   laeuft.set(id, 'ki');
   fotoTeilNeu(id);
+  let erkannt = false;
   try {
     const b64 = await fotoB64(d0);
     if (!b64) throw new Error('Das Foto ist gerade nicht da – ohne Netz?');
@@ -1135,12 +1167,14 @@ async function kiAusfuellen(id) {
       for (const [sel, k] of [['#inv-name', 'name'], ['#inv-marke', 'marke'], ['#inv-farbe', 'farbe'], ['#inv-code', 'code']]) { const f = $(sel); if (f) f.value = neu[k]; }
     }
     melde(e.name ? `Erkannt: ${e.name}${e.marke ? ` (${e.marke})` : ''}` : 'Die KI hat nichts Eindeutiges erkannt.');
+    erkannt = !!(e.name || e.marke || e.code);
   } catch (err) {
     melde(err?.message || 'Die KI hat nicht geantwortet.');
   } finally {
     laeuft.delete(id);
     fotoTeilNeu(id);
   }
+  if (erkannt) preisFuer(id, { auto: true });
 }
 
 /** Den Strichcode von einem Foto lesen: erst das Gerät (BarcodeDetector), sonst die KI. '' ohne Erfolg. Auch für die Speisekammer. */
@@ -1189,7 +1223,7 @@ const gefundenText = (t) => `Gefunden: ${t.name || t.marke}${t.name && t.marke ?
 /** Zwei Treffer zusammen (Datenbank und Claude): was der erste nicht hat, vom zweiten; Tags und Notiz von beiden. */
 function zusammen(a, b) {
   if (!a || !b) return a || b;
-  return { name: a.name || b.name, marke: a.marke || b.marke, farbe: a.farbe || b.farbe || '', liste: a.liste || b.liste, tags: tagsBereinigen([...(a.tags || []), ...(b.tags || [])]), notiz: [a.notiz, b.notiz].filter(Boolean).join('\n'), bild: a.bild || b.bild, klein: a.klein || b.klein, seite: a.seite || b.seite, quelle: a.quelle || b.quelle };
+  return { name: a.name || b.name, marke: a.marke || b.marke, farbe: a.farbe || b.farbe || '', liste: a.liste || b.liste, tags: tagsBereinigen([...(a.tags || []), ...(b.tags || [])]), notiz: [a.notiz, b.notiz].filter(Boolean).join('\n'), preis: a.preis || b.preis || '', bild: a.bild || b.bild, klein: a.klein || b.klein, seite: a.seite || b.seite, quelle: a.quelle || b.quelle };
 }
 
 /** Die Notiz mit dem, was dazukommt – nur Zeilen, die noch nicht drinstehen. */
@@ -1203,8 +1237,9 @@ function notizDazu(alt, neu) {
 /**
  * Zur Nummer einer Sache nachschlagen (inventar-netz.js) und eintragen: Name,
  * Marke und Liste, wenn sie noch leer sind, dazu Tags, die Notiz (Menge,
- * Haltbarkeit, Inhaltsstoffe, Farbe, Größe, Preis …) und die Quelle – und als
- * Foto das Bild der Datenbank, wenn sie noch keins hat. vorher: der Treffer,
+ * Haltbarkeit, Inhaltsstoffe, Farbe, Größe …), der Preis, wenn er noch leer
+ * ist, und die Quelle – und als Foto das Bild der Datenbank, wenn sie noch
+ * keins hat. Bringt das keinen Preis, sucht preisFuer danach. vorher: der Treffer,
  * den „Hab ich das schon?“ schon hat; gefragt: die Datenbanken kennen die
  * Nummer nicht (nicht noch einmal fragen). Kennen sie sie nicht, sucht Claude
  * im Internet (nur mit Schlüssel von Anthropic; kostet ein paar Cent) – mit
@@ -1218,12 +1253,14 @@ async function nachschlagenFuer(id, { vorher = null, gefragt = false, alles = fa
   fotoTeilNeu(id);
   let t = vorher;
   let fehler = '';
+  let gesucht = false;
   try {
     if (!t && !gefragt) {
       try { t = await nachschlagen(code); } catch { fehler = 'Nachschlagen ging gerade nicht – ohne Netz?'; }
     }
     const schluessel = ladeKi();
     if ((!t || alles) && (anbieterVon(schluessel) === 'anthropic' || anbieterVon(schluessel) === 'gemini' || ersatzSchluessel())) {
+      gesucht = true;
       laeuft.set(id, 'suche');
       fotoTeilNeu(id);
       const listen = listenBaum(inv()).map(({ l }) => ({ id: l.id, name: pfadName(l.id) }));
@@ -1247,25 +1284,77 @@ async function nachschlagenFuer(id, { vorher = null, gefragt = false, alles = fa
     if (!still) melde(fehler || `Zu ${code} nichts gefunden – ${d.foto ? 'trag es von Hand ein' : `mach ein Foto${ladeKi() ? ', die KI erkennt es' : ''}`}.`);
     return;
   }
-  // Name, Marke und Liste nur, wenn sie noch leer sind; Tags und Notiz kommen dazu
-  const neu = { ...d, name: d.name.trim() ? d.name : t.name, marke: d.marke.trim() ? d.marke : t.marke, farbe: String(d.farbe || '').trim() ? d.farbe : t.farbe || '', tags: tagsBereinigen([...(d.tags || []), ...(t.tags || [])]), notiz: notizDazu(d.notiz, t.notiz), liste: liste(d.liste) ? d.liste : t.liste || d.liste, quelle: d.quelle || t.quelle };
+  // Name, Marke, Farbe, Preis und Liste nur, wenn sie noch leer sind; Tags und Notiz kommen dazu
+  const neu = { ...d, name: d.name.trim() ? d.name : t.name, marke: d.marke.trim() ? d.marke : t.marke, farbe: String(d.farbe || '').trim() ? d.farbe : t.farbe || '', preis: String(d.preis || '').trim() ? d.preis : t.preis || '', tags: tagsBereinigen([...(d.tags || []), ...(t.tags || [])]), notiz: notizDazu(d.notiz, t.notiz), liste: liste(d.liste) ? d.liste : t.liste || d.liste, quelle: d.quelle || t.quelle };
   timerFuer(id);
   speichern(neu);
   if (liste(neu.liste) && neu.liste !== d.liste && zustand.ding === id) { zustand.liste = neu.liste; merken(); }
   if ($('#inv-ding')?.dataset.id === id) {
-    for (const [sel, k] of [['#inv-name', 'name'], ['#inv-marke', 'marke'], ['#inv-farbe', 'farbe'], ['#inv-notiz', 'notiz']]) { const f = $(sel); if (f) f.value = neu[k]; }
+    for (const [sel, k] of [['#inv-name', 'name'], ['#inv-marke', 'marke'], ['#inv-farbe', 'farbe'], ['#inv-preis', 'preis'], ['#inv-notiz', 'notiz']]) { const f = $(sel); if (f) f.value = neu[k]; }
   }
   melde(gefundenText(t));
-  if (d.foto || vorschau.has(id)) return;
-  // Das Bild: aus der Datenbank, sonst – hat Claude eine Shopseite gefunden – deren Hauptbild
-  let blob = t.bild || t.klein ? await bildHolen(t) : null;
-  const schluessel = ladeKi();
-  if (!blob && t.seite && anbieterVon(schluessel) === 'anthropic' && !laeuft.has(id)) {
-    laeuft.set(id, 'bild');
-    fotoTeilNeu(id);
-    try { blob = await shopBild(t.seite, { schluessel }); } finally { laeuft.delete(id); fotoTeilNeu(id); }
+  if (!d.foto && !vorschau.has(id)) {
+    // Das Bild: aus der Datenbank, sonst – hat Claude eine Shopseite gefunden – deren Hauptbild
+    let blob = t.bild || t.klein ? await bildHolen(t) : null;
+    const schluessel = ladeKi();
+    if (!blob && t.seite && anbieterVon(schluessel) === 'anthropic' && !laeuft.has(id)) {
+      laeuft.set(id, 'bild');
+      fotoTeilNeu(id);
+      try { blob = await shopBild(t.seite, { schluessel }); } finally { laeuft.delete(id); fotoTeilNeu(id); }
+    }
+    if (blob && aktuell(id) && !aktuell(id).foto && !vorschau.has(id)) await fotoSetzen(id, blob, { still: true, frei: true });
   }
-  if (blob && aktuell(id) && !aktuell(id).foto && !vorschau.has(id)) await fotoSetzen(id, blob, { still: true, frei: true });
+  // Kein Preis dabei: danach suchen – hat Claude eben schon gesucht (und keinen gefunden), nur noch in Open Prices
+  if (!String(neu.preis || '').trim()) preisFuer(id, { auto: true, ohneKi: gesucht });
+}
+
+/**
+ * Den Preis suchen (inventar-netz.js): erst Open Prices zur Nummer, sonst –
+ * mit einem KI-Schlüssel – die kurze Websuche nur nach dem Preis (ohneKi:
+ * nicht, Claude hat eben schon gesucht). Von selbst (auto) nur, wenn das Feld
+ * leer ist und die Liste den Preis nicht ausgeblendet hat, und ohne Meldung,
+ * wenn nichts kommt; von Hand („Suchen“ am Feld) ersetzt er, was dasteht. Die
+ * Suche braucht Netz – ohne sagt die App das, statt sie vorzumerken.
+ */
+async function preisFuer(id, { auto = false, ohneKi = false } = {}) {
+  const d0 = aktuell(id);
+  if (!d0 || laeuft.has(id)) return;
+  if (auto && (String(d0.preis || '').trim() || ausFuer(d0).has('preis'))) return;
+  if (!preisMoeglich(d0)) { if (!auto) melde('Für den Preis braucht es einen Strichcode – oder Name oder Marke und einen KI-Schlüssel.'); return; }
+  if (navigator.onLine === false) { if (!auto) melde('Den Preis sucht die App nur mit Netz.'); return; }
+  laeuft.set(id, 'preis');
+  fotoTeilNeu(id);
+  let preis = '';
+  let fehler = '';
+  try {
+    if (nachschlagbar(d0)) {
+      try { preis = await preisNachschlagen(d0.code); } catch { fehler = 'Den Preis sucht die App nur mit Netz.'; }
+    }
+    if (!preis && !ohneKi && kiSuche() && preisSuchbar(d0)) {
+      try {
+        // Mit Claude sucht Claude; sonst Tavily (rezept-web) und Gemini (web.js)
+        const a = await mitWebsuche(rumpfPreis(d0), { schluessel: ladeKi(), berater: false, suche: preisSuche(d0) });
+        preis = preisBereinigen(jsonAus(a.text), { quellen: a.quellen });
+        fehler = '';
+      } catch (e) {
+        if (e?.art !== 'web') fehler = e?.message || 'Die Preissuche hat nicht geklappt.';
+      }
+    }
+  } finally {
+    laeuft.delete(id);
+    fotoTeilNeu(id);
+  }
+  const d = aktuell(id);
+  if (!d) return;
+  if (!preis) { if (!auto) melde(fehler || 'Keinen Preis gefunden – trag ihn gern selbst ein.'); return; }
+  // Von selbst nur in ein leeres Feld – inzwischen könnte jemand selbst einen eingetragen haben
+  if (auto && String(d.preis || '').trim()) return;
+  timerFuer(id);
+  speichern({ ...d, preis });
+  const f = $('#inv-preis');
+  if (f && $('#inv-ding')?.dataset.id === id) f.value = preis;
+  preisKnopfNeu(id);
+  melde(`Preis: ${preis}`);
 }
 
 /** Was der Scanner gebracht hat: den Code, den das Gerät im Live-Bild gelesen hat, sonst den vom Foto. */
@@ -1300,6 +1389,7 @@ async function codeFuerDing(id, quelle) {
   const andere = mitCode(inv(), code).filter((x) => x.id !== id);
   melde(andere.length ? `${code} – das gibt es schon: ${dingName(andere[0])}` : `Strichcode ${code}`);
   if (!andere.length && fehltWas(d)) nachschlagenFuer(id, { still: !!d.name.trim() });
+  else if (!andere.length) preisFuer(id, { auto: true });
 }
 
 /** Eine Sache öffnen (aus „Hab ich das schon?“ oder dem Scannen in einer Liste). */
@@ -1462,6 +1552,7 @@ export function klickInventar(el) {
     case 'inv-zoom': fotoGross(zustand.ding); return true;
     case 'inv-ki': inventarJetztSpeichern(); kiAusfuellen(zustand.ding); return true;
     case 'inv-nachschlagen': inventarJetztSpeichern(); nachschlagenFuer(zustand.ding, { alles: true }); return true;
+    case 'inv-preis-suchen': inventarJetztSpeichern(); preisFuer(zustand.ding); return true;
     case 'inv-scan-zu': scanZeigen(null); return true;
     case 'inv-scannen': inventarJetztSpeichern(); scannerOeffnen(d.zweck); return true;
     case 'inv-scan-knopf': { const aktion = scan?.aktion; scanZeigen(null); aktion?.(); return true; }
@@ -1471,9 +1562,10 @@ export function klickInventar(el) {
 
 /** Tippen: in der Sache später speichern, im Tag-Feld macht ein Komma den Tag fertig, die Suche sucht. */
 export function eingabeInventar(ziel) {
-  if (['inv-name', 'inv-marke', 'inv-farbe', 'inv-notiz', 'inv-code'].includes(ziel.id)) {
+  if (['inv-name', 'inv-marke', 'inv-farbe', 'inv-preis', 'inv-notiz', 'inv-code'].includes(ziel.id)) {
     spaeterSpeichern();
     if (ziel.id === 'inv-code') { const g = $('#inv-gleich'); const x = ausFormular(); if (g && x) g.innerHTML = gleichHTML(x); }
+    if (['inv-name', 'inv-marke', 'inv-code', 'inv-preis'].includes(ziel.id) && zustand.ding) preisKnopfNeu(zustand.ding);
     return true;
   }
   if (ziel.id === 'inv-tag-text') {
@@ -1548,7 +1640,7 @@ export function tasteInventar(ziel) {
   if (ziel?.id === 'inv-tag-text') { if (ziel.value.trim()) tagDazu(ziel.value); return true; }
   if (ziel?.id === 'inv-name') { $('#inv-marke')?.focus(); return true; }
   if (ziel?.id === 'inv-marke') { ($('#inv-farbe') || ziel).focus(); if (!$('#inv-farbe')) ziel.blur(); return true; }
-  if (ziel?.id === 'inv-farbe') { ziel.blur(); return true; }
+  if (ziel?.id === 'inv-farbe' || ziel?.id === 'inv-preis') { ziel.blur(); return true; }
   if (ziel?.id === 'inv-laden-text') { if (ziel.value.trim()) ladenDazu(ziel.value); return true; }
   if (ziel?.id === 'inv-passt-text') {
     // Enter: den ersten Treffer verbinden

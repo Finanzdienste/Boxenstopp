@@ -750,8 +750,11 @@ await sc.evaluate((c) => { window.__code = c; }, SCHUHE);
 await sc.click('[data-act="inv-scannen"][data-zweck="neu"]');
 check(await bis(() => { const d = mitNummer(SCHUHE); return d?.name === 'Wanderschuhe Grau' && d.marke === 'Bergfest' && d.quelle?.url === SEITE && d.liste === makeupId; }, 10000), 'Kennt keine Datenbank die Nummer: mit dem Schlüssel von Anthropic sucht Claude (nachgebaut) – Name, Marke, die Seite als Quelle');
 check(await bis(() => FOTO_PFAD.test(mitNummer(SCHUHE)?.foto?.pfad || '') && /\.png$/.test(mitNummer(SCHUHE).foto.pfad) && gh.zustand.roh[mitNummer(SCHUHE).foto.pfad]?.subarray(0, 4).toString('hex') === '89504e47', 8000) && shop.anfragen.length === 1 && shop.anfragen[0].rumpf.seite === SEITE && shop.anfragen[0].kopf['x-schluessel-hash'] === createHash('sha256').update(AKEY).digest('hex') && !JSON.stringify(shop.anfragen[0]).includes(AKEY), 'das Bild der Shopseite (Funktion produkt-bild, nachgebaut) ist ihr Foto – an die Funktion nur die Seite und die Prüfsumme');
-const suche = claude.anfragen.find((x) => Array.isArray(x.rumpf.tools));
+const suche = claude.anfragen.find((x) => Array.isArray(x.rumpf.tools) && /^Die Nummer unter dem Strichcode/.test(x.rumpf.messages?.[0]?.content?.[0]?.text || ''));
 check(suche?.kopf['x-api-key'] === AKEY && suche.rumpf.messages[0].content[0].text.endsWith(SCHUHE) && !JSON.stringify(suche.rumpf).includes('Blümchenbluse'), 'an Claude nur die Nummer (und die Namen der Listen) – nichts von den Sachen');
+// Den Lippenstift kannte die Datenbank, einen Preis hatte sie nicht: danach fragt Claude nur nach dem Preis (v118) – mit Marke, Name und Nummer
+const preisFrage = claude.anfragen.find((x) => /^Das Produkt:/.test(x.rumpf.messages?.[0]?.content?.[0]?.text || ''));
+check(!!preisFrage && preisFrage.rumpf.messages[0].content[0].text.includes(`Nummer unter dem Strichcode: ${LIPPEN}`) && preisFrage.rumpf.tools.map((t) => t.name).join() === 'web_search,web_fetch' && !JSON.stringify(preisFrage.rumpf).includes('Blümchenbluse'), 'nach dem Lippenstift: Claude sucht nur den Preis – mit Marke, Name und Nummer, nichts von den Sachen');
 
 await sc.click('[data-act="inv-ding-zu"]');
 await sc.click('[data-act="inv-ding-neu"]');

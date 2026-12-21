@@ -227,6 +227,8 @@ export function githubMehrere(...attrappen) {
 export const TIER_HOSTS = /random\.dog|dog\.ceo|thecatapi|cataas|randomfox|bunnies|capy\.lol|bilder\.test/;
 /** Die offenen Produktdatenbanken (Open Beauty Facts & Co.) und ihre Bilder – in den Tests nie die echten. */
 export const DATENBANK_HOSTS = /^https:\/\/(?:world|images)\.open(?:beauty|food|products|petfood)facts\.org\//;
+/** Open Prices (inventar-netz.js preisNachschlagen) – in den Tests nie das echte. */
+export const PREISE_HOST = /^https:\/\/prices\.openfoodfacts\.org\//;
 /** Die Supabase-Funktionen (Kosten melden, Bilder von Shopseiten) – in den Tests nie die echten. */
 export const FUNKTIONEN = /^https:\/\/[a-z0-9]+\.supabase\.co\/functions\//;
 /** Wikipedia und Wikimedia (Bilder zu Gerichten, speisekarte.js) – kein Test fragt die echten. */
@@ -270,10 +272,11 @@ export function tierAttrappe() {
  * `bereit` der CSS-Selektor, auf den nach dem Laden gewartet wird – in
  * Boxenstopp die Boxen, in der Sachen-App html[data-bereit] (setzt sie nach
  * dem ersten Zeichnen, auch ohne Zugang); false wartet auf nichts.
+ * `preise` antwortet für Open Prices (sonst geht dorthin nichts durch).
  * Die einmaligen Hinweise (Dashboard, Sachen als eigene App, Kochen nach Gefühl) gelten als
  * gesehen – außer mit `hinweise: true`.
  */
-export async function handy(browser, { attrappe = null, tiere = null, datenbank = null, bildschirmzeit = null, aktiv = null, takt = 400, adresse = APP_URL, bereit = String(adresse).includes('/sachen/') ? 'html[data-bereit]' : '#grid .box', viewport = { width: 390, height: 844 }, ohneWorker = true, userAgent = undefined, skript = null, rechte = null, hinweise = false, fotos = {}, push = null, lebenszeichen = null } = {}) {
+export async function handy(browser, { attrappe = null, tiere = null, datenbank = null, bildschirmzeit = null, aktiv = null, takt = 400, adresse = APP_URL, bereit = String(adresse).includes('/sachen/') ? 'html[data-bereit]' : '#grid .box', viewport = { width: 390, height: 844 }, ohneWorker = true, userAgent = undefined, skript = null, rechte = null, hinweise = false, fotos = {}, push = null, lebenszeichen = null, preise = null } = {}) {
   const ctx = await browser.newContext({ viewport, locale: 'de-DE', serviceWorkers: ohneWorker ? 'block' : 'allow', ...(userAgent ? { userAgent } : {}) });
   if (skript) await ctx.addInitScript(skript);
   // z. B. ['notifications', 'clipboard-read', 'clipboard-write'] – Headless-Chromium verweigert Mitteilungen sonst
@@ -282,6 +285,7 @@ export async function handy(browser, { attrappe = null, tiere = null, datenbank 
   else await ctx.route('https://api.github.com/**', (r) => r.abort('blockedbyclient'));
   await ctx.route(TIER_HOSTS, tiere ? tiere.route : (r) => r.abort('blockedbyclient'));
   await ctx.route(DATENBANK_HOSTS, datenbank ? datenbank.route : (r) => r.abort('blockedbyclient'));
+  await ctx.route(PREISE_HOST, preise ? preise.route : (r) => r.abort('blockedbyclient'));
   await ctx.route(FUNKTIONEN, (r) => r.abort('blockedbyclient'));
   await ctx.route(WIKI_HOSTS, (r) => r.abort('blockedbyclient'));
   await ctx.route(BILDSCHIRMZEIT, bildschirmzeit ? bildschirmzeit.route : (r) => r.abort('blockedbyclient'));

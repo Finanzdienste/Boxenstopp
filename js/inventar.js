@@ -5,7 +5,7 @@
  * (ansicht-inventar.js). In liste.json unter `inventar`:
  *
  *   { listen: { 'sl-…': { id, name, bild, eltern, aus, reihe, at, geaendert, by } },
- *     dinge:  { 'sd-…': { id, liste, name, marke, farbe, notiz, tags, laeden, passt, verbrauch, code, foto, quelle, wertung, reihe, at, geaendert, by } } }
+ *     dinge:  { 'sd-…': { id, liste, name, marke, farbe, notiz, tags, laeden, passt, verbrauch, preis, code, foto, quelle, wertung, reihe, at, geaendert, by } } }
  *
  * bild ist das Bildchen der Liste (Fluent Emoji, INVENTAR_BILDER in
  * bilder.js), reihe die eigene Reihenfolge (kleinere zuerst), code die Nummer
@@ -27,6 +27,12 @@
  * oft benutzt), passt (ids anderer Sachen, die dazu passen – „zum Lipgloss
  * muss ich ja wissen, welcher Lipliner dazu passt“; gilt in beide Richtungen,
  * passendeZu) und laeden (wo es das gibt, „Rossmann, DM“).
+ *
+ * Seit v118: preis ist ein Text wie „4,95 € bei dm (Dez. 2026)“ – die App
+ * füllt ihn beim Nachschlagen von selbst (inventar-netz.js preisAusPreisen,
+ * gesuchtBereinigen, preisBereinigen; Tobi, 21.12.2026: „Lass noch den Preis
+ * automatisch einfügen“), man kann ihn ändern. Vorher stand ein gefundener
+ * Preis als Zeile in der Notiz.
  *
  * Wie die Notizblätter wird eine Liste oder eine Sache immer ganz geschrieben;
  * eine noch nicht gesendete Fassung ersetzt die vorige (ersetzt), und eine
@@ -56,8 +62,9 @@ export const MAX_VERBRAUCH = 99999;
 export const MAX_PASST = 20;
 export const MAX_LAEDEN = 12;
 export const MAX_LADEN = 30;
+export const MAX_PREIS = 60;
 /** Felder, die eine Liste weglassen kann (aus) – mit ihrem Namen. */
-export const FELDER_AUS = [['farbe', 'Farbe'], ['wertung', 'Bewertung'], ['verbrauch', 'Verbrauch'], ['passt', 'Passt dazu'], ['laeden', 'Erhältlich bei']];
+export const FELDER_AUS = [['farbe', 'Farbe'], ['wertung', 'Bewertung'], ['verbrauch', 'Verbrauch'], ['passt', 'Passt dazu'], ['laeden', 'Erhältlich bei'], ['preis', 'Preis']];
 /** Läden zum Antippen, bis eigene da sind. */
 export const LADEN_VORSCHLAEGE = ['dm', 'Rossmann', 'Müller', 'Douglas', 'Aldi', 'Lidl', 'H&M', 'Zara', 'Amazon'];
 /** Zum Anfangen – antippen legt die Liste an. */
@@ -174,6 +181,7 @@ export function dingBereinigen(d) {
     laeden: laedenBereinigen(d.laeden),
     passt: passtBereinigen(d.passt, d.id),
     verbrauch: verbrauchBereinigen(d.verbrauch),
+    preis: einzeilig(d.preis, MAX_PREIS),
     code: codeBereinigen(d.code),
     foto: fotoBereinigen(d.foto),
     quelle: quelleBereinigen(d.quelle),
@@ -205,10 +213,10 @@ export const hatInventar = (x) => !!x && (Object.keys(x.listen || {}).length > 0
 /** Eine Liste anlegen oder ändern – immer ganz: { id, name, bild, eltern, aus, reihe }. */
 export const opInvListe = (l, by, at = jetzt()) => ({ typ: 'invListe', l: { id: l.id, name: einzeilig(l.name, MAX_NAME), bild: l.bild, eltern: LISTE_ID.test(String(l.eltern)) ? l.eltern : null, aus: ausBereinigen(l.aus), reihe: reiheVon(l.reihe) }, by: by || null, at, ersetzt: `invListe:${l.id}` });
 export const opInvListeWeg = (id, at = jetzt()) => ({ typ: 'invListeWeg', id, at });
-/** Eine Sache anlegen oder ändern – immer ganz: { id, liste, name, marke, farbe, notiz, tags, laeden, passt, verbrauch, code, foto, quelle, wertung, reihe }. */
+/** Eine Sache anlegen oder ändern – immer ganz: { id, liste, name, marke, farbe, notiz, tags, laeden, passt, verbrauch, preis, code, foto, quelle, wertung, reihe }. */
 export const opDing = (d, by, at = jetzt()) => ({
   typ: 'ding',
-  d: { id: d.id, liste: d.liste || null, name: einzeilig(d.name, MAX_NAME), marke: einzeilig(d.marke, MAX_MARKE), farbe: einzeilig(d.farbe, MAX_FARBE), notiz: kurz(d.notiz, MAX_NOTIZ), tags: tagsBereinigen(d.tags), laeden: laedenBereinigen(d.laeden), passt: passtBereinigen(d.passt, d.id), verbrauch: verbrauchBereinigen(d.verbrauch), code: codeBereinigen(d.code), foto: fotoBereinigen(d.foto), quelle: quelleBereinigen(d.quelle), wertung: wertungBereinigen(d.wertung), reihe: reiheVon(d.reihe) },
+  d: { id: d.id, liste: d.liste || null, name: einzeilig(d.name, MAX_NAME), marke: einzeilig(d.marke, MAX_MARKE), farbe: einzeilig(d.farbe, MAX_FARBE), notiz: kurz(d.notiz, MAX_NOTIZ), tags: tagsBereinigen(d.tags), laeden: laedenBereinigen(d.laeden), passt: passtBereinigen(d.passt, d.id), verbrauch: verbrauchBereinigen(d.verbrauch), preis: einzeilig(d.preis, MAX_PREIS), code: codeBereinigen(d.code), foto: fotoBereinigen(d.foto), quelle: quelleBereinigen(d.quelle), wertung: wertungBereinigen(d.wertung), reihe: reiheVon(d.reihe) },
   by: by || null,
   at,
   ersetzt: `ding:${d.id}`,
@@ -421,7 +429,7 @@ export function mitCode(inv, code) {
 }
 
 /** Nichts eingetragen – eine neue, leere Sache verschwindet wieder, wenn man sie verlässt. */
-export const dingLeer = (d) => !d || (!String(d.name || '').trim() && !String(d.marke || '').trim() && !String(d.farbe || '').trim() && !String(d.notiz || '').trim() && !(d.tags || []).length && !(d.laeden || []).length && !(d.passt || []).length && !verbrauchBereinigen(d.verbrauch) && !d.code && !d.foto && !wertungBereinigen(d.wertung));
+export const dingLeer = (d) => !d || (!String(d.name || '').trim() && !String(d.marke || '').trim() && !String(d.farbe || '').trim() && !String(d.notiz || '').trim() && !(d.tags || []).length && !(d.laeden || []).length && !(d.passt || []).length && !verbrauchBereinigen(d.verbrauch) && !String(d.preis || '').trim() && !d.code && !d.foto && !wertungBereinigen(d.wertung));
 
 /** Name fürs Anzeigen – ohne Namen die Marke. */
 export const dingName = (d) => String(d?.name || '').trim() || String(d?.marke || '').trim() || 'Ohne Namen';

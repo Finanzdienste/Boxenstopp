@@ -4,7 +4,7 @@
  * tests/test-gaeste.mjs prüft es in Node.
  *
  *   inhaltVon(stand, { hilfe, heute }) → {
- *     sachen:   { anzahl, listen: [{ id, name, bild, dinge: [{ id, name, marke, farbe, tags, notiz, foto, code, quelle, wertung }] }] }
+ *     sachen:   { anzahl, listen: [{ id, name, bild, dinge: [{ id, name, marke, farbe, preis, tags, notiz, foto, code, quelle, wertung }] }] }
  *               (eigene Reihenfolge, Unterlisten unter ihrer Liste mit dem Weg als Namen
  *               – „Make-up › Lippen“; Sachen ohne Liste zuletzt unter „Ohne Liste“)
  *     einkauf:  { offen: [Name], erledigt: n }     die Einkaufsliste (offen nach Namen)
@@ -37,6 +37,7 @@ const dingKurz = (d) => ({
   name: dingName(d),
   marke: String(d.name || '').trim() ? d.marke : '',
   farbe: d.farbe || '',
+  preis: d.preis || '',
   tags: d.tags || [],
   notiz: d.notiz || '',
   foto: d.foto?.pfad || '',

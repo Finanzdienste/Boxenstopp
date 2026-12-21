@@ -250,11 +250,14 @@ function freigeben() {
   ohneNetz = false;
   app.listeDa = true;
   try { zeichnen(); } finally { bereit(); }
-  // Mitteilungen: der Knopf unten, die Anmeldung auffrischen, einmal der Hinweis (eigene Liste)
-  sicher('Mitteilungen', () => pushBereit({ name: besitzer(), farbe: document.documentElement.dataset.farbe || '', gast: eigen() }));
-  // Für Tobis „Meine Apps“: wann die App offen ist (v27, ./lebenszeichen.js) – in einer eigenen Liste der Gast, sonst wer
-  // verbunden ist (person() hieße dort immer „Amy“, auch wenn Tobi selbst hineinschaut)
-  sicher('Lebenszeichen', () => lebenszeichenStart(eigen() ? besitzer() : String(app.zugang?.name || '').trim() || person()));
+  // Wer dieses Gerät benutzt: in einer eigenen Liste der Gast, sonst wer verbunden ist (person() hieße dort immer
+  // „Amy“, auch wenn Tobi selbst hineinschaut)
+  const wer = eigen() ? besitzer() : String(app.zugang?.name || '').trim() || person();
+  // Mitteilungen: der Knopf unten, die Anmeldung auffrischen, einmal der Hinweis – bei Amy wie bei Marielle (Sachen v28),
+  // an dieses Gerät, nicht an die, deren Sachen es sind (sonst bekäme Tobis Handy, was für Amy ist)
+  sicher('Mitteilungen', () => pushBereit({ name: wer, farbe: document.documentElement.dataset.farbe || '', gast: eigen() }));
+  // Für Tobis „Meine Apps“: wann die App offen ist (v27, ./lebenszeichen.js)
+  sicher('Lebenszeichen', () => lebenszeichenStart(wer));
 }
 
 function beiAenderung(stand) {

@@ -23,7 +23,9 @@
  * Tage), und sind Mitteilungen inzwischen verboten, meldet sie sich ab.
  *
  * Einmal ein Hinweis „Neu: Mitteilungen“ (boxenstopp.sachen.push.hinweis.v1),
- * nur in einer eigenen Liste (Marielle), wenn das Gerät es kann.
+ * wenn das Gerät es kann – bei Marielle und seit Sachen v28 auch bei Amy
+ * (Tobi, 21.12.2026: „Amy will übrigens alles ganz genauso. Deren beiden Apps
+ * können ja einfach identisch sein“), nicht auf Tobis Handy.
  */
 import { $, lese, schreibe, melde } from '../js/kern.js';
 import { esc } from '../js/format.js';
@@ -259,7 +261,7 @@ function fensterZu() {
   if (el?.open) { if (typeof el.close === 'function') el.close(); else el.removeAttribute('open'); }
 }
 
-/** Einmal, in einer eigenen Liste, wenn das Gerät es kann – erst, wenn kein anderes Fenster offen ist. */
+/** Einmal, wenn das Gerät es kann – erst, wenn kein anderes Fenster offen ist. */
 function hinweisWennFrei(n = 0) {
   if (pushAn() || lese(PUSH_HINWEIS, false)) return;
   if (document.querySelector('dialog[open]')) { if (n < 30) setTimeout(() => hinweisWennFrei(n + 1), 4000); return; }
@@ -275,7 +277,8 @@ export function pushBereit({ name, farbe = '', gast = false }) {
   ich = { wer: werAus(name), farbe: farbe === 'lila' ? 'lila' : '', gast };
   knopfZeichnen();
   pushAuffrischen();
-  if (hinweisGeprueft || !ich.wer || !gast) return;
+  // Bei Amy wie bei Marielle (seit Sachen v28) – Tobi schreibt die Nachrichten, ihm zeigt die App den Hinweis nicht
+  if (hinweisGeprueft || !ich.wer || ich.wer === 'tobi') return;
   hinweisGeprueft = true;
   if (!geraetArt() && !pushAn() && !lese(PUSH_HINWEIS, false)) setTimeout(() => hinweisWennFrei(), 1200);
 }

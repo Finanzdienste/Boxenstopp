@@ -787,8 +787,8 @@ Die Teile:
     Datenbank die Nummer und ist ein Schlüssel von **Anthropic** eingetragen,
     sucht **Claude im Internet** und liest die Produktseite (höchstens fünf
     Suchen und drei Seiten, ohne Berater, ein paar Cent): Name, Marke, Tags,
-    in die Notiz Farbe, Größe, Material und was sonst dasteht, der Preis mit
-    Seite und Monat und eine kurze Beschreibung. Ein Treffer zählt nur, wenn
+    der Preis (seit v118 ins Feld Preis, siehe unten), in die Notiz Farbe,
+    Größe, Material und was sonst dasteht und eine kurze Beschreibung. Ein Treffer zählt nur, wenn
     seine Seite oder wenigstens die Website in den Such- oder
     Leseergebnissen stand. Das Hauptbild der Shopseite kann der Browser
     nicht holen (CORS), und Claude bekommt Seiten nur als Text – das holt die
@@ -806,6 +806,37 @@ Die Teile:
     „Eintragen“; **Im Netz nachschlagen** unter dem Strichcode fragt beide –
     Datenbank und Claude – für alles, was es gibt. An die Datenbanken geht nur
     die Nummer, an Claude die Nummer und die Namen der Listen.
+  - **Der Preis** (v118 / Sachen v28 – Tobi, 21.12.2026: „Lass noch den
+    Preis automatisch einfügen“): Jede Sache hat ein Feld **Preis**, etwa
+    „4,95 € bei dm (Dez. 2026)“ – bis v117 stand ein gefundener Preis als
+    Zeile „Preis: …“ in der Notiz. Die App füllt es von selbst, solange es
+    leer ist: nach dem Nachschlagen (Scannen, „Eintragen“, „Im Netz
+    nachschlagen“), nach „Mit KI ausfüllen“ und nach dem Scannen in einer
+    Sache (`preisFuer` in `js/ansicht-inventar.js`). Zuerst **Open Prices**
+    (`prices.openfoodfacts.org`, von Open Food Facts: Preise, die Leute in
+    Läden fotografiert oder online gesehen haben – frei, mit CORS, nur die
+    Nummer, `X-User-Agent` wie oben): der neueste aus Deutschland, im
+    Angebot der normale Preis, nur Produktpreise in Euro, höchstens zwei
+    Jahre alt (`preisAusPreisen`). Für Deutschland ist das noch dünn (die
+    meisten Preise dort sind aus Frankreich), darum sonst mit dem
+    KI-Schlüssel eine kurze **Websuche nur nach dem Preis** (`rumpfPreis`:
+    höchstens drei Suchen und zwei gelesene Seiten, Rossmann wird nicht
+    gelesen, ohne Berater; an Claude nur Marke, Name, Farbe und Nummer, nie
+    die Notiz; ohne Claude Tavily und Gemini wie oben). Ein Preis zählt nur
+    in Euro und mit einer Seite, die in den Such- oder Leseergebnissen stand
+    (`preisBereinigen`). Hat Claude die Sache ohnehin gesucht, bringt diese
+    Suche den Preis mit – findet sie keinen, fragt die App nur noch Open
+    Prices, keine zweite Suche. **Suchen** am Feld sucht von Hand und
+    ersetzt, was dasteht (mit Preis heißt der Knopf „Neu suchen“); eintippen
+    geht immer. Ohne Netz sagt die App „Den Preis sucht die App nur mit
+    Netz.“ – eine Suche merkt sie sich nicht vor (CLAUDE.md „Offline
+    zuerst“). Braucht eine Liste keinen Preis (Tee), blendet ihn das × aus;
+    dort sucht die App ihn dann auch nicht. Das Blatt zeigt ihn unter
+    „Erhältlich bei“, Tobis Dashboard neben Marke und Farbe, die Aktivität
+    „Geändert: …: Preis“. Eine ältere Fassung kennt das Feld nicht: Was sie
+    ohne schreibt, holt `sachenNachtrag` aus dem Stand zurück, den das Gerät
+    kannte. Geprüft in `tests/test-sachen-preis.mjs` (auch ohne Netz), in
+    `tests/test-inventar.mjs` und `tests/test-sachen.mjs`.
   - In der Sachen-App sind es Amys Sachen in `sachen.json` (Tobi sieht sie
     auch – in der Sachen-App mit demselben Schlüssel und in seinem Dashboard,
     so sagt es der Hinweis über den Listen), mit dem Zugang eines Gasts
@@ -2408,10 +2439,17 @@ Projekt von „Frag mal“; Funktion `sachen-push` und
 `supabase/sql/sachen-push.sql` im Repo Finanzdienste/Amy, das Schlüsselpaar
 das von Freizeit). Unten auf der Seite „Mitteilungen“ (`sachen/push.js`):
 Einschalten meldet das Gerät mit seinem Abo, dem Namen (klein, „marielle“)
-und der Farbe an; Ausschalten meldet ab (ohne Netz kommt das nach). In
-einer eigenen Liste (Marielle) fragt die App einmal von selbst („Neu:
-Mitteilungen“, `boxenstopp.sachen.push.hinweis.v1`), in der gemeinsamen
-Liste nicht – Amy und Tobi haben Boxenstopps eigene Push-Nachrichten. Was
+und der Farbe an; Ausschalten meldet ab (ohne Netz kommt das nach). Einmal
+fragt die App von selbst („Neu: Mitteilungen“,
+`boxenstopp.sachen.push.hinweis.v1`) – bis Sachen v27 nur in einer eigenen
+Liste (Marielle; Amy und Tobi haben Boxenstopps eigene Push-Nachrichten),
+seit Sachen v28 auch bei Amy. Tobi (21.12.2026): „Amy will übrigens alles
+ganz genauso. Deren beiden Apps können ja einfach identisch sein“ – sonst
+war schon alles derselbe Code. Nur auf Tobis Handy fragt sie nicht (er
+schreibt die Nachrichten). Angemeldet wird, wer das Gerät benutzt: in einer
+eigenen Liste der Gast, in der gemeinsamen der Name beim Verbinden (wie das
+Lebenszeichen) – bis Sachen v27 hieß dort jedes Gerät „amy“, auch Tobis,
+und hätte Amys Nachrichten bekommen. Was
 ankommt, schreibt nur Tobi (über Claude, per SQL in `sachen_nachricht`):
 Eine Nachricht geht an alle Geräte dieser Person, nie doppelt, und wartet 14
 Tage auch auf ein Gerät, das sich erst später anmeldet. Die App selbst

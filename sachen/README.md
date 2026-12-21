@@ -18,7 +18,12 @@ README von Boxenstopp unter „Nach Marielles Skizze“. Bis v82 war das der Tei
 `inventar`); seit v83 ist es diese App, weil Amy die Sachen als eigene App
 wollte. Tobi, als Marielle dazukam: „ich will auch ne Sachen und Listen app
 für marielle. Kann man ja 1:1 wie bei amy machen“ – es ist dieselbe App, sie
-richtet sich nach dem Zugang (siehe unten „Ein Gast“). Was die Sachen können, steht im README von Boxenstopp unter „Amys
+richtet sich nach dem Zugang (siehe unten „Ein Gast“). Seit Sachen v28 (Boxenstopp v118) hat jede Sache
+ein Feld **Preis**, das die App beim Nachschlagen von selbst füllt (Open
+Prices, sonst eine kurze Websuche mit dem KI-Schlüssel) – Tobi: „Lass noch
+den Preis automatisch einfügen“; und den Hinweis auf Mitteilungen bekommt
+auch Amy – Tobi: „Amy will übrigens alles ganz genauso. Deren beiden Apps
+können ja einfach identisch sein“. Was die Sachen können, steht im README von Boxenstopp unter „Amys
 Bereich“ → **Sachen**, der Umzug unter „Der Umzug der Sachen“.
 
 **Adresse:** <https://finanzdienste.github.io/Boxenstopp/sachen/> – ein Ordner
@@ -289,7 +294,11 @@ Amy „amy“, Tobi in der gemeinsamen Liste „tobi“, ohne Schalter nichts).
 die Mitteilungen (mit dem vollen Chromium, nachgebautem Supabase und
 Push-Dienst): Hinweis einmal bei Marielle, Einschalten mit Name, Lila und
 Abo, Probe, die Mitteilung aus dem Worker mit lila Symbol, Auffrischen nach
-drei Tagen, Aus- und Einschalten ohne Netz, entzogene Erlaubnis, Amy ohne
-Hinweis, iPhone in Safari. `tests/test-freistellen.mjs`
+drei Tagen, Aus- und Einschalten ohne Netz, entzogene Erlaubnis, Amy mit
+Hinweis wie Marielle (seit Sachen v28), Tobi ohne, iPhone in Safari.
+`tests/test-sachen-preis.mjs` prüft den Preis (Sachen v28): Open Prices, die
+Websuche nur nach dem Preis, das Feld, „Suchen“ von Hand, ausgeblendet,
+ohne Netz, der Nachtrag für ältere Fassungen, Aktivität und Dashboard.
+`tests/test-freistellen.mjs`
 prüft `../js/freistellen.js` allein (in Node und im Browser, mit erfundenen
 Bildern).

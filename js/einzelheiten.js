@@ -331,7 +331,7 @@ export function einzelheiten(vorher, nachher, hilfe = {}) {
   // Wie angelegt (die Datei hat die neuesten zuerst) – sonst hinge die Reihenfolge an der Uhr
   const wieAngelegt = (o) => Object.entries(o).filter(([, x]) => istObj(x)).sort(([, a], [, b]) => String(a.at || '').localeCompare(String(b.at || '')) || (Number(a.reihe) || 0) - (Number(b.reihe) || 0));
   // Unterlisten (v114): „Lippen in Make-up“; ausgeblendete Felder je Liste
-  const FELD_NAME = { farbe: 'Farbe', wertung: 'Bewertung', verbrauch: 'Verbrauch', passt: 'Passt dazu', laeden: 'Erhältlich bei' };
+  const FELD_NAME = { farbe: 'Farbe', wertung: 'Bewertung', verbrauch: 'Verbrauch', passt: 'Passt dazu', laeden: 'Erhältlich bei', preis: 'Preis' };
   const feldNamen = (xs) => (Array.isArray(xs) ? xs : []).map((k) => FELD_NAME[k]).filter(Boolean);
   for (const [id, l] of wieAngelegt(ln)) {
     if (!lv[id]) dazu('Sachen', 'Liste angelegt', l.eltern ? `${kurz(l.name, 40)} in ${listenName(l.eltern)}` : kurz(l.name, 40));
@@ -347,13 +347,13 @@ export function einzelheiten(vorher, nachher, hilfe = {}) {
     }
   }
   for (const [id, l] of wieAngelegt(lv)) if (!ln[id]) dazu('Sachen', 'Liste gelöscht', kurz(l.name, 40));
-  const FELDER = [['name', 'Name'], ['marke', 'Marke'], ['farbe', 'Farbe'], ['notiz', 'Notiz'], ['tags', 'Tags'], ['foto', 'Foto'], ['code', 'Strichcode'], ['wertung', 'Sterne'], ['verbrauch', 'Verbrauch'], ['passt', 'Passt dazu'], ['laeden', 'Erhältlich bei']];
+  const FELDER = [['name', 'Name'], ['marke', 'Marke'], ['farbe', 'Farbe'], ['notiz', 'Notiz'], ['tags', 'Tags'], ['foto', 'Foto'], ['code', 'Strichcode'], ['wertung', 'Sterne'], ['verbrauch', 'Verbrauch'], ['passt', 'Passt dazu'], ['laeden', 'Erhältlich bei'], ['preis', 'Preis']];
   let umsortiert = false;
   for (const [id, d] of wieAngelegt(dn)) {
     const alt = dv[id];
     if (!istObj(alt)) { dazu('Sachen', 'Dazu', `${mitMarke(d)} – ${listenName(d.liste)}`); continue; }
-    // Sterne und Verbrauch: fehlt das Feld (ältere Fassung), ist es 0 – Farbe leer, Läden und „Passt dazu“ keine
-    const wert = (x, k) => (k === 'wertung' || k === 'verbrauch' ? Number(x[k]) || 0 : k === 'farbe' ? x[k] || '' : k === 'passt' || k === 'laeden' ? (Array.isArray(x[k]) ? x[k] : []) : x[k]);
+    // Sterne und Verbrauch: fehlt das Feld (ältere Fassung), ist es 0 – Farbe und Preis leer, Läden und „Passt dazu“ keine
+    const wert = (x, k) => (k === 'wertung' || k === 'verbrauch' ? Number(x[k]) || 0 : k === 'farbe' || k === 'preis' ? x[k] || '' : k === 'passt' || k === 'laeden' ? (Array.isArray(x[k]) ? x[k] : []) : x[k]);
     const felder = FELDER.filter(([k]) => !gleich(wert(alt, k), wert(d, k))).map(([, t]) => t);
     if ((alt.liste || '') !== (d.liste || '')) felder.push(`nach ${listenName(d.liste)}`);
     if (felder.length) dazu('Sachen', 'Geändert', `${mitMarke(d)}: ${felder.join(', ')}`);

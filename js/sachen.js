@@ -143,9 +143,11 @@ export function sachenNachricht(paket, vorher, nachher, { name = '' } = {}) {
  * Zeit der Sache (eine spätere Änderung gewinnt weiter), die gleich mitgehen –
  * wie listeNachtrag in speicher.js. Ebenso Listen, die sie über ihre Grenze
  * von 30 hinaus weggelassen hat (ohne sie zu löschen: nicht in weg).
+ * Ebenso den Preis (seit v118 / Sachen v28) – kannte dieses Handy ihn selbst
+ * noch nicht (ein Stand von vorher ohne den Schlüssel), bleibt es dabei.
  */
 const LISTE_NEU = ['eltern', 'aus'];
-const DING_NEU = ['farbe', 'laeden', 'passt', 'verbrauch'];
+const DING_NEU = ['farbe', 'laeden', 'passt', 'verbrauch', 'preis'];
 export function sachenNachtrag(roh, stand, bekannt) {
   const teil = (x, k) => (istObj(x?.inventar?.[k]) ? x.inventar[k] : {});
   const [rl, rd, bl, bd, sl, sd] = [teil(roh, 'listen'), teil(roh, 'dinge'), teil(bekannt, 'listen'), teil(bekannt, 'dinge'), teil(stand, 'listen'), teil(stand, 'dinge')];
@@ -167,9 +169,9 @@ export function sachenNachtrag(roh, stand, bekannt) {
   }
   for (const [id, b] of Object.entries(bd)) {
     const d = sd[id];
-    if (!d || !veraltet(rd[id], DING_NEU)) continue;
+    if (!d || !istObj(b) || !veraltet(rd[id], DING_NEU)) continue;
     const neu = { ...d };
-    for (const k of DING_NEU) if (!(k in rd[id])) neu[k] = b[k];
+    for (const k of DING_NEU) if (!(k in rd[id]) && k in b) neu[k] = b[k];
     // Ein freigestelltes Foto (PNG) kannte sie nicht und ließ es weg
     if (!d.foto && /\.png$/.test(String(b.foto?.pfad || ''))) neu.foto = b.foto;
     if ([...DING_NEU, 'foto'].some((k) => !gleich(neu[k], d[k]))) ops.push(opDing(neu, d.by, d.geaendert));
