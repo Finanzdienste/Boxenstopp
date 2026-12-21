@@ -1565,6 +1565,18 @@ jetzt ein Dashboard … wann du was änderst“, `DASH_HINWEIS`).
 Wer Boxenstopp nur öffnet und nichts ändert, taucht so nicht auf. Das ist
 Absicht, denn mehr als „wann du was änderst“ wurde niemandem gesagt.
 
+**Die Sachen-App meldet selbst, wann sie offen ist (Sachen v27, v116):**
+Tobi, 21.12.2026: *„Marielle war drin aber hier wirds nicht angezeigt“* (mit
+einem Bild der leeren Karte Sachen). Zwei Gründe: Tobis Boxenstopp hatte seit
+dem 20.12. 17:56 nichts mehr gemeldet (es meldet nur, solange es auf seinem
+Handy offen ist), und Öffnen allein zählte nie. Jetzt schickt die Sachen-App
+selbst, wann sie offen ist (`sachen/lebenszeichen.js`, Einzelheiten in
+`sachen/README.md` „Für Tobis Übersicht“); die Commits aus Tobis Boxenstopp
+kommen wie bisher dazu. Über den Listen steht für Amy und die Gäste jetzt
+auch: „… und in seiner Übersicht, wann die Sachen-App offen ist“
+(`hinweisHTML()` in `js/ansicht-inventar.js`) – darum auch die neue
+`VERSION` von Boxenstopp.
+
 **Geprüft** in `tests/test-aktiv.mjs`:
 - **In Node:** Zeilen je Person und Tag, Automatik zählt nicht, Marielle
   immer Marielle, nur Zahlen.

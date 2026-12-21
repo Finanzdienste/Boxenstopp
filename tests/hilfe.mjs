@@ -237,6 +237,8 @@ export const BILDSCHIRMZEIT = /^https:\/\/[a-z0-9]+\.supabase\.co\/rest\/v1\/rpc
 export const AKTIV = /^https:\/\/[a-z0-9]+\.supabase\.co\/rest\/v1\/rpc\/boxenstopp_aktiv_melden/;
 /** Mitteilungen der Sachen-App (sachen/push.js: sachen_push_melden und die Funktion sachen-push) – in den Tests nie die echten. */
 export const SACHEN_PUSH = /^https:\/\/[a-z0-9]+\.supabase\.co\/(?:rest\/v1\/rpc\/sachen_push_|functions\/v1\/sachen-push)/;
+/** Wann die Sachen-App offen ist (sachen/lebenszeichen.js: sachen_lebenszeichen) – in den Tests nie das echte. */
+export const SACHEN_LZ = /^https:\/\/[a-z0-9]+\.supabase\.co\/rest\/v1\/rpc\/sachen_lebenszeichen/;
 
 /**
  * Eine Attrappe für die Tierquellen: jede Antwort zeigt auf ein Bild unter
@@ -271,7 +273,7 @@ export function tierAttrappe() {
  * Die einmaligen Hinweise (Dashboard, Sachen als eigene App, Kochen nach Gefühl) gelten als
  * gesehen – außer mit `hinweise: true`.
  */
-export async function handy(browser, { attrappe = null, tiere = null, datenbank = null, bildschirmzeit = null, aktiv = null, takt = 400, adresse = APP_URL, bereit = String(adresse).includes('/sachen/') ? 'html[data-bereit]' : '#grid .box', viewport = { width: 390, height: 844 }, ohneWorker = true, userAgent = undefined, skript = null, rechte = null, hinweise = false, fotos = {}, push = null } = {}) {
+export async function handy(browser, { attrappe = null, tiere = null, datenbank = null, bildschirmzeit = null, aktiv = null, takt = 400, adresse = APP_URL, bereit = String(adresse).includes('/sachen/') ? 'html[data-bereit]' : '#grid .box', viewport = { width: 390, height: 844 }, ohneWorker = true, userAgent = undefined, skript = null, rechte = null, hinweise = false, fotos = {}, push = null, lebenszeichen = null } = {}) {
   const ctx = await browser.newContext({ viewport, locale: 'de-DE', serviceWorkers: ohneWorker ? 'block' : 'allow', ...(userAgent ? { userAgent } : {}) });
   if (skript) await ctx.addInitScript(skript);
   // z. B. ['notifications', 'clipboard-read', 'clipboard-write'] – Headless-Chromium verweigert Mitteilungen sonst
@@ -286,6 +288,8 @@ export async function handy(browser, { attrappe = null, tiere = null, datenbank 
   await ctx.route(AKTIV, aktiv ? aktiv.route : (r) => r.abort('blockedbyclient'));
   // Mitteilungen der Sachen-App (sachen/push.js) – nie an das echte Supabase; nach FUNKTIONEN, darum gilt diese Regel zuerst
   await ctx.route(SACHEN_PUSH, push ? push.route : (r) => r.abort('blockedbyclient'));
+  // Wann die Sachen-App offen ist (sachen/lebenszeichen.js) – meldet nur mit __lebenszeichen, und auch dann nie ans echte Supabase
+  await ctx.route(SACHEN_LZ, lebenszeichen ? lebenszeichen.route : (r) => r.abort('blockedbyclient'));
   // Fotos der gewünschten und Amys Rezepte: was der Test in `fotos` legt (auch später, dann neu laden) –
   // die Bilder sind alle das Chili; eins mit kaputt: true lädt nicht
   await ctx.route('**/daten/fotos.json', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ v: 1, fotos }) }));

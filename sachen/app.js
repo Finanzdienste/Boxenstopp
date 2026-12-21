@@ -59,6 +59,7 @@ import { ladeZugang, speichereZugang, linkAusAdresse, kiAusAdresse, speichereKi,
 import { person, wessen } from '../js/profil.js';
 import { inventarHTML, inventarAktualisieren, klickInventar, eingabeInventar, aenderungInventar, tasteInventar, absendenInventar } from '../js/ansicht-inventar.js';
 import { pushBereit, klickPush } from './push.js';
+import { lebenszeichenStart } from './lebenszeichen.js';
 
 // Die Bildchen liegen eine Ebene höher (../bilder/zutaten/) – vor allem anderen, sonst zeigen sie ins Leere
 bildBasis('../');
@@ -251,6 +252,9 @@ function freigeben() {
   try { zeichnen(); } finally { bereit(); }
   // Mitteilungen: der Knopf unten, die Anmeldung auffrischen, einmal der Hinweis (eigene Liste)
   sicher('Mitteilungen', () => pushBereit({ name: besitzer(), farbe: document.documentElement.dataset.farbe || '', gast: eigen() }));
+  // Für Tobis „Meine Apps“: wann die App offen ist (v27, ./lebenszeichen.js) – in einer eigenen Liste der Gast, sonst wer
+  // verbunden ist (person() hieße dort immer „Amy“, auch wenn Tobi selbst hineinschaut)
+  sicher('Lebenszeichen', () => lebenszeichenStart(eigen() ? besitzer() : String(app.zugang?.name || '').trim() || person()));
 }
 
 function beiAenderung(stand) {

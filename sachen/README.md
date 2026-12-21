@@ -167,6 +167,32 @@ nicht kann). Auf iPhone und iPad nur in der App vom Home-Bildschirm.
 - **Der Worker** zeigt eine Mitteilung (`push`: Titel, Text, Symbol nach der
   Farbe) und öffnet beim Antippen die App (`notificationclick`).
 
+## Für Tobis Übersicht
+
+Seit Sachen v27 (21.12.2026, Tobi: „Marielle war drin aber hier wirds nicht
+angezeigt“ – seine Übersicht „Meine Apps“, Karte Sachen, kannte nur die
+Commits, die sein Boxenstopp meldet). `lebenszeichen.js` merkt sich, wann die
+App offen ist: beim Start (sobald die Sachen da sind), beim Zurückkommen und
+alle zwei Minuten, solange sie vorn ist – je zwei Minuten höchstens eine Zeit.
+
+- **Was hinausgeht:** an `sachen_lebenszeichen` (Supabase, SQL im Repo Apps,
+  `tools/apps-uebersicht.sql`) eine zufällige Kennung des Geräts, der Name
+  klein wie bei den Mitteilungen („marielle“, „amy“) und die Zeiten. Nie, was
+  in den Listen steht. In einer eigenen Liste ist der Name der des Gasts, in
+  der gemeinsamen der verbundene (`zugang.name` – `person()` hieße dort immer
+  „Amy“, auch wenn Tobi hineinschaut).
+- **Ohne Netz:** die Zeiten bleiben auf dem Gerät
+  (`boxenstopp.sachen.lebenszeichen.v1`, höchstens 300) und gehen beim
+  Ereignis `online`, beim Zurückkommen und beim nächsten Start hinaus. Doppelt
+  kommt nichts an: Der Server nimmt je Gerät und zwei Minuten eine Zeile und
+  nur Zeiten der letzten 30 Tage; lehnt er ab (400), bleibt nichts liegen.
+- **Gesagt** wird es über den Listen („… und in seiner Übersicht, wann die
+  Sachen-App offen ist“, `hinweisHTML()` in `js/ansicht-inventar.js`).
+- **Nur auf echten Geräten:** auf GitHub Pages ohne `navigator.webdriver`; die
+  Tests schalten es mit `__lebenszeichen` ein (`__lebenszeichenTakt` für einen
+  kurzen Takt), und `SACHEN_LZ` in `tests/hilfe.mjs` lässt keinen Test an das
+  echte Supabase.
+
 ## Service Worker
 
 `sw.js`, Bereich `/Boxenstopp/sachen/`, Vorrat `sachen-<VERSION>`. Die
@@ -254,7 +280,12 @@ Amys Bereich – prüft `tests/test-umzug.mjs`.
 Verbrauch (auch ohne Netz), „Passt dazu“ in beide Richtungen, das × je Liste,
 Zurück auf dem gekommenen Weg, Löschen mit Unterlisten und Rückgängig, ein
 Bild aus der Datenbank ohne Hintergrund, „Hintergrund weg“ mit Rückgängig und
-auf unruhigem Grund, Dashboard und Aktivität. `tests/test-sachen-push.mjs` prüft
+auf unruhigem Grund, Dashboard und Aktivität. `tests/test-sachen-lebenszeichen.mjs`
+prüft, was an Tobis Übersicht geht (Marielle „marielle“ mit Kennung und Zeit,
+je Takt eine, ohne Netz gemerkt und nachgeschickt, nichts doppelt, dieselbe
+Kennung nach dem Neuladen, 400 lässt nichts liegen, der Satz über den Listen,
+Amy „amy“, Tobi in der gemeinsamen Liste „tobi“, ohne Schalter nichts).
+`tests/test-sachen-push.mjs` prüft
 die Mitteilungen (mit dem vollen Chromium, nachgebautem Supabase und
 Push-Dienst): Hinweis einmal bei Marielle, Einschalten mit Name, Lila und
 Abo, Probe, die Mitteilung aus dem Worker mit lila Symbol, Auffrischen nach

@@ -56,7 +56,7 @@
  * ../js/ ein Import dazu, gehört er auch hierher.
  */
 
-const VERSION = 'v26';
+const VERSION = 'v27';
 const CACHE = `sachen-${VERSION}`;
 /** So lange wartet die App aufs Netz, dann nimmt sie den Vorrat (die Antwort kommt trotzdem noch hinein). */
 const GEDULD = 4000;
@@ -66,6 +66,7 @@ const SHELL = [
   './index.html',
   './app.js',
   './push.js',
+  './lebenszeichen.js',
   './sachen.css',
   './manifest.webmanifest',
   './icon.svg',
