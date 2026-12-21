@@ -169,6 +169,10 @@ Rangliste. Nicht erlaubt bleibt, was man selbst dazuerfindet.
   also ein Deftiges und ein Süßes.
 - **Keine Kohlwurst** (Tobi, 16.12.2026) – ein Gericht, zu dem sie laut
   Karte gehört, fällt raus (weglassen geht ja nicht).
+- **Keine Innereien** (Tobi, 21.12.2026: „Brust oder Keule wäre okay
+  Hauptsache kein Darm oder Leber oder so“) – also kein Magen, Darm, Leber,
+  Herz, keine Hühnerfüße; steht auf der Karte nur „Fleisch“, ist es
+  Muskelfleisch.
 - **Nicht zu fleischig** (Tobi, 14.12.2026: „Ich mags nicht wenn mehr als 50%
   des Volumens Fleisch sind“): höchstens die Hälfte auf dem Teller ist
   Fleisch – also kein Steak, kein halbes Hähnchen und kein Fleischspieß als
