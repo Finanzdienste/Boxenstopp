@@ -146,7 +146,19 @@ async function ausschalten() {
  * auffrischen (neue Adresse beim Dienst, anderer Name oder Farbe, alle drei
  * Tage); sind Mitteilungen inzwischen verboten, abmelden.
  */
-export async function pushAuffrischen() {
+let auffrischen = null;
+let nochmal = false;
+export function pushAuffrischen() {
+  // Nie zwei zugleich (Start, Abgleich und „online“ kommen gern zusammen) – sonst meldete sich das Gerät doppelt;
+  // kommt währenddessen ein Anstoß (etwa ein neuer Name), läuft es danach noch einmal
+  if (auffrischen) { nochmal = true; return auffrischen; }
+  auffrischen = (async () => {
+    do { nochmal = false; await auffrischenEinmal(); } while (nochmal);
+  })().finally(() => { auffrischen = null; });
+  return auffrischen;
+}
+
+async function auffrischenEinmal() {
   const s = stand();
   if (!s.kennung || navigator.onLine === false) return;
   try {

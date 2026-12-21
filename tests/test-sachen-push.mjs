@@ -127,7 +127,7 @@ check(!(await offen(p)) && sb.melden.length === 1 && (await knopf(p)) === 'Mitte
 // Drei Tage später: Die App frischt die Anmeldung auf
 await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('boxenstopp.sachen.push.v1')); s.gemeldet = Date.now() - 4 * 24 * 3600 * 1000; localStorage.setItem('boxenstopp.sachen.push.v1', JSON.stringify(s)); });
 await p.reload({ waitUntil: 'load' });
-check(await bis(() => sb.melden.length === 2, 15000) && sb.melden[1].p_an === true && sb.melden[1].p_kennung === m.p_kennung, `nach drei Tagen: dieselbe Kennung meldet sich noch einmal (${sb.melden.length}, ${JSON.stringify({ ...(await stand(p)), schluessel: undefined })}, ${await knopf(p)})`);
+check(await bis(() => sb.melden.length === 2, 15000) && await p.waitForTimeout(2000).then(() => sb.melden.length === 2) && sb.melden[1].p_an === true && sb.melden[1].p_kennung === m.p_kennung, `nach drei Tagen: dieselbe Kennung meldet sich noch einmal – genau einmal (${sb.melden.length}, ${JSON.stringify({ ...(await stand(p)), schluessel: undefined })}, ${await knopf(p)})`);
 
 // Ohne Netz: Ausschalten geht und kommt nach
 sb.aus = true;
