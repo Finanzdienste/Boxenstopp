@@ -175,8 +175,9 @@ Rangliste. Nicht erlaubt bleibt, was man selbst dazuerfindet.
   Muskelfleisch.
 - **Nicht zu fleischig** (Tobi, 14.12.2026: „Ich mags nicht wenn mehr als 50%
   des Volumens Fleisch sind“): höchstens die Hälfte auf dem Teller ist
-  Fleisch – also kein Steak, kein halbes Hähnchen und kein Fleischspieß als
-  Empfehlung.
+  Fleisch – also kein halbes Hähnchen und kein Fleischspieß als Empfehlung.
+  Steak mit Beilagen ist okay (Tobi, 23.12.2026: „Ich hab nichts gegen
+  steaks“) und wird mitgerechnet wie jedes andere Gericht.
 - **Ranglisten** (Tobi, 14.12.2026: „Ich brauch keinen Tipp. Wenn Sättigung
   ein relevantes Kriterium ist dann soll das ja einfach bei der Rangfolge
   berücksichtigt werden“): eine Liste, Platz 1 ist die Empfehlung – kein
