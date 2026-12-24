@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-21T11:58:55.610Z",
+ "stand": "2026-12-24T11:40:45.913Z",
  "woche": "2026-52",
  "gesperrt": [
   "Rewe",
@@ -9,9 +9,9 @@
   {
    "laden": "Aldi",
    "ok": true,
-   "anzahl": 230,
+   "anzahl": 228,
    "hinweis": "Aldi Nord, bundesweit, mit Vorschau auf nächste Woche (100)",
-   "stand": "2026-12-21T11:58:47.634Z"
+   "stand": "2026-12-24T11:40:41.056Z"
   },
   {
    "laden": "Lidl",
@@ -34,16 +34,16 @@
   {
    "laden": "Kaufland",
    "ok": true,
-   "anzahl": 344,
-   "hinweis": "bundesweite Angebote, regional kann es abweichen; nächste Woche 2",
-   "stand": "2026-12-21T11:58:50.412Z"
+   "anzahl": 567,
+   "hinweis": "bundesweite Angebote, regional kann es abweichen; nächste Woche 225",
+   "stand": "2026-12-24T11:40:42.428Z"
   },
   {
    "laden": "Penny",
    "ok": true,
    "anzahl": 71,
    "hinweis": "KW 52, bundesweit",
-   "stand": "2026-12-21T11:58:55.529Z"
+   "stand": "2026-12-24T11:40:45.876Z"
   }
  ],
  "angebote": [
@@ -528,18 +528,6 @@
    "bild": "https://prd.an-pcm.com/dam/unresolved/de/6194_25_2026_zucchini_04_on_071226_143655.png?wid=200&hei=200"
   },
   {
-   "id": "a-0au6sbg",
-   "laden": "Aldi",
-   "name": "Zwiebeln gelb",
-   "preis": 1.59,
-   "menge": 2,
-   "einheit": "kg",
-   "bis": "2026-12-26",
-   "von": "2026-12-21",
-   "k": "zwiebeln",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1017034_sweet_onion_01_on_161226_140729?wid=200&hei=200"
-  },
-  {
    "id": "a-17q2yz1",
    "laden": "Aldi",
    "name": "Zwiebeln rot",
@@ -564,6 +552,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00398180FRa?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1ey0kmq",
+   "laden": "Kaufland",
+   "name": "Almette Alpenfrischkäse",
+   "preis": 0.99,
+   "menge": 150,
+   "einheit": "g",
+   "bis": "2026-12-28",
+   "von": "2026-12-28",
+   "k": "frischkaese",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00502302?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-11mxo1d",
    "laden": "Kaufland",
    "name": "Amerikan. Süßkartoffeln lila, lose",
@@ -576,16 +576,40 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/01355608a?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1hovvft",
+   "laden": "Kaufland",
+   "name": "Barilla Pesto",
+   "preis": 1.99,
+   "menge": 190,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "pesto",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/8076809513746_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1iiuoiq",
    "laden": "Kaufland",
    "name": "Barilla Pesto",
    "preis": 1.99,
    "menge": 190,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "pesto",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/8076809513746_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/8076809513746_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0hiwfe2",
+   "laden": "Kaufland",
+   "name": "Bresso Frischkäse oder Frischkäsezubereitung",
+   "preis": 1.29,
+   "menge": 120,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "frischkaese",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00501142?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0goxmb5",
@@ -594,10 +618,22 @@
    "preis": 1.29,
    "menge": 120,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "frischkaese",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00501142?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0qt1siv",
+   "laden": "Kaufland",
+   "name": "Bull's-Eye BBQ-Sauce",
+   "preis": 1.99,
+   "menge": 300,
+   "einheit": "ml",
+   "bis": "2026-12-28",
+   "von": "2026-12-28",
+   "k": "bbq-sauce",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01212101?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1l6fiwp",
@@ -612,6 +648,30 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/5000295134928_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-00nv9zd",
+   "laden": "Kaufland",
+   "name": "Del Monte Ananas",
+   "preis": 1.99,
+   "menge": 560,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "ananas-dose",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01028305?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1wmi9n1",
+   "laden": "Kaufland",
+   "name": "Dtsch. Cherryrispentomaten, rot",
+   "preis": 2.99,
+   "menge": 200,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "tomaten",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01481760FRa?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-01isniw",
    "laden": "Kaufland",
    "name": "Dtsch. Cocktailrispentomaten",
@@ -624,13 +684,25 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00372690FRa?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1dkogt6",
+   "laden": "Kaufland",
+   "name": "Dtsch. Möhren",
+   "preis": 0.99,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "moehren",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00398354a?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1cqpnq9",
    "laden": "Kaufland",
    "name": "Dtsch. Möhren",
    "preis": 0.99,
    "menge": 1,
    "einheit": "kg",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "moehren",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00398354a?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
@@ -646,6 +718,42 @@
    "von": "2026-12-21",
    "k": "tomaten",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00398818FRc?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0n29jhz",
+   "laden": "Kaufland",
+   "name": "Dtsch. Zuckermais",
+   "preis": 1.79,
+   "menge": null,
+   "einheit": "",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "mais",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00385546a?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-061y85m",
+   "laden": "Kaufland",
+   "name": "Dtsch./franz. kleine Speisekartoffeln",
+   "preis": 1.79,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "kartoffeln",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01262896FR-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-04i74bk",
+   "laden": "Kaufland",
+   "name": "Dtsch./niederl. Zwiebeln, rot",
+   "preis": 1.11,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2026-12-28",
+   "von": "2026-12-28",
+   "k": "rote-zwiebeln",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4300175331203_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1m9g3u0",
@@ -672,6 +780,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/3228023240013_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-0a7l8xa",
+   "laden": "Kaufland",
+   "name": "Giovanni Rana Pfannen-Gnocchi",
+   "preis": 1.99,
+   "menge": 280,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "gnocchi",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01228527?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-05ljqfw",
    "laden": "Kaufland",
    "name": "Grüne Oliven",
@@ -684,16 +804,52 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4260012587654_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-08mbodd",
+   "laden": "Kaufland",
+   "name": "Heinz Ketchup",
+   "preis": 1.79,
+   "menge": 400,
+   "einheit": "ml",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "ketchup",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/8715700423869_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-046e6th",
+   "laden": "Kaufland",
+   "name": "Henglein Gnocchi",
+   "preis": 1.89,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "gnocchi",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4001163154858_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-02sg6cm",
    "laden": "Kaufland",
    "name": "Henglein Gnocchi",
    "preis": 1.89,
    "menge": 500,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "gnocchi",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4001163154858_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1nhilgh",
+   "laden": "Kaufland",
+   "name": "Ital. Babyspinat",
+   "preis": 0.99,
+   "menge": 150,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "spinat",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00995844FRa?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0ix3xbo",
@@ -706,6 +862,18 @@
    "von": "2026-12-21",
    "k": "aepfel",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00371676a?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0rel6fk",
+   "laden": "Kaufland",
+   "name": "K-Bio Bio-Olivenöl",
+   "preis": 4.99,
+   "menge": 750,
+   "einheit": "ml",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "olivenoel",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/8002802103288_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1v4p33j",
@@ -729,7 +897,19 @@
    "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "haferflocken",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE21000427-P-4008713714319?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4008713714319_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-07hy04y",
+   "laden": "Kaufland",
+   "name": "K-Bio Organic Kolumb./brasil. Bio-Limetten",
+   "preis": 1.49,
+   "menge": null,
+   "einheit": "",
+   "bis": "2026-12-28",
+   "von": "2026-12-28",
+   "k": "limette",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4067776101313_DE_V_3952-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1sczzwb",
@@ -756,6 +936,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE02804508-P-4003786830010?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-040jl31",
+   "laden": "Kaufland",
+   "name": "K-Classic Champignons",
+   "preis": 0.79,
+   "menge": 280,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "champignons",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/03000072_P_1034167?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-00121b6",
    "laden": "Kaufland",
    "name": "K-Classic Gewürzgurken",
@@ -780,6 +972,30 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/20736471_P_1245197?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-0nvu1kn",
+   "laden": "Kaufland",
+   "name": "K-Classic Mini-Mozzarella 45 % Fett i. Tr.",
+   "preis": 0.99,
+   "menge": 245,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "mozzarella",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01263444_P_766668?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1a4em7z",
+   "laden": "Kaufland",
+   "name": "K-Classic Pesto",
+   "preis": 0.79,
+   "menge": 190,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "pesto",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE20996129-P-8015559009413-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1a2qtr1",
    "laden": "Kaufland",
    "name": "K-Classic Schlagsahne",
@@ -790,6 +1006,18 @@
    "von": "2026-12-21",
    "k": "schlagsahne",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/01080780_P_1644816?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0m6po9n",
+   "laden": "Kaufland",
+   "name": "K-Classic Silberzwiebeln",
+   "preis": 0.79,
+   "menge": 320,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "zwiebeln",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4063367145643_DE_P-2?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1u8w9nt",
@@ -840,6 +1068,30 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE20866005-P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1fxecp8",
+   "laden": "Kaufland",
+   "name": "K-Wertschätze Hähnchen-Keule",
+   "preis": 0.79,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "haehnchenkeule",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4063367668999_DE_V_1286-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0p5onhy",
+   "laden": "Kaufland",
+   "name": "K-Wertschätze Rindergulasch vom Jungbullen",
+   "preis": 1.49,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "rindergulasch",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00014238FR?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0w8dy20",
    "laden": "Kaufland",
    "name": "K-Wertschätze Rinderhackfleisch vom Jungbullen",
@@ -850,6 +1102,18 @@
    "von": "2026-12-21",
    "k": "rinderhack",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00014229FR?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0v9a2kf",
+   "laden": "Kaufland",
+   "name": "Knorr Grillsauce",
+   "preis": 0.99,
+   "menge": 250,
+   "einheit": "ml",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "bbq-sauce",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01345560?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1ot36ry",
@@ -864,16 +1128,64 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/01308360?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
-   "id": "a-1v7mka0",
+   "id": "a-1dfpfdh",
    "laden": "Kaufland",
    "name": "Marokk. Miniromatomaten",
-   "preis": 0.99,
+   "preis": 0.75,
    "menge": 250,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "kirschtomaten",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/3613072000167_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1c1rewm",
+   "laden": "Kaufland",
+   "name": "Marokk. Miniromatomaten",
+   "preis": 0.75,
+   "menge": 250,
+   "einheit": "g",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "kirschtomaten",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/3613072000167_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-06sk75f",
+   "laden": "Kaufland",
+   "name": "Marokk. Miniromatomaten",
+   "preis": 1.49,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2026-12-28",
+   "von": "2026-12-28",
+   "k": "kirschtomaten",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01170541FRa?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-03mllk7",
+   "laden": "Kaufland",
+   "name": "Marokk. Spitzpaprika, rot",
+   "preis": 1.79,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "paprika",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/FR_OuG_Paprika_Spitz_rot_2026?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1szkj0l",
+   "laden": "Kaufland",
+   "name": "Meggle Kräuter-Butter",
+   "preis": 1.29,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2026-12-28",
+   "von": "2026-12-28",
+   "k": "butter",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00606723?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1kpd2im",
@@ -886,6 +1198,18 @@
    "von": "2026-12-21",
    "k": "schmand",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/01103087?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1890xs0",
+   "laden": "Kaufland",
+   "name": "Mutti Tomatenprodukt",
+   "preis": 0.99,
+   "menge": 185,
+   "einheit": "g",
+   "bis": "2026-12-28",
+   "von": "2026-12-28",
+   "k": "tomaten",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01384422?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1dexbvu",
@@ -912,6 +1236,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/01522736a?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-0dy225n",
+   "laden": "Kaufland",
+   "name": "Patros Original Feta od. Hirtenkäse",
+   "preis": 1.99,
+   "menge": 150,
+   "einheit": "g",
+   "bis": "2026-12-28",
+   "von": "2026-12-28",
+   "k": "feta",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01096432?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0q1dhju",
    "laden": "Kaufland",
    "name": "Philadelphia Frischkäsezubereitung",
@@ -924,16 +1260,76 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/7622202356797_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-0cpm6a1",
+   "laden": "Kaufland",
+   "name": "Raffaello Kokos-Mandel-Konfekt",
+   "preis": 3.33,
+   "menge": 230,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "mandeln",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/02700346?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0djkzcy",
    "laden": "Kaufland",
    "name": "Raffaello Kokos-Mandel-Konfekt",
    "preis": 3.33,
    "menge": 230,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "mandeln",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/02700346?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0ex0ubz",
+   "laden": "Kaufland",
+   "name": "Sanlucar Costa-rican. Ananas XXL",
+   "preis": 3.49,
+   "menge": 1,
+   "einheit": "Stk",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "ananas-dose",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00371617?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0crnfe1",
+   "laden": "Kaufland",
+   "name": "Span. Romatomaten",
+   "preis": 1.29,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2026-12-28",
+   "von": "2026-12-28",
+   "k": "kirschtomaten",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00374082a?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-194rf3y",
+   "laden": "Kaufland",
+   "name": "Span. Zitronen XXL",
+   "preis": 1.99,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2026-12-28",
+   "von": "2026-12-28",
+   "k": "zitrone",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00374660a-3?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0wmwglv",
+   "laden": "Kaufland",
+   "name": "Span. Zucchini, lose",
+   "preis": 1.99,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "zucchini",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01110090FRd-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1alk3z7",
@@ -948,13 +1344,37 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00398818FRe-2?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1gp4c16",
+   "laden": "Kaufland",
+   "name": "Span./ital. Broccoli",
+   "preis": 1.29,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "brokkoli",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00370726FRa?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1eflx0c",
+   "laden": "Kaufland",
+   "name": "Thomy Reines Sonnenblumenöl",
+   "preis": 2.49,
+   "menge": 750,
+   "einheit": "ml",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "oel",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4005500087151_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1dln3xf",
    "laden": "Kaufland",
    "name": "Thomy Reines Sonnenblumenöl",
    "preis": 2.49,
    "menge": 750,
    "einheit": "ml",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "oel",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4005500087151_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
@@ -972,16 +1392,40 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00502106?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-03ihuvk",
+   "laden": "Kaufland",
+   "name": "Weihenstephan Butter oder Die Streichzarte",
+   "preis": 0.85,
+   "menge": 250,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "butter",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00650002?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-04wfvcf",
    "laden": "Kaufland",
    "name": "Weihenstephan Butter oder Die Streichzarte",
    "preis": 0.85,
    "menge": 250,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "butter",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00650002?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0a3y4bt",
+   "laden": "Kaufland",
+   "name": "Weihenstephan Haltbare Milch",
+   "preis": 0.99,
+   "menge": 1,
+   "einheit": "l",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "milch",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4008452027602_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0axwxeq",
@@ -990,10 +1434,22 @@
    "preis": 0.99,
    "menge": 1,
    "einheit": "l",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "milch",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4008452027602_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0zxs6hx",
+   "laden": "Kaufland",
+   "name": "Zwiebelpflanzen",
+   "preis": 5.99,
+   "menge": null,
+   "einheit": "",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "zwiebeln",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/20987893?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-02ecw3g",
@@ -1336,7 +1792,7 @@
    "laden": "Aldi",
    "name": "Baileys Irischer Sahnelikör",
    "preis": 8.99,
-   "menge": 675,
+   "menge": 500,
    "einheit": "ml",
    "bis": "2027-01-02",
    "von": "2026-12-28",
@@ -1596,6 +2052,18 @@
    "bild": "https://s7g10.scene7.com/is/image/aldinord/1034322_52_2026_fruchtzwerge_weniger_suess_6x50g_1_on_261126_170757?wid=200&hei=200"
   },
   {
+   "id": "a-0fyy6mv",
+   "laden": "Aldi",
+   "name": "Dill",
+   "preis": 1.19,
+   "menge": 1,
+   "einheit": "Bund",
+   "bis": "2026-12-26",
+   "von": "2026-12-23",
+   "k": "",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/1038180_49_2026_dill_fs_02_on_121126_145807?wid=200&hei=200"
+  },
+  {
    "id": "a-0yfi3j8",
    "laden": "Aldi",
    "name": "Dovgan Taschki Pelmeni XXL",
@@ -1606,6 +2074,18 @@
    "von": "2026-12-28",
    "k": "",
    "bild": "https://prd.an-pcm.com/dam/unresolved/de/1036102_53_2026_taschki_pelmeni_mit_schweinefleisch_1_on.png?wid=200&hei=200"
+  },
+  {
+   "id": "a-0l3s8pf",
+   "laden": "Aldi",
+   "name": "Eisbergsalat",
+   "preis": 0.79,
+   "menge": 1,
+   "einheit": "Stk",
+   "bis": "2026-12-26",
+   "von": "2026-12-23",
+   "k": "",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/6276_24_2026_eisbergsalat_02_on_240626_145206_080926_151959?wid=200&hei=200"
   },
   {
    "id": "a-1kvgnfc",
@@ -2064,18 +2544,6 @@
    "bild": "https://prd.an-pcm.com/dam/unresolved/de/1007854_53_2026_homann_beilagensalate_400g_2_on_comp_021226_103428.png?wid=200&hei=200"
   },
   {
-   "id": "a-171f2bi",
-   "laden": "Aldi",
-   "name": "Home Creation Raumduft",
-   "preis": 2.49,
-   "menge": 50,
-   "einheit": "ml",
-   "bis": "2026-12-26",
-   "von": "2026-12-21",
-   "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1019373_52_2026_winter_room_fragrances_50ml_red_1_on_comp?wid=200&hei=200"
-  },
-  {
    "id": "a-0ipcury",
    "laden": "Aldi",
    "name": "Iglo Apfelrotkohl",
@@ -2160,16 +2628,16 @@
    "bild": "https://prd.an-pcm.com/dam/products/pds-asset-migration/61580000001/de/6158_51_2026_kiwi_ohnelogo_on_301126_145712.png?wid=200&hei=200"
   },
   {
-   "id": "a-0yfn43k",
+   "id": "a-0efe8ot",
    "laden": "Aldi",
    "name": "Kiwis rot",
-   "preis": 1.99,
+   "preis": 1.49,
    "menge": null,
    "einheit": "",
    "bis": "2026-12-26",
-   "von": "2026-12-21",
+   "von": "2026-12-23",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1031875_52_2025_kiwi_rot_on_251126_111212?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/products/08_fruits-vegetables/08-58_fruits/08-58-07_exotic-fruits/de/10318750000/0/1031875_52_2025_kiwi_rot_on_251126_111212.png?wid=200&hei=200"
   },
   {
    "id": "a-0qnojwm",
@@ -2194,54 +2662,6 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://s7g10.scene7.com/is/image/aldinord/6208_6331_6184_0387_28_2025_heidelbeeren_01_on_170626_165807?wid=200&hei=200"
-  },
-  {
-   "id": "a-165wpng",
-   "laden": "Aldi",
-   "name": "Lacura Eau de Parfum Damen",
-   "preis": 3.75,
-   "menge": 75,
-   "einheit": "ml",
-   "bis": "2026-12-26",
-   "von": "2026-12-21",
-   "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/2413_36_2026_lacuraeaudeparfumwoman_on_comp_130826_133546?wid=200&hei=200"
-  },
-  {
-   "id": "a-13oqmw5",
-   "laden": "Aldi",
-   "name": "Lacura Eau de Parfum Herren",
-   "preis": 3.75,
-   "menge": 75,
-   "einheit": "ml",
-   "bis": "2026-12-26",
-   "von": "2026-12-21",
-   "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1037641_36_2026_lacuraeaudeparfumman_on_comp_130826_132309?wid=200&hei=200"
-  },
-  {
-   "id": "a-0jny2ta",
-   "laden": "Aldi",
-   "name": "Lacura Nagellack",
-   "preis": 1.99,
-   "menge": 11,
-   "einheit": "ml",
-   "bis": "2026-12-26",
-   "von": "2026-12-21",
-   "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1036327_52_2026_nagellack_edition_11ml_2_on_comp?wid=200&hei=200"
-  },
-  {
-   "id": "a-1krazm3",
-   "laden": "Aldi",
-   "name": "Lacura Retinol Expert",
-   "preis": 4.49,
-   "menge": 15,
-   "einheit": "ml",
-   "bis": "2026-12-26",
-   "von": "2026-12-21",
-   "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1036336_52_2026_retinol_expert_serie_3_on_comp?wid=200&hei=200"
   },
   {
    "id": "a-1d278fm",
@@ -2709,7 +3129,19 @@
    "bis": "2026-12-29",
    "von": "2026-12-23",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1027450_52_2026_ostmanndisplay_pommes_on_comp?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/products/09_pantry/09-54_processed-foods/09-54-04_herbs-spices/de/10274500000/0/1027450_52_2026_ostmanndisplay_pommes_on_comp.png?wid=200&hei=200"
+  },
+  {
+   "id": "a-0bt045q",
+   "laden": "Aldi",
+   "name": "Petersilie glatt",
+   "preis": 1.19,
+   "menge": 1,
+   "einheit": "Bund",
+   "bis": "2026-12-26",
+   "von": "2026-12-23",
+   "k": "",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/1029392_35_2026_petersilieglatt_on_121126_152214?wid=200&hei=200"
   },
   {
    "id": "a-1pzuc2p",
@@ -3120,6 +3552,18 @@
    "bild": "https://s7g10.scene7.com/is/image/aldinord/1009041_45_2026_suppengruen_on_191026_092743?wid=200&hei=200"
   },
   {
+   "id": "a-00ujaue",
+   "laden": "Aldi",
+   "name": "Tafeltrauben dunkel",
+   "preis": 1.99,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2026-12-26",
+   "von": "2026-12-23",
+   "k": "",
+   "bild": "https://s7g10.scene7.com/is/image/aldinord/4108_03_2026_traubendunkelkernlos_03_tz_on_200826_151533?wid=200&hei=200"
+  },
+  {
    "id": "a-142hg1h",
    "laden": "Aldi",
    "name": "Tafeltrauben hell",
@@ -3165,7 +3609,7 @@
    "bis": "2026-12-26",
    "von": "2026-12-21",
    "k": "",
-   "bild": "https://s7g10.scene7.com/is/image/aldinord/1007534_33_2026_knusperkracher_200g_1_on_010926_122854?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/products/11_snacking/11-87_nuts-dried-fruits/11-87-01_nuts/de/10075340000/0/1007534_33_2026_knusperkracher_200g_1_on_010926_122854.png?wid=200&hei=200"
   },
   {
    "id": "a-0tndxqd",
@@ -3288,6 +3732,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4005906274650_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-196qel2",
+   "laden": "Kaufland",
+   "name": "Adler Edelcreme",
+   "preis": 1.49,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00501274?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0qy8mfk",
    "laden": "Kaufland",
    "name": "Aggenstein Emmentaler",
@@ -3312,6 +3768,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/01157544a?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-07bzc12",
+   "laden": "Kaufland",
+   "name": "Alma Vorarlberger Bergkäse",
+   "preis": 1.79,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/2050002676916_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-03fp1dd",
    "laden": "Kaufland",
    "name": "Ammerländer Butterkäse",
@@ -3322,6 +3790,18 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/2050008722280_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0bvnys0",
+   "laden": "Kaufland",
+   "name": "Aperol Aperitivo",
+   "preis": 8.88,
+   "menge": 0.7,
+   "einheit": "l",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/8002230000319_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0xvpr7q",
@@ -3336,13 +3816,25 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/04100669?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-05nz5vd",
+   "laden": "Kaufland",
+   "name": "Barilla Pasta-Sauce",
+   "preis": 1.99,
+   "menge": 400,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/8076809521543_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-06hxyya",
    "laden": "Kaufland",
    "name": "Barilla Pasta-Sauce",
    "preis": 1.99,
    "menge": 400,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/8076809521543_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
@@ -3360,6 +3852,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00412320?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-0iwjl1t",
+   "laden": "Kaufland",
+   "name": "Bauernbrötchen mit Saaten",
+   "preis": 0.39,
+   "menge": 1,
+   "einheit": "Stk",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/2050005853529_DE_V_3984-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0lf80c6",
    "laden": "Kaufland",
    "name": "Bayreuther Hell",
@@ -3369,7 +3873,55 @@
    "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4017300000223_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4017300000223_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0y7om6f",
+   "laden": "Kaufland",
+   "name": "Begonie",
+   "preis": 3.49,
+   "menge": null,
+   "einheit": "",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01404907b?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1o5f4he",
+   "laden": "Kaufland",
+   "name": "Berliner/Pfannkuchen",
+   "preis": 0.29,
+   "menge": 1,
+   "einheit": "Stk",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/2050005661414_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1jcbm9t",
+   "laden": "Kaufland",
+   "name": "Berliner/Pfannkuchen mit Glasur, gefüllt",
+   "preis": 0.79,
+   "menge": 1,
+   "einheit": "Stk",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/2050009694296_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0dd0e9u",
+   "laden": "Kaufland",
+   "name": "Berlinki Brühwürstchen",
+   "preis": 1.49,
+   "menge": 250,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/5901664003749_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0n5tmbx",
@@ -3408,6 +3960,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4032549060944%20_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-0orejof",
+   "laden": "Kaufland",
+   "name": "Brasil. Galiamelone, lose",
+   "preis": 1.99,
+   "menge": 1,
+   "einheit": "Stk",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4067776114214_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1peijbw",
    "laden": "Kaufland",
    "name": "Brüninghoff Kalbsbraten vom Bug",
@@ -3418,6 +3982,30 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00013319?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0wzdsik",
+   "laden": "Kaufland",
+   "name": "Bubikopf im Terrakotta-Übertopf",
+   "preis": 2.99,
+   "menge": null,
+   "einheit": "",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01359119a?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0dhyllz",
+   "laden": "Kaufland",
+   "name": "Bürger Schwäb. Teigwaren XXL",
+   "preis": 2.99,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4075600035048_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-11286n2",
@@ -3480,6 +4068,42 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/2880150000000_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1m0wczg",
+   "laden": "Kaufland",
+   "name": "Chovi Allioli",
+   "preis": 1.79,
+   "menge": 180,
+   "einheit": "ml",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/8410422005026_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1a1t1um",
+   "laden": "Kaufland",
+   "name": "Chrysantheme",
+   "preis": 3.99,
+   "menge": null,
+   "einheit": "",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/20987860?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0y6997p",
+   "laden": "Kaufland",
+   "name": "Chrysantheme",
+   "preis": 2.99,
+   "menge": null,
+   "einheit": "",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01485998b?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0em1cx9",
    "laden": "Kaufland",
    "name": "Ciabatta natur",
@@ -3492,16 +4116,40 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/01550334FRb?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1y3ob64",
+   "laden": "Kaufland",
+   "name": "Coppenrath & Wiese Cafeteria fein & sahnig",
+   "preis": 3.79,
+   "menge": 450,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4008577020373_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1x9pi37",
    "laden": "Kaufland",
    "name": "Coppenrath & Wiese Cafeteria fein & sahnig",
    "preis": 3.79,
    "menge": 450,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4008577020373_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-06caf6a",
+   "laden": "Kaufland",
+   "name": "Coppenrath & Wiese Meistertorte",
+   "preis": 6.66,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4008577000610_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-05ibm3d",
@@ -3510,10 +4158,22 @@
    "preis": 6.66,
    "menge": 500,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4008577000610_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0yasnk9",
+   "laden": "Kaufland",
+   "name": "Coppenrath & Wiese Unsere Goldstücke",
+   "preis": 1.49,
+   "menge": 300,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00873653?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0z4rgn6",
@@ -3522,7 +4182,7 @@
    "preis": 1.49,
    "menge": 300,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00873653?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
@@ -3534,10 +4194,34 @@
    "preis": 0.99,
    "menge": 250,
    "einheit": "ml",
-   "bis": "2026-12-28",
+   "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/01345039_P_1550531?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1twh3bm",
+   "laden": "Kaufland",
+   "name": "Dän. Snackmöhren",
+   "preis": 0.99,
+   "menge": 200,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4335896761176_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0z5nmdb",
+   "laden": "Kaufland",
+   "name": "Danklorix Reiniger",
+   "preis": 2.22,
+   "menge": 750,
+   "einheit": "ml",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4011200652902_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0xrplwg",
@@ -3546,10 +4230,22 @@
    "preis": 2.22,
    "menge": 750,
    "einheit": "ml",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4011200652902_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1kxgs86",
+   "laden": "Kaufland",
+   "name": "Danone Activia",
+   "preis": 1.49,
+   "menge": 460,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4009700068934_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1mbesp1",
@@ -3558,10 +4254,46 @@
    "preis": 1.49,
    "menge": 460,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4009700068934_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1lfkhvb",
+   "laden": "Kaufland",
+   "name": "Danone Fruchtzwerge",
+   "preis": 1.49,
+   "menge": 300,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4009700035707_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1ie57w6",
+   "laden": "Kaufland",
+   "name": "De Beukelaer Prinzen-Rolle",
+   "preis": 1.69,
+   "menge": 352,
+   "einheit": "g",
+   "bis": "2026-12-28",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4001518117316_DE_P_?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1ejigpm",
+   "laden": "Kaufland",
+   "name": "Demeter costa-rican./dominikan. Bananen, lose",
+   "preis": 1.99,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/2868190000000_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-16v0r4s",
@@ -3576,16 +4308,64 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4042089001246_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-09gmiy2",
+   "laden": "Kaufland",
+   "name": "Dovgan Kondensmilch",
+   "preis": 0.99,
+   "menge": 370,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4032549031678_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0vdakc5",
+   "laden": "Kaufland",
+   "name": "Dovgan Plombir Kefir",
+   "preis": 1.69,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4032549039858_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0hwoopw",
+   "laden": "Kaufland",
+   "name": "Dovgan Taschki Teigtaschen",
+   "preis": 2.49,
+   "menge": 400,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4032549002425_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0h2pvmz",
    "laden": "Kaufland",
    "name": "Dovgan Taschki Teigtaschen",
    "preis": 2.49,
    "menge": 400,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4032549002425_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1lh6wew",
+   "laden": "Kaufland",
+   "name": "Dr. Oetker Backmischung",
+   "preis": 2.49,
+   "menge": 275,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4000521030117_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0j1e9ls",
@@ -3598,6 +4378,30 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4001724038207_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-16r1j1s",
+   "laden": "Kaufland",
+   "name": "Dr. Oetker Bourbon-Vanille-Soße Löffelglück",
+   "preis": 1.29,
+   "menge": 250,
+   "einheit": "ml",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00494005?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1oeqf12",
+   "laden": "Kaufland",
+   "name": "Dr. Oetker Crème fraîche, légère oder Vega",
+   "preis": 0.99,
+   "menge": 125,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00494955?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0unbovt",
@@ -3660,6 +4464,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4023600017762_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-19mnbj2",
+   "laden": "Kaufland",
+   "name": "Dr. Oetker Momente Mousse",
+   "preis": 0.69,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00444075?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0v9mrcy",
    "laden": "Kaufland",
    "name": "Dr. Oetker Paula",
@@ -3670,6 +4486,30 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00422402?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0ig1z3q",
+   "laden": "Kaufland",
+   "name": "Driscoll's Marokk. Himbeeren",
+   "preis": 2.99,
+   "menge": 200,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4067776102075_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-19bi653",
+   "laden": "Kaufland",
+   "name": "Driscoll's Mexikan./marokk. Brombeeren",
+   "preis": 2.49,
+   "menge": 125,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4300175302128_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0yimeco",
@@ -3708,6 +4548,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00398586a?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-0am079y",
+   "laden": "Kaufland",
+   "name": "Dtsch./serb. Sarma-Kraut",
+   "preis": 2.49,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/2234660000000_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1j4vpcr",
    "laden": "Kaufland",
    "name": "Dtsch./span. Kräuter",
@@ -3718,6 +4570,30 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00397422-2?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-00q6h1i",
+   "laden": "Kaufland",
+   "name": "Dtsch./span. Kräuter XXL",
+   "preis": 1.49,
+   "menge": 75,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00397422?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0n6rjvm",
+   "laden": "Kaufland",
+   "name": "Echter Nordhäuser Reiche Ernte",
+   "preis": 10,
+   "menge": 0.5,
+   "einheit": "l",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4400065463202_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0waisi8",
@@ -3754,6 +4630,30 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/03501657FR?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0f7rmlb",
+   "laden": "Kaufland",
+   "name": "Erasco Eintopf",
+   "preis": 1.99,
+   "menge": 800,
+   "einheit": "g",
+   "bis": "2026-12-28",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4037300108231_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0uhyt3d",
+   "laden": "Kaufland",
+   "name": "Ermitage Raclette",
+   "preis": 0.89,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/3250551815494_DE_V_9363-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1ufn4h1",
@@ -3804,16 +4704,64 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/8001090502216_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1v729vu",
+   "laden": "Kaufland",
+   "name": "Fol Epi Franz. Schnittkäse",
+   "preis": 1.49,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00509693?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1ud3gsx",
    "laden": "Kaufland",
    "name": "Fol Epi Franz. Schnittkäse",
    "preis": 1.49,
    "menge": 100,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00509693?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0vww7bq",
+   "laden": "Kaufland",
+   "name": "Fonduefleisch von Schwein, Rind und Kalb",
+   "preis": 1.99,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/2050001634221_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1jrp6ek",
+   "laden": "Kaufland",
+   "name": "Freixenet Schaumwein",
+   "preis": 3.49,
+   "menge": 0.75,
+   "einheit": "l",
+   "bis": "2026-12-28",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/8410036810177_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0lsmj5e",
+   "laden": "Kaufland",
+   "name": "Frico Gouda jung g. g. A.",
+   "preis": 0.79,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/2050009715229_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1c984ys",
@@ -3840,6 +4788,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4008366018185_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-0p0c4gs",
+   "laden": "Kaufland",
+   "name": "Geschenkstrauß Silvester",
+   "preis": 9.99,
+   "menge": null,
+   "einheit": "",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/09900277m-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1ay354o",
    "laden": "Kaufland",
    "name": "Geschenkstrauß Weihnachten",
@@ -3862,6 +4822,66 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/7622300476175_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1jmjp30",
+   "laden": "Kaufland",
+   "name": "Glücksklee",
+   "preis": 1.11,
+   "menge": null,
+   "einheit": "",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/09903253?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-04gh1q9",
+   "laden": "Kaufland",
+   "name": "Glücksklee",
+   "preis": 2.99,
+   "menge": null,
+   "einheit": "",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/09903881?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-02eo48h",
+   "laden": "Kaufland",
+   "name": "Glücksklee",
+   "preis": 1.69,
+   "menge": null,
+   "einheit": "",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01265508a?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1e675u2",
+   "laden": "Kaufland",
+   "name": "Glücksklee",
+   "preis": 3.99,
+   "menge": null,
+   "einheit": "",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/20686103?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0pp1gx3",
+   "laden": "Kaufland",
+   "name": "Glücksklee",
+   "preis": 2.22,
+   "menge": null,
+   "einheit": "",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01457901?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0vgoa8q",
@@ -3900,6 +4920,54 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00372330FRc-3?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-0d3pf4e",
+   "laden": "Kaufland",
+   "name": "Griech./ägypt. Erdbeeren",
+   "preis": 2.49,
+   "menge": 250,
+   "einheit": "g",
+   "bis": "2026-12-28",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00372330FRc?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-18o7tcw",
+   "laden": "Kaufland",
+   "name": "Grünpflanze im Terrariumglas",
+   "preis": 7.99,
+   "menge": null,
+   "einheit": "",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/20706096a?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0b5mgzj",
+   "laden": "Kaufland",
+   "name": "Grünpflanze im Terrariumglas",
+   "preis": 6.99,
+   "menge": null,
+   "einheit": "",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/20913310b?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0a0q6o2",
+   "laden": "Kaufland",
+   "name": "Grünpflanze im Terrariumglas",
+   "preis": 9.99,
+   "menge": null,
+   "einheit": "",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/20933776?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-16b6nuq",
    "laden": "Kaufland",
    "name": "Gutfried Geflügel- oder Hähnchen- Fleischwurst",
@@ -3910,6 +4978,30 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4003171003692_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0rs0hve",
+   "laden": "Kaufland",
+   "name": "Gutfried Hähnchensalami",
+   "preis": 1.59,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4003171047146_DE_P_?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0bunsmr",
+   "laden": "Kaufland",
+   "name": "Hähnchen-Käse-Ecken XXL",
+   "preis": 6.99,
+   "menge": 700,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01426243?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1kxdlgl",
@@ -3948,16 +5040,52 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/20769653?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-0bxv5nm",
+   "laden": "Kaufland",
+   "name": "Helle Weizenkruste",
+   "preis": 1.49,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/2050009490799_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0b3wckp",
    "laden": "Kaufland",
    "name": "Helle Weizenkruste",
    "preis": 1.49,
    "menge": 500,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/2050009490799_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1qf7iia",
+   "laden": "Kaufland",
+   "name": "Hipp Bio-Mahlzeit oder -Fruchtbrei",
+   "preis": 1.11,
+   "menge": 160,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/04302172?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-173h0fr",
+   "laden": "Kaufland",
+   "name": "Hohes C All-In-One Plus",
+   "preis": 1.39,
+   "menge": 0.85,
+   "einheit": "l",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4048517757389_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-15pizyw",
@@ -3966,7 +5094,7 @@
    "preis": 1.39,
    "menge": 0.85,
    "einheit": "l",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4048517757389_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
@@ -3994,6 +5122,54 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/01431067?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-13mwu7a",
+   "laden": "Kaufland",
+   "name": "Irish Beef Rinderfilet vom Weideochsen",
+   "preis": 3.99,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4306528110280_DE_V_2483-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1k3ph2r",
+   "laden": "Kaufland",
+   "name": "Ital. Pflücksalat",
+   "preis": 0.99,
+   "menge": 125,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00370740FRa?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0xn8siu",
+   "laden": "Kaufland",
+   "name": "Ital. Radieschen",
+   "preis": 0.59,
+   "menge": 200,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00377382FRg-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-11xrjor",
+   "laden": "Kaufland",
+   "name": "Ital. Rucolasalat",
+   "preis": 0.99,
+   "menge": 125,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00398727TBa?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-02xy1xf",
@@ -4104,6 +5280,42 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4028856015760_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1els0oh",
+   "laden": "Kaufland",
+   "name": "K-Classic Back- und Fondueschokolade",
+   "preis": 2.39,
+   "menge": 200,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4337185891823_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1n6xd86",
+   "laden": "Kaufland",
+   "name": "K-Classic Bacon-Scheiben",
+   "preis": 0.89,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4063367258626-P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1a7jd5p",
+   "laden": "Kaufland",
+   "name": "K-Classic Bacon-Streifen",
+   "preis": 1.99,
+   "menge": 250,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01498395_P_632789?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0dtiq9y",
    "laden": "Kaufland",
    "name": "K-Classic Blätterteig",
@@ -4128,16 +5340,52 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE20990301-P-8586025707640?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1ptoxr8",
+   "laden": "Kaufland",
+   "name": "K-Classic Brauner Rohrzucker",
+   "preis": 0.79,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01459382?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1psbs6m",
+   "laden": "Kaufland",
+   "name": "K-Classic Butterschmalz",
+   "preis": 4.44,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/20691633_P_1430548?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1r69snh",
    "laden": "Kaufland",
    "name": "K-Classic Butterschmalz",
    "preis": 4.44,
    "menge": 500,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/20691633_P_1430548?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1gqduos",
+   "laden": "Kaufland",
+   "name": "K-Classic Cabanossi",
+   "preis": 1.99,
+   "menge": 300,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4063367296291_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0an9qlu",
@@ -4152,6 +5400,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE20708908-P-4002468224239?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1g3zk23",
+   "laden": "Kaufland",
+   "name": "K-Classic Erdbeeren",
+   "preis": 0.89,
+   "menge": 400,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4008638264562_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1kde3s1",
    "laden": "Kaufland",
    "name": "K-Classic Essig",
@@ -4162,6 +5422,18 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4003894502021_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0a3t8db",
+   "laden": "Kaufland",
+   "name": "K-Classic Fertigsalat",
+   "preis": 1.19,
+   "menge": 400,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01132309_P_154016?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0sdoyyv",
@@ -4176,6 +5448,42 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/9032400808543_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-14flte6",
+   "laden": "Kaufland",
+   "name": "K-Classic Frischer Blätterteig",
+   "preis": 0.79,
+   "menge": 275,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4337185499937_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1w49grg",
+   "laden": "Kaufland",
+   "name": "K-Classic Geflügel-Fleischwurst",
+   "preis": 1.69,
+   "menge": 400,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE20992316-P-4063367515095?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1f8zygu",
+   "laden": "Kaufland",
+   "name": "K-Classic Gouda",
+   "preis": 1.49,
+   "menge": 250,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE20968565-P-4036300017918?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1bmwub7",
    "laden": "Kaufland",
    "name": "K-Classic Gouda jung",
@@ -4186,6 +5494,18 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE01383309-P-4063367116285-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0fzyqby",
+   "laden": "Kaufland",
+   "name": "K-Classic Gouda mittelalt",
+   "preis": 2.99,
+   "menge": 450,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4063367116278_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1vg93gh",
@@ -4222,6 +5542,42 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/01140940_P_150422?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0bsf6jv",
+   "laden": "Kaufland",
+   "name": "K-Classic Ital. Löffelbiskuits",
+   "preis": 1.49,
+   "menge": 400,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00988372_P_154066?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0gpdmck",
+   "laden": "Kaufland",
+   "name": "K-Classic Junge Maiskölbchen",
+   "preis": 0.99,
+   "menge": 340,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01051160_P_488265?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1rtgrs1",
+   "laden": "Kaufland",
+   "name": "K-Classic Kaliforn. Pistazien",
+   "preis": 2.99,
+   "menge": 250,
+   "einheit": "g",
+   "bis": "2026-12-28",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4063367441745_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0bukflm",
@@ -4308,6 +5664,102 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/20761650_P_1243920?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-07lk1cd",
+   "laden": "Kaufland",
+   "name": "K-Classic Mandarin-Orangen",
+   "preis": 0.75,
+   "menge": 312,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01082290_P_677675-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0gkdohx",
+   "laden": "Kaufland",
+   "name": "K-Classic Mango-Scheiben",
+   "preis": 1.11,
+   "menge": 425,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE01282889-P-4063367145674?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1gysetf",
+   "laden": "Kaufland",
+   "name": "K-Classic Mascarpone",
+   "preis": 2.99,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4337185158766_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1663t38",
+   "laden": "Kaufland",
+   "name": "K-Classic Mini-Berliner",
+   "preis": 2.49,
+   "menge": 300,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE20965796-P-4027939054144?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0l9yifn",
+   "laden": "Kaufland",
+   "name": "K-Classic Mini-Schnecken oder -Apfelkissen",
+   "preis": 2.49,
+   "menge": 300,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00802245_P_152714-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0rppmx2",
+   "laden": "Kaufland",
+   "name": "K-Classic Mini-Windbeutel",
+   "preis": 1.19,
+   "menge": 250,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE01217180-P-5411823874597?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-18h3qlo",
+   "laden": "Kaufland",
+   "name": "K-Classic Muffins",
+   "preis": 1.69,
+   "menge": 360,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE01055081-P-5709152723281?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1uw0gby",
+   "laden": "Kaufland",
+   "name": "K-Classic Nudeln",
+   "preis": 0.59,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01220808_P_153571?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-00ig1b6",
    "laden": "Kaufland",
    "name": "K-Classic Räucherscheiben",
@@ -4318,6 +5770,54 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE01087492-P-4337185445224?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1tlnkva",
+   "laden": "Kaufland",
+   "name": "K-Classic Rostbratwurst",
+   "preis": 2.79,
+   "menge": 540,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE00128112-P-4337185302343?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1pecys8",
+   "laden": "Kaufland",
+   "name": "K-Classic Sauermilchkäse weniger als 1 % Fett",
+   "preis": 1.69,
+   "menge": 200,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE01058041-P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0a2xhvs",
+   "laden": "Kaufland",
+   "name": "K-Classic Spargelstangen",
+   "preis": 1.49,
+   "menge": 330,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01041276?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0wys81x",
+   "laden": "Kaufland",
+   "name": "K-Classic Teewurst",
+   "preis": 0.99,
+   "menge": 125,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01149730_P_508751?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0nt0xvj",
@@ -4452,13 +5952,25 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/3023290085172_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1wdq5b1",
+   "laden": "Kaufland",
+   "name": "K-Gold Edition Franz. Ringsalami",
+   "preis": 3.99,
+   "menge": 400,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE20916291-P-3369579312561?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1uzs4u6",
    "laden": "Kaufland",
    "name": "K-Gold Edition Franz. Ringsalami",
    "preis": 3.99,
    "menge": 400,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE20916291-P-3369579312561?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
@@ -4620,6 +6132,54 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE20916896-P-5705333060756?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1hepn7a",
+   "laden": "Kaufland",
+   "name": "K-Purland Entrecôte",
+   "preis": 19.99,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/2230890000000_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0ai4qp1",
+   "laden": "Kaufland",
+   "name": "K-Purland Fonduefleisch vom Hähnchen",
+   "preis": 4.99,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE01204852-P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1wqtq4e",
+   "laden": "Kaufland",
+   "name": "K-Purland Fonduefleisch vom Rind",
+   "preis": 7.49,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4306528139823_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0bi2wx5",
+   "laden": "Kaufland",
+   "name": "K-Purland Fonduefleisch vom Schwein",
+   "preis": 3.79,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4306528139861_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-072yzus",
    "laden": "Kaufland",
    "name": "K-Purland Frische Ente",
@@ -4629,7 +6189,7 @@
    "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE20917123-P-2248290000000?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/2248290000000_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0puyi6m",
@@ -4680,6 +6240,30 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE00014246-P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-02tpxv4",
+   "laden": "Kaufland",
+   "name": "K-Purland Hähnchen-Grillplatte",
+   "preis": 3.59,
+   "menge": 800,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01369712FR?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0r4m30s",
+   "laden": "Kaufland",
+   "name": "K-Purland Hähnchen-Ministeaks",
+   "preis": 3.79,
+   "menge": 400,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4337185375231_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0ryidby",
    "laden": "Kaufland",
    "name": "K-Purland Hähnchen-Schenkel",
@@ -4690,6 +6274,42 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/2237380000000_DE_P-2?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0ys1nlx",
+   "laden": "Kaufland",
+   "name": "K-Purland Hamburger vom Rind XXL",
+   "preis": 6.49,
+   "menge": 600,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE00014414-P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1aecocj",
+   "laden": "Kaufland",
+   "name": "K-Purland Kasseler Frühstücksbauch",
+   "preis": 4.99,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/2237060000000_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0jqc7rt",
+   "laden": "Kaufland",
+   "name": "K-Purland Minutensteaks vom Jungbullen",
+   "preis": 4.99,
+   "menge": 320,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00010815a-2?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1a2y5eb",
@@ -4704,6 +6324,30 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE20907338-P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-03ea5o1",
+   "laden": "Kaufland",
+   "name": "K-Purland Pökelbraten vom Schwein, saftig und zart",
+   "preis": 5.29,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE00010555-P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0bhs1nh",
+   "laden": "Kaufland",
+   "name": "K-Purland Puten-Fonduefleisch",
+   "preis": 4.49,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE01407156-P_V_0700?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0v6oifs",
    "laden": "Kaufland",
    "name": "K-Purland Raclette-Platte von Schwein und Rind",
@@ -4712,6 +6356,18 @@
    "einheit": "g",
    "bis": "2026-12-24",
    "von": "2026-12-21",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4306528137706_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0t8rakz",
+   "laden": "Kaufland",
+   "name": "K-Purland Raclette-Platte von Schwein und Rind",
+   "preis": 6.99,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4306528137706_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
@@ -4728,6 +6384,30 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE20974346-P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-0c6jmvc",
+   "laden": "Kaufland",
+   "name": "K-Purland Rinderzunge",
+   "preis": 9.99,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE00052373-P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-01ji7td",
+   "laden": "Kaufland",
+   "name": "K-Purland Roastbeef vom Jungbullen",
+   "preis": 19.99,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00041608_P_743890?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1gfot18",
    "laden": "Kaufland",
    "name": "K-Purland Sauerbraten vom Rind",
@@ -4738,6 +6418,30 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00021360_P_743861?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1yydgbo",
+   "laden": "Kaufland",
+   "name": "K-Purland Schälrippchen XXL",
+   "preis": 3.99,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE00010867-P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0twp833",
+   "laden": "Kaufland",
+   "name": "K-Purland Schweinebraten XXL",
+   "preis": 3.99,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE20845473-P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1ctets6",
@@ -4752,6 +6456,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE20850488-P-2282290000000?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1od2h3a",
+   "laden": "Kaufland",
+   "name": "K-Purland Schweinehackfleisch",
+   "preis": 1.79,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4306528142458_DE_V_5677-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0v5g3yi",
    "laden": "Kaufland",
    "name": "K-Purland Schweinenacken/-kamm XXL gepökelt",
@@ -4762,6 +6478,54 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE00010105-P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1dio9q4",
+   "laden": "Kaufland",
+   "name": "K-Purland Spießbraten vom Schweinenacken/-kamm",
+   "preis": 6.79,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/2200790000000_DE_V_2637-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0sr31bm",
+   "laden": "Kaufland",
+   "name": "K-Purland Suppenfleisch ohne Knochen",
+   "preis": 12.99,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE00051458-P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0dub80k",
+   "laden": "Kaufland",
+   "name": "K-Purland Wertschätze Schweinebauch mit Knochen",
+   "preis": 4.99,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE00014095-P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0g3hu1b",
+   "laden": "Kaufland",
+   "name": "K-Wertschätze Kaiserfleisch aus eigener Herstellung",
+   "preis": 0.99,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00967244FR?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0fb0h28",
@@ -4812,6 +6576,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/2050006078365_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1a4834s",
+   "laden": "Kaufland",
+   "name": "K-Wertschätze Schweinerücken",
+   "preis": 0.79,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/2050006078341_DE_V_5663-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1tkanz7",
    "laden": "Kaufland",
    "name": "Käsemanufaktur Allgäu Bioland Hubertus",
@@ -4822,6 +6598,18 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/2050003743808_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0iaj6zz",
+   "laden": "Kaufland",
+   "name": "Kerrygold Extra XXL",
+   "preis": 2.22,
+   "menge": 400,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4001954165803_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1o0u7d5",
@@ -4836,6 +6624,30 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/3073781056358_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-0lghc9v",
+   "laden": "Kaufland",
+   "name": "Kleinemas Wacholder-Bauch",
+   "preis": 3.99,
+   "menge": 300,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4104690811451_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0erqtk4",
+   "laden": "Kaufland",
+   "name": "Knack & Back Frischteig-Produkt",
+   "preis": 2.29,
+   "menge": 260,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/3392590205567_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0f3wuwf",
    "laden": "Kaufland",
    "name": "Knoten mit Vanillefüllung",
@@ -4848,6 +6660,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/FR_Backwaren_20903376_SWEDISH%20KNOT_V_0947?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-0pm3mmy",
+   "laden": "Kaufland",
+   "name": "Kukki Cocktail",
+   "preis": 7.99,
+   "menge": 0.8250000000000001,
+   "einheit": "l",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01392483?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1b4hs1z",
    "laden": "Kaufland",
    "name": "L'orÉAl Paris Men Expert Deodorant",
@@ -4858,6 +6682,18 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/3600523715473_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0m8b5bf",
+   "laden": "Kaufland",
+   "name": "Langewiesche Butterschinken",
+   "preis": 1.39,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00105140FRa?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0huyu6g",
@@ -4881,7 +6717,7 @@
    "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/8711327630895_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/8711327630895_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1byyxxu",
@@ -4893,7 +6729,43 @@
    "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00900660?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/8000920200025_DE_P_?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-14qhac9",
+   "laden": "Kaufland",
+   "name": "Le Rustique Camembert",
+   "preis": 2.79,
+   "menge": 250,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00502221?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0ogo34t",
+   "laden": "Kaufland",
+   "name": "Le Rustique Raclette Käsescheiben",
+   "preis": 3.29,
+   "menge": 360,
+   "einheit": "g",
+   "bis": "2026-12-28",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/3176580107617_DE_P_?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1uaetvj",
+   "laden": "Kaufland",
+   "name": "Leerdammer Holl. Schnittkäse",
+   "preis": 1.29,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/8721800405346_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1ukq43m",
@@ -4932,6 +6804,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/8006530112918_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1w8u6dd",
+   "laden": "Kaufland",
+   "name": "Lilie",
+   "preis": 4.44,
+   "menge": null,
+   "einheit": "",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/20961754?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0xk2ksp",
    "laden": "Kaufland",
    "name": "Little Lunch Bio-Suppe oder -Eintopf",
@@ -4944,6 +6828,30 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4260614722385_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-0wr4n7f",
+   "laden": "Kaufland",
+   "name": "Madagass. Litschi, lose",
+   "preis": 3.99,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00370056FRb-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0lievdu",
+   "laden": "Kaufland",
+   "name": "Maggi 5-Minuten-Terrine oder Magic Asia Noodles",
+   "preis": 0.99,
+   "menge": 41,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/7613035509092_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1ggeyyo",
    "laden": "Kaufland",
    "name": "Maggi Brühe",
@@ -4954,6 +6862,18 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/42402671_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1vste1c",
+   "laden": "Kaufland",
+   "name": "Maggi Für Genießer Saucen",
+   "preis": 0.79,
+   "menge": null,
+   "einheit": "",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/7613036072441_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0l1x5dt",
@@ -4992,16 +6912,64 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4005500331506_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1bj658m",
+   "laden": "Kaufland",
+   "name": "Maggi Suppe",
+   "preis": 0.79,
+   "menge": null,
+   "einheit": "",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01140247?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1dxmwk0",
+   "laden": "Kaufland",
+   "name": "Marokk./ägypt. Buschbohnen",
+   "preis": 1.99,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00370379a?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1fbkx0v",
    "laden": "Kaufland",
    "name": "Marokk./ägypt. Buschbohnen",
    "preis": 1.99,
    "menge": 500,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00370379a?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1awi6hc",
+   "laden": "Kaufland",
+   "name": "Marokk./chil. Avocado, lose",
+   "preis": 1.49,
+   "menge": 1,
+   "einheit": "Stk",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4337185372414_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0uwk6ul",
+   "laden": "Kaufland",
+   "name": "Maybach Qualitätswein oder Alkoholfrei",
+   "preis": 2.99,
+   "menge": 0.75,
+   "einheit": "l",
+   "bis": "2026-12-28",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00878503?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0qsdlle",
@@ -5014,6 +6982,18 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/03911989?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0vt0tr1",
+   "laden": "Kaufland",
+   "name": "Meica Trueman's",
+   "preis": 2.99,
+   "menge": 540,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4000503122403_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0c7f7mp",
@@ -5052,6 +7032,30 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4059300075443_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-0y3lhij",
+   "laden": "Kaufland",
+   "name": "Milram Müritzer",
+   "preis": 0.99,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/2897050000000_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-06jugwy",
+   "laden": "Kaufland",
+   "name": "Mlekovita Twaróg Polski Quark",
+   "preis": 1.49,
+   "menge": 230,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/5900512501659_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1ljeqgp",
    "laden": "Kaufland",
    "name": "NestlÉ Gold Mousse",
@@ -5076,16 +7080,64 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/01087781?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-0f3n0pb",
+   "laden": "Kaufland",
+   "name": "Nestlerfarm Wachtelbrust",
+   "preis": 4.44,
+   "menge": 200,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/8423729000359_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0696ky9",
+   "laden": "Kaufland",
+   "name": "Neuburger Neuburger",
+   "preis": 1.79,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/2050002084896_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0w3w4n3",
+   "laden": "Kaufland",
+   "name": "Niederl./belg. Rosenkohl",
+   "preis": 0.99,
+   "menge": 750,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00376061FRa?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0upy468",
    "laden": "Kaufland",
    "name": "Niederl./belg. Rosenkohl",
    "preis": 0.99,
    "menge": 750,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00376061FRa?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-17m9b73",
+   "laden": "Kaufland",
+   "name": "Niederl./belg. Tafelbirnen XXL",
+   "preis": 2.49,
+   "menge": 1.5,
+   "einheit": "kg",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00399493FRa-2?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0k2l0j9",
@@ -5136,6 +7188,42 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4008122037559_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1s0ea4x",
+   "laden": "Kaufland",
+   "name": "Old Amsterdam Holl. Hartkäse",
+   "preis": 1.79,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/2050003830560_DE_V_9795-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0e37q9j",
+   "laden": "Kaufland",
+   "name": "Original Wagner Piccolinis",
+   "preis": 1.79,
+   "menge": 270,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4009233014002_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1ualdkz",
+   "laden": "Kaufland",
+   "name": "P:Os Glückskekse",
+   "preis": 0.99,
+   "menge": 60,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01285363?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1hynbb8",
    "laden": "Kaufland",
    "name": "PÂTÉ Du Chef Leberpaté-Aperitifschale",
@@ -5146,6 +7234,42 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/8595121898848_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1e1rhv8",
+   "laden": "Kaufland",
+   "name": "Paulus Zwetschgenhälften",
+   "preis": 1.99,
+   "menge": 750,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/20668727?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1aiby3t",
+   "laden": "Kaufland",
+   "name": "Peruan. Tafeltrauben, rot",
+   "preis": 2.22,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00370981FRb?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-184uche",
+   "laden": "Kaufland",
+   "name": "Peruan./südafrik. Kulturheidelbeeren",
+   "preis": 3.99,
+   "menge": 300,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4067776102228_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-13b9499",
@@ -5196,6 +7320,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/02837086?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-0603uxf",
+   "laden": "Kaufland",
+   "name": "Popp Feinkostsalat",
+   "preis": 1.89,
+   "menge": 400,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4045800475197_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0sacn91",
    "laden": "Kaufland",
    "name": "Popp Fleischsalat",
@@ -5206,6 +7342,66 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4045800202250_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-18kbq5f",
+   "laden": "Kaufland",
+   "name": "Purina Gourmet Gold",
+   "preis": 0.49,
+   "menge": 85,
+   "einheit": "g",
+   "bis": "2026-12-28",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/03425394?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0akr44f",
+   "laden": "Kaufland",
+   "name": "Quarki Quark",
+   "preis": 1.69,
+   "menge": 250,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4260071790057_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-13q3q9i",
+   "laden": "Kaufland",
+   "name": "Rama Cremefine oder vegane Creme",
+   "preis": 3,
+   "menge": 200,
+   "einheit": "ml",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00405019?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0j48w8t",
+   "laden": "Kaufland",
+   "name": "Rama Pflanzliches Streichfett",
+   "preis": 1.29,
+   "menge": 400,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01601467?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-16j28hb",
+   "laden": "Kaufland",
+   "name": "Red Passion Ital. Kiwis, rot",
+   "preis": 1.99,
+   "menge": 300,
+   "einheit": "g",
+   "bis": "2026-12-28",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01357190FRa?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0nbob3y",
@@ -5232,6 +7428,30 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/01093629TB?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-0nflsh5",
+   "laden": "Kaufland",
+   "name": "Rotkäppchen Fruchtsecco",
+   "preis": 2.39,
+   "menge": 0.75,
+   "einheit": "l",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4014741643019_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1a7kcb6",
+   "laden": "Kaufland",
+   "name": "Rougette Grill- oder Ofenkäse",
+   "preis": 1.99,
+   "menge": 180,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4000504174432_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-13lilic",
    "laden": "Kaufland",
    "name": "Rügenwalder Mühle Pommersche Gutsleberwurst",
@@ -5242,6 +7462,18 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/2050008966479_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0rs1pmy",
+   "laden": "Kaufland",
+   "name": "Rügenwalder Mühle Vegane Pfannen- oder Grillprodukte",
+   "preis": 2.79,
+   "menge": 180,
+   "einheit": "g",
+   "bis": "2026-12-28",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4000405005002_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-08b4yre",
@@ -5256,13 +7488,37 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00965642?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-19ebtgy",
+   "laden": "Kaufland",
+   "name": "Saint Albray oder Chaumes Franz. Weichkäse",
+   "preis": 1.49,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/2050003827669_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1uvhyou",
+   "laden": "Kaufland",
+   "name": "Saint Albray oder St. Agur Weich- oder Schnittkäse",
+   "preis": 2.29,
+   "menge": 125,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00901367?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1w9fz5p",
    "laden": "Kaufland",
    "name": "Saint Albray oder St. Agur Weich- oder Schnittkäse",
    "preis": 2.29,
    "menge": 125,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00901367?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
@@ -5292,6 +7548,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/2050004779837_DE_V_1516-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-0xvvc3m",
+   "laden": "Kaufland",
+   "name": "Sanlucar Argent. Kirschen, lose",
+   "preis": 0.99,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00370563FRf?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0yq2mqn",
    "laden": "Kaufland",
    "name": "Schärdinger Bergfex oder Moosbacher",
@@ -5316,16 +7584,40 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4006181003744_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-0m73nd3",
+   "laden": "Kaufland",
+   "name": "Schwartau Konfitüre Extra",
+   "preis": 2.29,
+   "menge": 280,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4011800840518_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0kt5mw8",
    "laden": "Kaufland",
    "name": "Schwartau Konfitüre Extra",
    "preis": 2.29,
    "menge": 280,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4011800840518_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1c8aug5",
+   "laden": "Kaufland",
+   "name": "Schwartau Samt",
+   "preis": 2.22,
+   "menge": 255,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/03300100?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1auctza",
@@ -5334,10 +7626,22 @@
    "preis": 2.22,
    "menge": 255,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/03300100?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1wn3iql",
+   "laden": "Kaufland",
+   "name": "Schweppes Erfrischungsgetränk",
+   "preis": 1.39,
+   "menge": 1.25,
+   "einheit": "l",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4000140700149_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0xogdk9",
@@ -5364,6 +7668,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/03600491?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1j1tt2c",
+   "laden": "Kaufland",
+   "name": "Silvesterstrauß",
+   "preis": 12.99,
+   "menge": null,
+   "einheit": "",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/09940272d?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1h9a8b9",
    "laden": "Kaufland",
    "name": "Span. Clementinen",
@@ -5388,6 +7704,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00398628a?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-0v892zz",
+   "laden": "Kaufland",
+   "name": "Span. Mini-Romanasalat",
+   "preis": 0.99,
+   "menge": null,
+   "einheit": "",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00923910a-2?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0jix8cf",
    "laden": "Kaufland",
    "name": "Span. Riesen-Orangen XXL",
@@ -5400,16 +7728,76 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00372912a-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1qpr3kw",
+   "laden": "Kaufland",
+   "name": "Span./ital. Clementinen",
+   "preis": 1.79,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00374322FRc?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0tukdhe",
+   "laden": "Kaufland",
+   "name": "Span./marokk. Minigurken",
+   "preis": 2.49,
+   "menge": 750,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00889111FRa?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1i5354c",
+   "laden": "Kaufland",
+   "name": "Spaten Münchner Hell",
+   "preis": 14.99,
+   "menge": 10,
+   "einheit": "l",
+   "bis": "2026-12-28",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4072700005278_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0a9yic7",
+   "laden": "Kaufland",
+   "name": "Stilfser Dop Südtiroler Käse",
+   "preis": 1.99,
+   "menge": 100,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/03531560FR?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-13qdxcw",
+   "laden": "Kaufland",
+   "name": "Storck Nimm2 Lachgummi",
+   "preis": 0.99,
+   "menge": 200,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4014400936506_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-154bxtr",
    "laden": "Kaufland",
    "name": "Storck Nimm2 Lachgummi",
    "preis": 0.99,
    "menge": 200,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00988959?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4014400936506_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0d2vglb",
@@ -5460,16 +7848,52 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/2050005403700_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-14rjeeo",
+   "laden": "Kaufland",
+   "name": "Tarczynski Original Polnische Krakauer",
+   "preis": 2.79,
+   "menge": 320,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01204444?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-08gromf",
+   "laden": "Kaufland",
+   "name": "Teekanne Internationaler Teegenuss",
+   "preis": 1.69,
+   "menge": 36,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/02410584?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-072to5k",
    "laden": "Kaufland",
    "name": "Teekanne Internationaler Teegenuss",
    "preis": 1.69,
    "menge": 36,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/02410584?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-093agqs",
+   "laden": "Kaufland",
+   "name": "Toffifee Haselnuss in Caramel",
+   "preis": 0.99,
+   "menge": 125,
+   "einheit": "g",
+   "bis": "2026-12-28",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4014400400007_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0ln0dq2",
@@ -5482,6 +7906,18 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/01126893-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1eke8ur",
+   "laden": "Kaufland",
+   "name": "Türk. Granatapfel, lose",
+   "preis": 0.99,
+   "menge": 1,
+   "einheit": "Stk",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4049718000724_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0j5j1a9",
@@ -5518,6 +7954,18 @@
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/02273613?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1od7rt1",
+   "laden": "Kaufland",
+   "name": "Walter Gott Ice Cubes oder Crushed Ice",
+   "preis": 0.99,
+   "menge": 2,
+   "einheit": "kg",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4260031991005_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1gmoxlu",
@@ -5604,6 +8052,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/01203079c?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1ms80u3",
+   "laden": "Kaufland",
+   "name": "Weizenmischbrot",
+   "preis": 1.49,
+   "menge": 1,
+   "einheit": "kg",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/FR_Backwaren_2915684_Weizenmischbrot_HG_b_V_4303-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0f0homz",
    "laden": "Kaufland",
    "name": "Weltmeisterbrot",
@@ -5688,6 +8148,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/01458448?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-08lxo1v",
+   "laden": "Kaufland",
+   "name": "Yeni Raki Türk. Anisspirituose",
+   "preis": 11.99,
+   "menge": 0.7,
+   "einheit": "l",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/8697530200103_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1khhbbh",
    "laden": "Kaufland",
    "name": "Zabler Hochzeit Nudeln",
@@ -5712,6 +8184,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/01125670o-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1koetb1",
+   "laden": "Kaufland",
+   "name": "Zespri Ital. Kiwis »SunGold«",
+   "preis": 1.99,
+   "menge": null,
+   "einheit": "",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4067776114740_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0ty1tor",
    "laden": "Kaufland",
    "name": "Zimmermann Adventsschinken",
@@ -5724,13 +8208,37 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/2050004089240_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-19zvecd",
+   "laden": "Kaufland",
+   "name": "Zimmermann Münchner Weißwürste",
+   "preis": 2.69,
+   "menge": 300,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00155739?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1sb99o1",
+   "laden": "Kaufland",
+   "name": "Zott Monte",
+   "preis": 1.79,
+   "menge": 330,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/20713426?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1t582qy",
    "laden": "Kaufland",
    "name": "Zott Monte",
    "preis": 1.79,
    "menge": 330,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/20713426?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
@@ -5748,16 +8256,52 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4014500514468_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-03hibgs",
+   "laden": "Kaufland",
+   "name": "Zott Sahnejoghurt oder Pure Joy",
+   "preis": 0.49,
+   "menge": 140,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4014500521428_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0tyw9gh",
+   "laden": "Kaufland",
+   "name": "Zott Zottarella Mini",
+   "preis": 1.79,
+   "menge": 250,
+   "einheit": "g",
+   "bis": "2026-12-24",
+   "von": "2026-12-24",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4014500520827_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0usv2je",
    "laden": "Kaufland",
    "name": "Zott Zottarella Mini",
    "preis": 1.79,
    "menge": 250,
    "einheit": "g",
-   "bis": "2026-12-21",
+   "bis": "2026-12-24",
    "von": "2026-12-21",
    "k": "",
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/4014500520827_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1xqn7qr",
+   "laden": "Kaufland",
+   "name": "Zum Dorfkrug Fruchtgrütze",
+   "preis": 1.99,
+   "menge": 360,
+   "einheit": "g",
+   "bis": "2027-01-02",
+   "von": "2026-12-28",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4260054653218_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1ws3gg0",
