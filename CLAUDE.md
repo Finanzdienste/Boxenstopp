@@ -201,6 +201,12 @@ Rangliste. Nicht erlaubt bleibt, was man selbst dazuerfindet.
   Eiweiß gegen eine Kalorie zählt, aus dem Plan herleiten und dazusagen
   (Claudes Lesart). Fehlt dafür eine Angabe (Gewicht, Tagesziele, ein
   Gesundheitsziel), das sagen statt raten.
+  Sortiert wird danach, was am wahrscheinlichsten nah ans Ziel kommt, nicht
+  nach einem einzelnen Schätzwert (Tobi, 24.12.2026: „Es geht mir nicht darum
+  was absolut richtig ist, sondern was die höchste Wahrscheinlichkeit hat
+  möglichst nah an mein Ziel zu kommen“): die Unsicherheit der Mengen je
+  Zutat mitrechnen (Filet wenig, Öl und Dressing viel) und die Liste gleich
+  so zeigen – nicht erst eine und dann eine andere.
 
 ## Rezepte
 - 8 Boxen, ordentlich gewürzt, Mengen in handelsüblichen Packungsgrößen.
