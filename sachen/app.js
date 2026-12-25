@@ -60,6 +60,7 @@ import { person, wessen } from '../js/profil.js';
 import { inventarHTML, inventarAktualisieren, klickInventar, eingabeInventar, aenderungInventar, tasteInventar, absendenInventar } from '../js/ansicht-inventar.js';
 import { pushBereit, klickPush } from './push.js';
 import { lebenszeichenStart } from './lebenszeichen.js';
+import { tunStart, ansichtGesehen, aenderungGesehen, klickTun } from './tun.js';
 
 // Die Bildchen liegen eine Ebene höher (../bilder/zutaten/) – vor allem anderen, sonst zeigen sie ins Leere
 bildBasis('../');
@@ -238,9 +239,17 @@ function zeichnen() {
   el.hidden = false;
   if (ohneNetz && !app.listeDa) { el.innerHTML = `<section class="inv" id="inv" aria-label="Sachen"><p class="loading" id="s-ohne-netz">${esc(OHNE_NETZ)}</p></section>`; return; }
   if (!inventarAktualisieren(el)) el.innerHTML = inventarHTML();
+  // Für Tobis „Meine Apps“, nur nach „Okay“: wohin es ging (Sachen v29, ./tun.js)
+  sicher('Was passiert', () => ansichtGesehen(app.stand?.inventar));
 }
 // ansicht-inventar.js zeichnet darüber neu (der Name stammt aus Amys Bereich)
 app.amyNeuZeichnen = () => zeichnen();
+// Jede eigene Änderung: vorher, für Tobis „Meine Apps“, was angelegt, geändert oder gelöscht wird (nur nach „Okay“, ./tun.js)
+const aendernWeiter = app.aendern.bind(app);
+app.aendern = (op) => {
+  sicher('Was passiert', () => aenderungGesehen(op, app.stand?.inventar));
+  return aendernWeiter(op);
+};
 
 /* -------------------------------------------------------------- Abgleich */
 
@@ -258,6 +267,8 @@ function freigeben() {
   sicher('Mitteilungen', () => pushBereit({ name: wer, farbe: document.documentElement.dataset.farbe || '', gast: eigen() }));
   // Für Tobis „Meine Apps“: wann die App offen ist (v27, ./lebenszeichen.js)
   sicher('Lebenszeichen', () => lebenszeichenStart(wer));
+  // Was darin passiert – erst nach „Okay“ im Fenster „Darf Tobi sehen, was du hier machst?“ (v29, ./tun.js)
+  sicher('Was passiert', () => tunStart(wer));
 }
 
 function beiAenderung(stand) {
@@ -498,7 +509,7 @@ function klickSachen(el) {
     case 's-abbrechen': karte = grundKarte(); karteZeichnen(); return true;
     case 's-ios-zu': dialogZu(); return true;
     case 's-ios-link': linkKopieren(el); return true;
-    default: return klickPush(el);
+    default: return klickTun(el, app.stand?.inventar) || klickPush(el);
   }
 }
 

@@ -1631,6 +1631,19 @@ auch: „… und in seiner Übersicht, wann die Sachen-App offen ist“
   - ohne Netz nichts gemerkt, mit `online` nachgeholt
   - Amys und Marielles Gerät schicken nichts
 
+**Was in der Sachen-App passiert – nach „Okay“ (Sachen v29, v119):** Tobi,
+25.12.2026, mit einem Bild von „Uhrzeiten von Marielle“: *„Kann man nicht
+machen dass ich genau sehen kann was sie so macht?“* Die Sachen-App fragt
+Amy und die Gäste einmal „Darf Tobi sehen, was du hier machst?“ (später unten
+„Was Tobi sieht“) und schickt erst nach „Okay“, welche Listen und Sachen
+geöffnet und was angelegt, geändert (nur welche Felder) oder gelöscht wird –
+nie Notizen, nie Suchwörter (`sachen/tun.js`, Einzelheiten in
+`sachen/README.md` „Für Tobis Übersicht“). Der Satz über den Listen sagt es
+auch („… und, wenn du dort „Okay“ gesagt hast, was du darin öffnest und
+änderst“, `hinweisHTML()`) – darum v119. Warum fragen statt nur sagen: Die
+Uhrzeiten waren angekündigt, jeder Schritt in ihren Listen geht weiter (wie
+Uwes Essen in Mahlzeit). Geprüft in `tests/test-sachen-tun.mjs`.
+
 ## Speisekammer
 
 Seit v93 (Marielle: „alles einmal einspeichern, und dann behält er die Sachen“):

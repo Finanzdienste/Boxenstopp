@@ -456,8 +456,10 @@ function trefferHTML(q) {
 }
 
 function hinweisHTML() {
-  // Seit Sachen v27 auch, dass Tobi sieht, wann die Sachen-App offen ist (sachen/lebenszeichen.js)
-  const wem = istEigen() ? 'Die Fotos liegen in deinem Daten-Repo bei GitHub, wie deine Liste. Tobi sieht deine Sachen in seinem Dashboard – nur zum Ansehen – und in seiner Übersicht, wann die Sachen-App offen ist.' : 'Deine Sachen liegen in einer eigenen Datei im Daten-Repo bei GitHub (sachen.json), die Fotos daneben – Tobi sieht sie auch, in dieser App und in seinem Dashboard, und in seiner Übersicht, wann die Sachen-App offen ist.';
+  // Seit Sachen v27 auch, dass Tobi sieht, wann die Sachen-App offen ist (sachen/lebenszeichen.js), seit v29, was
+  // darin passiert – nur nach „Okay“ (sachen/tun.js, unten auf der Seite „Was Tobi sieht“)
+  const uebersicht = 'in seiner Übersicht, wann die Sachen-App offen ist – und, wenn du dort „Okay“ gesagt hast, was du darin öffnest und änderst (unten unter „Was Tobi sieht“)';
+  const wem = istEigen() ? `Die Fotos liegen in deinem Daten-Repo bei GitHub, wie deine Liste. Tobi sieht deine Sachen in seinem Dashboard – nur zum Ansehen – und ${uebersicht}.` : `Deine Sachen liegen in einer eigenen Datei im Daten-Repo bei GitHub (sachen.json), die Fotos daneben – Tobi sieht sie auch, in dieser App und in seinem Dashboard, und ${uebersicht}.`;
   const netz = `Zur Nummer schlägt die App Name, Marke und Bild in Open Beauty Facts und den verwandten offenen Datenbanken nach${anbieterVon(ladeKi()) === 'anthropic' ? ' – kennen die sie nicht, sucht Claude im Internet' : ''}.`;
   return `<p class="fine inv-fein">${wem} Zum Scannen öffnet die App die Kamera – mit Taschenlampe, wo das Handy sie hergibt. Den Strichcode liest ${'BarcodeDetector' in window ? 'dein Handy selbst' : ladeKi() ? 'die KI vom Bild' : 'die KI vom Bild, wenn ein KI-Schlüssel eingetragen ist – sonst tippst du die Ziffern ab'}. ${netz}</p>`;
 }

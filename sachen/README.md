@@ -198,6 +198,33 @@ alle zwei Minuten, solange sie vorn ist – je zwei Minuten höchstens eine Zeit
   kurzen Takt), und `SACHEN_LZ` in `tests/hilfe.mjs` lässt keinen Test an das
   echte Supabase.
 
+### Was in der App passiert – nach „Okay“ (Sachen v29)
+
+Tobi, 25.12.2026, mit einem Bild von „Uhrzeiten von Marielle“: „Kann man
+nicht machen dass ich genau sehen kann was sie so macht?“ `tun.js`:
+
+- **Erst fragen:** Einmal von selbst (nach dem Hinweis auf Mitteilungen,
+  nie über einem anderen Fenster) „Darf Tobi sehen, was du hier machst?“ mit
+  **Okay** und **Lieber nicht**; unten auf der Seite „Was Tobi sieht“ zum
+  Ändern. Tobi selbst wird nicht gefragt und schickt nichts. Die Antwort
+  steht in `boxenstopp.sachen.tun.v1`.
+- **Was hinausgeht** (an `sachen_tun_melden`, dieselbe Kennung wie das
+  Lebenszeichen): nach jedem Zeichnen, wenn sich die Ansicht geändert hat –
+  alle Listen, eine Liste, eine Sache (mit ihrer Liste), Marke/Tag/Laden;
+  vor jeder eigenen Änderung (`app.aendern` umwickelt in `app.js`) – neu,
+  geändert (nur die Namen der Felder: „Notiz, Foto“), gelöscht, für Listen
+  und Sachen. Eine leere neue Sache zählt erst mit Namen, als „neu“; Tippen
+  in dieselbe Sache wird eine Zeile (bis zehn Minuten). Nie der Text einer
+  Notiz, nie ein Suchwort.
+- **Ohne Netz:** gemerkt (höchstens 300), mit `online`, beim Zurückkommen und
+  beim nächsten Start nachgeschickt; jede Zeile hat eine zufällige Nummer,
+  der Server nimmt jede nur einmal.
+- **„Lieber nicht“** nach einem „Okay“: Was noch nicht geschickt ist, wird
+  verworfen, und `sachen_tun_loeschen` löscht beim Server alles von diesem
+  Gerät (ohne Netz: sobald wieder Netz da ist).
+- **Tests:** `tests/test-sachen-tun.mjs`; `SACHEN_TUN` in `tests/hilfe.mjs`
+  lässt keinen Test an das echte Supabase.
+
 ## Service Worker
 
 `sw.js`, Bereich `/Boxenstopp/sachen/`, Vorrat `sachen-<VERSION>`. Die

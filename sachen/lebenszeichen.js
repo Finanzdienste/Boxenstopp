@@ -34,11 +34,21 @@ let wer = '';
 let uhr = null;
 let laeuft = null;
 
-const echt = () => lese('__lebenszeichen', false) === true || (location.hostname === 'finanzdienste.github.io' && !navigator.webdriver);
+/** Nur auf echten Geräten (auch für ./tun.js). */
+export const echt = () => lese('__lebenszeichen', false) === true || (location.hostname === 'finanzdienste.github.io' && !navigator.webdriver);
 const takt = () => Number(lese('__lebenszeichenTakt', 0)) || TAKT;
 const stand = () => { const s = lese(LZ_STAND, null); return s && typeof s === 'object' ? s : {}; };
 const offenVon = (s) => (Array.isArray(s.offen) ? s.offen.filter((x) => x && typeof x.zeit === 'string' && typeof x.wer === 'string') : []);
 const neueKennung = () => Array.from(window.crypto.getRandomValues(new Uint8Array(24)), (b) => '0123456789abcdefghijklmnopqrstuvwxyz'[b % 36]).join('');
+
+/** Die zufällige Kennung dieses Geräts – legt sie an, wenn es noch keine gibt (auch für ./tun.js). */
+export function kennung() {
+  const s = stand();
+  if (/^[a-z0-9]{24}$/.test(s.id || '')) return s.id;
+  const id = neueKennung();
+  schreibe(LZ_STAND, { ...s, id });
+  return id;
+}
 
 /** Beim Start, sobald die Sachen da sind: wer die App gerade benutzt (der Name wie bei den Mitteilungen). */
 export function lebenszeichenStart(name) {
@@ -54,7 +64,7 @@ function merken(jetzt = Date.now()) {
   const eimer = Math.floor(jetzt / takt());
   if (s.eimer !== eimer || s.wer !== wer) {
     const offen = [...offenVon(s), { wer, zeit: new Date(jetzt).toISOString() }].slice(-MAX);
-    schreibe(LZ_STAND, { ...s, id: /^[a-z0-9]{24}$/.test(s.id || '') ? s.id : neueKennung(), eimer, wer, offen });
+    schreibe(LZ_STAND, { ...s, id: kennung(), eimer, wer, offen });
   }
   schicken();
 }
