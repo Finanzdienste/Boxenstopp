@@ -1,6 +1,6 @@
 {
- "stand": "2026-12-27T16:19:49.602Z",
- "woche": "2026-52",
+ "stand": "2026-12-28T13:22:26.101Z",
+ "woche": "2026-53",
  "gesperrt": [
   "Rewe",
   "Edeka"
@@ -9,9 +9,9 @@
   {
    "laden": "Aldi",
    "ok": true,
-   "anzahl": 236,
-   "hinweis": "Aldi Nord, bundesweit, mit Vorschau auf nächste Woche (132)",
-   "stand": "2026-12-27T16:19:44.323Z"
+   "anzahl": 237,
+   "hinweis": "Aldi Nord, bundesweit, mit Vorschau auf nächste Woche (133)",
+   "stand": "2026-12-28T13:22:21.780Z"
   },
   {
    "laden": "Lidl",
@@ -33,17 +33,17 @@
   },
   {
    "laden": "Kaufland",
-   "ok": false,
-   "anzahl": 185,
-   "hinweis": "heute nicht erreichbar (keine Warengruppen)",
-   "stand": "2026-12-24T11:40:42.428Z"
+   "ok": true,
+   "anzahl": 232,
+   "hinweis": "bundesweite Angebote, regional kann es abweichen; nächste Woche 8",
+   "stand": "2026-12-28T13:22:22.676Z"
   },
   {
    "laden": "Penny",
    "ok": true,
-   "anzahl": 64,
-   "hinweis": "KW 52 und 53, bundesweit",
-   "stand": "2026-12-27T16:19:49.571Z"
+   "anzahl": 59,
+   "hinweis": "KW 53, bundesweit",
+   "stand": "2026-12-28T13:22:26.058Z"
   }
  ],
  "angebote": [
@@ -789,7 +789,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "zwiebeln",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4063367145643_DE_P-2?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE03100098-P-4063367145643?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1fxecp8",
@@ -1797,7 +1797,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1018281_27_2026_mandarinen_bio_on_211226_174529.png?wid=200&hei=200"
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1018281_27_2026_mandarinen_bio_211226_174529_281226_074209.png?wid=200&hei=200"
   },
   {
    "id": "a-0ucsalc",
@@ -2578,6 +2578,18 @@
    "von": "2027-01-04",
    "k": "",
    "bild": "https://prd.an-pcm.com/dam/unresolved/de/3849_01_2027_maoam_joy_mixx_400g_01_on_141226_134056.png?wid=200&hei=200"
+  },
+  {
+   "id": "a-133oksy",
+   "laden": "Aldi",
+   "name": "Marabou Tafelschokolade",
+   "preis": 2.99,
+   "menge": 170,
+   "einheit": "g",
+   "bis": "2027-01-13",
+   "von": "2027-01-07",
+   "k": "",
+   "bild": "https://prd.an-pcm.com/dam/unresolved/de/1040381_01_2027_marabou_tafeln_170g_sortiert_1_comp2_161226_181607.png?wid=200&hei=200"
   },
   {
    "id": "a-1xslvqr",
@@ -3408,18 +3420,6 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/01485998b?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
-   "id": "a-07440wt",
-   "laden": "Kaufland",
-   "name": "Countryside® Brennpaste",
-   "preis": 0.99,
-   "menge": 250,
-   "einheit": "ml",
-   "bis": "2027-01-02",
-   "von": "2026-12-28",
-   "k": "",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01345039_P_1550531?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
-  },
-  {
    "id": "a-1twh3bm",
    "laden": "Kaufland",
    "name": "Dän. Snackmöhren",
@@ -3429,7 +3429,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4335896761176_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4335896761176_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1lfkhvb",
@@ -3453,7 +3453,7 @@
    "bis": "2026-12-28",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4001518117316_DE_P_?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/20787108?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1ejigpm",
@@ -3549,7 +3549,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4067776102075_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4067776102075_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-19bi653",
@@ -3645,7 +3645,7 @@
    "bis": "2026-12-28",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/8410036810177_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/8410036810177_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0lsmj5e",
@@ -3789,7 +3789,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4003171047146_DE_P_?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/00999103?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0bunsmr",
@@ -3921,7 +3921,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4063367296291_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4063367296291_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1g3zk23",
@@ -3957,7 +3957,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4337185499937_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE01209212-P-4337185499937?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1w49grg",
@@ -4521,7 +4521,7 @@
    "bis": "2026-12-28",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/3176580107617_DE_P_?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/3176580107617_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-1uaetvj",
@@ -4596,6 +4596,18 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/01140247?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-1n6solw",
+   "laden": "Kaufland",
+   "name": "Magnivision Kombilösung »Basic«",
+   "preis": 4.99,
+   "menge": 500,
+   "einheit": "ml",
+   "bis": "2027-01-09",
+   "von": "2027-01-04",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/8023384002356_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-1awi6hc",
    "laden": "Kaufland",
    "name": "Marokk./chil. Avocado, lose",
@@ -4605,7 +4617,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4337185372414_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4337185372414_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0uwk6ul",
@@ -4620,6 +4632,66 @@
    "bild": "https://kaufland.media.schwarz/is/image/schwarz/00878503?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
+   "id": "a-0ldaj6p",
+   "laden": "Kaufland",
+   "name": "Mediashop Abflussreiniger-Granulat »pure100 GullyMagic«",
+   "preis": 14.99,
+   "menge": 200,
+   "einheit": "g",
+   "bis": "2027-01-09",
+   "von": "2027-01-04",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE21007885-P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-0aaml30",
+   "laden": "Kaufland",
+   "name": "Mediashop Grill-/Backofenreiniger »pure100 GrillShine«",
+   "preis": 7.99,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2027-01-09",
+   "von": "2027-01-04",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE21007856-P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1nf6k5h",
+   "laden": "Kaufland",
+   "name": "Mediashop Multi-Oberflächenreiniger »pure100 MagicShine",
+   "preis": 14.99,
+   "menge": 300,
+   "einheit": "g",
+   "bis": "2027-01-04",
+   "von": "2027-01-04",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE20791074-P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1g8qgz2",
+   "laden": "Kaufland",
+   "name": "Mediashop Outdoor-Spezialreiniger »pure100 OutdoorShine«",
+   "preis": 7.99,
+   "menge": 500,
+   "einheit": "g",
+   "bis": "2027-01-09",
+   "von": "2027-01-04",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE21007855-P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
+   "id": "a-1y3k3vj",
+   "laden": "Kaufland",
+   "name": "Mediashop Schuhreiniger »pure100 ShoeShine«",
+   "preis": 7.99,
+   "menge": 300,
+   "einheit": "g",
+   "bis": "2027-01-09",
+   "von": "2027-01-04",
+   "k": "",
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/DE21007854-P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+  },
+  {
    "id": "a-0vt0tr1",
    "laden": "Kaufland",
    "name": "Meica Trueman's",
@@ -4629,7 +4701,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4000503122403_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4000503122403_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0y3lhij",
@@ -4869,7 +4941,7 @@
    "bis": "2026-12-28",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4000405005002_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4000405005002_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-19ebtgy",
@@ -4965,7 +5037,7 @@
    "bis": "2026-12-28",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4072700005278_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/01453462?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-0a9yic7",
@@ -5061,7 +5133,7 @@
    "bis": "2027-01-02",
    "von": "2026-12-28",
    "k": "",
-   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4067776114740_DE_P?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
+   "bild": "https://kaufland.media.schwarz/is/image/schwarz/4067776114740_DE_P-1?JGstbGVnYWN5LW9uc2l0ZS0xJA=="
   },
   {
    "id": "a-19zvecd",
