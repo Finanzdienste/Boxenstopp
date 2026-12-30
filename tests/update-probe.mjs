@@ -51,6 +51,8 @@ const alterAbruf = (erneuern) => `self.addEventListener('fetch', (event) => {
  * @param {string[]} p.teile   was von der App ausgeliefert wird
  * @param {string} p.vorrat    so heißt ihr Vorrat bis zur Nummer: 'workout-v'
  * @param {string} [p.code]    die Code-Datei, in der die Fassung steht
+ * @param {boolean} [p.schonImCode]  sie stand dort schon, bevor sie auch in der Seite stand
+ * @param {string} [p.fehlt]   eine Datei, ohne die sich der Worker nicht einrichtet
  * @param {{ id: string, in: string[] }} p.element  braucht der Code beim Start
  * @param {boolean} [p.erneuern]  der alte Worker legte Dateien nebenbei ab
  * @param {(seite: string) => string} [p.alteSeite]  was an der Seite früher noch anders war
@@ -59,7 +61,7 @@ const alterAbruf = (erneuern) => `self.addEventListener('fetch', (event) => {
  * @param {object} [p.kontext] für browser.newContext
  */
 export async function updateProbe(p) {
-  const { browser, check, port, projekt, unter = '', code = 'js/app.js', erneuern = false } = p;
+  const { browser, check, port, projekt, unter = '', code = 'js/app.js', erneuern = false, fehlt = 'manifest.webmanifest' } = p;
   const ort = mkdtempSync(path.join(tmpdir(), 'update-probe-'));
   const heute = readFileSync(path.join(projekt, unter, 'sw.js'), 'utf8').match(/const VERSION = '([a-z]+)(\d+)'/);
   const [jetzt, davor, naechste, danach] = [0, -1, 1, 2].map((n) => `${heute[1]}${Number(heute[2]) + n}`);
@@ -92,7 +94,7 @@ export async function updateProbe(p) {
     if (p.alteSeite) aendere('index.html', p.alteSeite);
     aendere('js/app.js', (t) => `${t.replaceAll('window.SEITE', 'window.__damals')}\nwindow.__probeAlt = '${fassung}';\n`);
     // Wo der alte Worker nebenbei erneuerte, stand die Fassung noch in keiner Datei.
-    if (erneuern) aendere(code, (t) => t.replace(/FASSUNG = '([^']+)'/, 'FASSUNG = `$1`'));
+    if (erneuern && !p.schonImCode) aendere(code, (t) => t.replace(/FASSUNG = '([^']+)'/, 'FASSUNG = `$1`'));
     aendere('sw.js', (t) => t.replace(/[^\n]*throw new Error\('zwei Fassungen gemischt'\);\n/, '').replace(/self\.addEventListener\('fetch'[\s\S]*?\n\}\);\n/, () => alterAbruf(erneuern)));
   }
 
@@ -170,8 +172,7 @@ export async function updateProbe(p) {
       await alt.close();
       liefere(jetzt);
       // Der neue Worker kommt nicht durch: Von ihm fehlt eine Datei.
-      const fehlt = path.join(ort, unter, 'manifest.webmanifest');
-      rmSync(fehlt);
+      rmSync(path.join(ort, unter, fehlt));
       const s = await ctx.newPage();
       const fehler = [];
       s.on('pageerror', (e) => fehler.push(e.message));
