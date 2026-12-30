@@ -1273,6 +1273,11 @@ dann lud die App neu), aber nur, weil der Fehler erst nach dem Anmelden kam.
   `SHELL` holen, dann prüfen, dass Seite und Code zu `VERSION` gehören, dann
   ablegen. Die Bildchen der Zutaten kommen danach; fehlt eins, gilt das
   Update trotzdem.
+- **Fehlt die Seite im Vorrat, füllt er sich neu.** Eine andere App unter
+  derselben Adresse kann ihn weggeräumt haben, oder der Browser brauchte
+  Platz. v120 sah nur nach, ob es ihn gibt – war er leer wieder da, weil eben
+  noch eine Anfrage unterwegs war, blieb er leer. Behoben in v121, eine Stunde
+  später: Der Test war ab und zu rot.
 - **Geräte mit einem Worker bis v119** bekommen die neue Seite noch von dem
   alten. Das Skript ganz oben in `index.html` merkt das (im Vorrat liegt noch
   eine ältere Fassung) und zeigt die alte Seite, die zum alten Code gehört,

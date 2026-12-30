@@ -690,7 +690,7 @@ start();
  * index.html (tests/test-offline.mjs vergleicht alle drei). Daran erkennt der
  * Service Worker, dass Seite und Code zusammengehören.
  */
-const FASSUNG = 'v120';
+const FASSUNG = 'v121';
 
 /*
  * Service Worker: macht die App offline benutzbar. Eine neue Fassung lädt

@@ -62,7 +62,7 @@
  * anfassen.
  */
 
-const VERSION = 'v120';
+const VERSION = 'v121';
 const CACHE = `boxenstopp-${VERSION}`;
 const BILDER = 'boxenstopp-bilder-v1';
 const DATEN = 'boxenstopp-daten-v1';
@@ -400,9 +400,9 @@ self.addEventListener('fetch', (event) => {
   // wer eine Datei mit ? holt, will sie frisch.
   if (GEHOERT_DAZU.has(stueck) && (seite || !url.search)) {
     event.respondWith(imVorrat(stueck).then((hit) => hit || frisch(request).then((res) => {
-      // Der Vorrat ist weg (eine andere App im selben Ursprung hat ihn geräumt, oder der Browser brauchte Platz):
-      // beim Seitenaufruf neu füllen.
-      if (seite && gut(res)) event.waitUntil(caches.has(CACHE).then((da) => (da ? null : fuellen().then(bildchenHolen))).catch(() => null));
+      // Fehlt die Seite, ist der Vorrat weg (eine andere App im selben Ursprung hat ihn geräumt, oder der Browser
+      // brauchte Platz) oder leer wieder da (eine Anfrage war gerade unterwegs): neu füllen.
+      if (seite && gut(res)) event.waitUntil(fuellen().then(bildchenHolen).catch(() => null));
       return res;
     })));
     return;

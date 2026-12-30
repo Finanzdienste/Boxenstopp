@@ -7,10 +7,10 @@
 import { chromium } from 'playwright';
 import { ROOT, pruefer } from './hilfe.mjs';
 import { starte } from './server.mjs';
-import { updateProbe } from './update-probe.mjs';
+import { OHNE_DRAUSSEN, updateProbe } from './update-probe.mjs';
 
 const { check, ende } = pruefer();
-const browser = await chromium.launch();
+const browser = await chromium.launch(OHNE_DRAUSSEN);
 await updateProbe({
   browser, check, starte, port: 8176, projekt: ROOT,
   teile: ['index.html', 'sw.js', 'manifest.webmanifest', 'manifest-lila.webmanifest', 'js', 'css', 'schrift', 'daten', 'bilder/zutaten',
