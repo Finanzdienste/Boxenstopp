@@ -1110,7 +1110,9 @@ const titelUndRaster = async (page) => ({ titel: await page.title().catch(() => 
   check(sReg === `${B}/sachen/` && !!sVorrat, `dann die Sachen-App: ihr Worker (${sReg}) und ihr Vorrat ${CACHE_S} neben Boxenstopp`);
   await page.evaluate(() => caches.open('boxenstopp-sachen-v1').then((c) => c.put('/sachen/test-foto.jpg', new Response('foto', { headers: { 'content-type': 'image/jpeg' } }))));
   // Ein Update von Boxenstopp (andere VERSION): sein Aktivieren räumt auf – sachen-v1 und boxenstopp-sachen-v1 bleiben
-  const fassungOrdner = fassungMit({ 'sw.js': SW_B.replace(/const VERSION = '[^']+'/, `const VERSION = '${VERSION_B}-test'`) });
+  // (die Fassung steht in drei Dateien – passt eine nicht, richtet der Worker das Update nicht ein, v120)
+  const NEU_B = `v${Number(VERSION_B.slice(1)) + 1}`;
+  const fassungOrdner = fassungMit(Object.fromEntries(['sw.js', 'index.html', 'js/app.js'].map((d) => [d, readFileSync(path.join(ROOT, d), 'utf8').replaceAll(`'${VERSION_B}'`, `'${NEU_B}'`)])));
   await aus();
   await an(fassungOrdner);
   const nachUpdate = await page.evaluate(async ([neu, alt]) => {
@@ -1122,10 +1124,10 @@ const titelUndRaster = async (page) => ({ titel: await page.title().catch(() => 
       await new Promise((f) => { setTimeout(f, 100); });
     }
     return caches.keys();
-  }, [`boxenstopp-${VERSION_B}-test`, `boxenstopp-${VERSION_B}`]);
+  }, [`boxenstopp-${NEU_B}`, `boxenstopp-${VERSION_B}`]);
   const fotoDa = await page.evaluate(() => caches.open('boxenstopp-sachen-v1').then((c) => c.match('/sachen/test-foto.jpg')).then((x) => !!x));
   const sachenVorrat = await vorratVon(page, CACHE_S);
-  check(nachUpdate.includes(`boxenstopp-${VERSION_B}-test`) && !nachUpdate.includes(`boxenstopp-${VERSION_B}`) && nachUpdate.includes(CACHE_S) && nachUpdate.includes('boxenstopp-sachen-v1') && fotoDa && SOLL.every((p) => sachenVorrat.includes(p)), `Boxenstopps Aktivieren (ein Update) räumt seine alte Fassung weg – ${CACHE_S} und boxenstopp-sachen-v1 bleiben stehen, mit allem darin (${nachUpdate.join(', ')})`);
+  check(nachUpdate.includes(`boxenstopp-${NEU_B}`) && !nachUpdate.includes(`boxenstopp-${VERSION_B}`) && nachUpdate.includes(CACHE_S) && nachUpdate.includes('boxenstopp-sachen-v1') && fotoDa && SOLL.every((p) => sachenVorrat.includes(p)), `Boxenstopps Aktivieren (ein Update) räumt seine alte Fassung weg – ${CACHE_S} und boxenstopp-sachen-v1 bleiben stehen, mit allem darin (${nachUpdate.join(', ')})`);
   // Ohne Netz, mit beiden Workern: /sachen/ bekommt nie Boxenstopps Seite
   await aus();
   await page.goto(`${B}/sachen/index.html`, { waitUntil: 'load' }).catch(() => null);

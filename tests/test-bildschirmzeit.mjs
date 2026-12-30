@@ -357,24 +357,25 @@ check(await bis(() => melden(sbL).length >= 1) && melden(sbL).every((x) => x.bod
 check(l.fehler.length === 0, `lila: keine Fehler im Browser (${l.fehler.join(' | ')})`);
 await l.ctx.close();
 
-// --- (h) Mit Service Worker: Er legt den Seitenaufruf ab, aber ohne den Teil hinter # – die Kennung bleibt nur im localStorage
+// --- (h) Mit Service Worker: Die Seite kommt aus dem Vorrat (v120); was hinter # steht, kommt in keinen – auch
+//     nicht, wenn der Vorrat weg ist und sich beim Aufruf mit dem Link neu füllt. Die Kennung bleibt im localStorage.
 const VORRAT = `boxenstopp-${readFileSync(path.join(ROOT, 'sw.js'), 'utf8').match(/const VERSION = '([^']+)'/)[1]}`;
 const sbW = supabaseAttrappe();
 const w = await handy(browser, { bildschirmzeit: sbW, ohneWorker: false });
 const wp = w.page;
-check(await bis(() => wp.evaluate(async (v) => !!navigator.serviceWorker.controller && await caches.has(v), VORRAT), 20000), `mit Service Worker: er steuert die App, der Vorrat ${VORRAT} ist da`);
-// Die abgelegte Seite weg – dann zeigt ihr Wiederkommen, dass der Aufruf mit dem Link abgelegt wurde
-await wp.evaluate((v) => caches.open(v).then((c) => c.delete('index.html')), VORRAT);
+const vorratVoll = () => bis(() => wp.evaluate(async (v) => !!navigator.serviceWorker.controller && await caches.has(v) && !!await (await caches.open(v)).match('./index.html'), VORRAT), 20000);
+check(await vorratVoll(), `mit Service Worker: er steuert die App, der Vorrat ${VORRAT} ist da`);
 await wp.goto(grund);
+await wp.evaluate((v) => caches.delete(v), VORRAT);
 await wp.goto(`${APP_URL}#bildschirmzeit=${K}`);
 await wp.waitForFunction(() => document.querySelectorAll('#grid .box').length > 0);
-const abgelegt = await bis(() => wp.evaluate(async (v) => (await (await caches.open(v)).keys()).some((r) => new URL(r.url).pathname.endsWith('/index.html')), VORRAT), 10000);
+const wiederVoll = await vorratVoll();
 const mitAnker = await wp.evaluate(async (k) => {
   const treffer = [];
   for (const n of await caches.keys()) for (const r of await (await caches.open(n)).keys()) if (r.url.includes('#') || r.url.includes(k)) treffer.push(`${n}: ${r.url.replace(k, '<Kennung>')}`);
   return treffer;
 }, K);
-check(abgelegt && !mitAnker.length, `mit Service Worker: der Aufruf mit dem Link liegt im Vorrat – ohne den Teil hinter #, die Kennung steht in keinem Vorrat (${mitAnker.join(', ') || 'keiner'})`);
+check(wiederVoll && !mitAnker.length, `mit Service Worker: der Aufruf mit dem Link füllt den weggeräumten Vorrat wieder – ohne den Teil hinter #, die Kennung steht in keinem Vorrat (${mitAnker.join(', ') || 'keiner'})`);
 check(await bis(() => melden(sbW).length >= 1) && (await gespeichert(wp))?.kennung === K && await wp.evaluate(() => location.hash === ''), 'mit Service Worker: der Link verbindet wie ohne, die Adresse ist sauber');
 check(w.fehler.length === 0, `mit Service Worker: keine Fehler im Browser (${w.fehler.join(' | ')})`);
 await w.ctx.close();

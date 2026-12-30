@@ -136,8 +136,11 @@ offline funktionieren.“ Das gilt für jede Änderung und jede neue Funktion:
 1. Ändern, dann `npm run lint` und die Tests: `node tests/lauf.mjs` (alle) oder
    `node tests/lauf.mjs katalog ki` (einzelne). Der Testserver braucht Port 8099.
    Neue Funktionen bekommen Tests, die README wird mitgezogen.
-2. In `sw.js` die `VERSION` um eins hochzählen (z. B. `'v66'` → `'v67'`); neue JS-Dateien in
-   `SHELL` eintragen. Die Sachen-App (`sachen/`, eigener Worker) lädt viele Dateien aus
+2. Die Fassung um eins hochzählen, an drei Stellen zusammen (z. B. `'v120'` → `'v121'`): `VERSION`
+   in `sw.js`, `FASSUNG` in `js/app.js` und oben in `index.html` – passt eine nicht, richtet sich das
+   Update auf keinem Gerät ein (README „Seite und Code aus einer Fassung“). Neue JS-Dateien in
+   `SHELL` eintragen. Wer an `sw.js`, am Kopf von `index.html` oder am Start der App etwas ändert,
+   lässt `tests/test-update.mjs` laufen; das Skript ganz oben in `index.html` bleibt stehen. Die Sachen-App (`sachen/`, eigener Worker) lädt viele Dateien aus
    `js/` und `css/styles.css` mit: Ändert sich eine davon, auch `VERSION` in `sachen/sw.js`
    hochzählen und `tests/daten/sachen-fassung.json` nachziehen (`test-sachen.mjs` sagt die
    neuen Werte); ein neuer Import gehört auch in ihre `SHELL`.

@@ -16,12 +16,16 @@
  * (SACHEN) teilen sich beide Apps. Ein Fenster der Sachen-App zählt beim
  * Antippen einer Mitteilung nicht als Boxenstopp.
  *
- * Vier Strategien:
+ * Fünf Strategien:
  *
- *   Seitenaufrufe    erst Netz, bei Fehlschlag (oder nach GEDULD ohne
- *                    Antwort – schlechtes Netz im Laden) der Zwischenspeicher.
- *                    Abgelegt ohne den Teil hinter # (Zugänge, Kennung fürs
- *                    Widget).
+ *   Die Fassung      (SHELL) Seite wie Code nur aus dem Vorrat dieser
+ *                    Fassung – die App geht sofort auf, auch bei schlechtem
+ *                    Netz im Laden, und nie mischen sich zwei Fassungen. Vom
+ *                    Netz nur, wenn der Vorrat weg ist. Bei der Seite zählt
+ *                    nicht, was hinter ? oder # steht (Zugänge, Kennung fürs
+ *                    Widget); nichts davon kommt in den Vorrat.
+ *   Andere Seiten    im Ordner: erst Netz, bei Fehlschlag (oder nach GEDULD
+ *                    ohne Antwort) der Zwischenspeicher, sonst die App.
  *   daten/*.json     genauso – neue Rezepte sollen sofort da sein, alte nur
  *                    ohne Netz. In einem eigenen Vorrat (DATEN), der ein
  *                    Update der App übersteht; gefragt wird mit „no-cache“
@@ -37,8 +41,12 @@
  *                    auch die Zutaten-Bildchen, die schon beim Installieren
  *                    mitkommen (Liste in bilder/zutaten/alle.json).
  *
- * Ein Update gilt erst, wenn die ganze App (SHELL) geladen ist – sonst
- * bleibt die alte Fassung, und der Browser versucht es später noch einmal.
+ * Ein Update gilt erst, wenn die ganze App (SHELL) geladen ist und Seite und
+ * Code zu VERSION gehören – sonst bleibt die alte Fassung, und der Browser
+ * versucht es später noch einmal. Bis v119 kam die Seite frisch vom Netz und
+ * der Code aus dem Vorrat, und jede Datei wurde nebenbei einzeln erneuert:
+ * Beim ersten Öffnen nach einem Update lief die neue Seite mit altem Code
+ * (README „Seite und Code aus einer Fassung“).
  * Auffrischen ohne Neustart: Kommt die App nach einer Weile wieder nach vorn,
  * schickt sie „aktualisieren“; auf Android (installiert) ruft Chrome
  * zusätzlich ab und zu „periodicsync“ – beides holt Daten und Fotos frisch
@@ -48,11 +56,13 @@
  * (fremder Ursprung, siehe unten).
  *
  * VERSION bei jeder Änderung an einer der unten gelisteten Dateien
- * hochzählen. Die Rezepte stehen bewusst nicht in SHELL: Wer nur ein Rezept
- * ändert, muss diese Datei nicht anfassen.
+ * hochzählen; dieselbe Fassung steht als FASSUNG in js/app.js und oben in
+ * index.html (tests/test-offline.mjs vergleicht alle drei). Die Rezepte stehen
+ * bewusst nicht in SHELL: Wer nur ein Rezept ändert, muss diese Datei nicht
+ * anfassen.
  */
 
-const VERSION = 'v119';
+const VERSION = 'v120';
 const CACHE = `boxenstopp-${VERSION}`;
 const BILDER = 'boxenstopp-bilder-v1';
 const DATEN = 'boxenstopp-daten-v1';
@@ -180,6 +190,10 @@ const SHELL = [
   './manifest-lila.webmanifest',
 ];
 
+const GEHOERT_DAZU = new Set(SHELL.map((url) => new URL(url, self.location).href));
+/* Darin steht die Fassung als Text; daran erkennt fuellen(), dass alles aus derselben Auslieferung ist. */
+const MIT_FASSUNG = ['./', './index.html', './js/app.js'];
+
 /*
  * Am Zwischenspeicher des Browsers vorbei laden: GitHub Pages schickt die
  * Dateien mit zehn Minuten Haltbarkeit, ein gewöhnliches fetch() bekäme die
@@ -189,42 +203,64 @@ const frisch = (eingabe) => fetch(new Request(eingabe, { cache: 'reload' }));
 
 const gut = (res) => res && res.ok && !res.redirected && res.type === 'basic';
 
-self.addEventListener('install', (event) => {
-  const holen = (cache, url) => frisch(url)
-    .then((res) => (res && res.ok ? cache.put(url, res) : null))
-    .catch(() => null);
-  // Die Bildchen ändern sich selten: Liegt eins schon in einem Vorrat (die Fassung davor), nur
-  // nachfragen, ob es noch dasselbe ist (If-None-Match mit seinem ETag – „304“ kostet keine Daten); hat es
-  // sich geändert, kommt das neue. Ohne ETag ganz laden, ohne Netz das alte behalten.
-  const bildchen = (cache, url) => caches.match(url)
-    .then((alt) => {
+/*
+ * Erst alles holen und prüfen, dann ablegen: Ein Vorrat ist ganz da oder gar
+ * nicht. Jede Datei wird gleich ganz gelesen – eine ungelesene Antwort hält
+ * ihre Verbindung fest, und über HTTP/1.1 hat der Browser nur sechs je
+ * Server; dann wartete das Einrichten auf sich selbst.
+ */
+async function fuellen() {
+  const dateien = await Promise.all(SHELL.map(async (url) => {
+    const res = await frisch(url);
+    if (!gut(res)) throw new Error(`${url}: ${res ? res.status : 'keine Antwort'}`);
+    return { url, art: res.headers.get('content-type') || '', inhalt: await res.arrayBuffer() };
+  }));
+  const text = (url) => new TextDecoder().decode(dateien.find((d) => d.url === url).inhalt);
+  if (!MIT_FASSUNG.every((url) => text(url).includes(`'${VERSION}'`))) throw new Error('zwei Fassungen gemischt');
+  const schonDa = await caches.has(CACHE);
+  const cache = await caches.open(CACHE);
+  try {
+    await Promise.all(dateien.map((d) => cache.put(d.url, new Response(d.inhalt, { headers: { 'content-type': d.art } }))));
+  } catch (e) {
+    if (!schonDa) await caches.delete(CACHE);
+    throw e;
+  }
+}
+
+/*
+ * Die Zutaten-Bildchen gehören zur Einkaufsliste – die muss auch im Laden ohne
+ * Netz gehen. Sie ändern sich selten: Liegt eins schon in einem Vorrat (die
+ * Fassung davor), nur nachfragen, ob es noch dasselbe ist (If-None-Match mit
+ * seinem ETag – „304“ kostet keine Daten); hat es sich geändert, kommt das
+ * neue. Ohne ETag ganz laden, ohne Netz das alte behalten. Fehlt eins, gilt
+ * das Update trotzdem.
+ */
+async function bildchenHolen() {
+  try {
+    const res = await frisch('./bilder/zutaten/alle.json');
+    const namen = res.ok ? await res.json() : [];
+    const cache = await caches.open(CACHE);
+    const holen = (url) => frisch(url).then((r) => (r && r.ok ? cache.put(url, r) : null)).catch(() => null);
+    await Promise.all(namen.filter((n) => /^[a-z0-9-]+$/.test(n)).map(async (n) => {
+      const url = `./bilder/zutaten/${n}.svg`;
+      const alt = await caches.match(url);
       const etag = alt && alt.headers.get('etag');
-      if (!etag) return holen(cache, url);
+      if (!etag) return holen(url);
       return fetch(new Request(url, { cache: 'no-store', headers: { 'If-None-Match': etag } }))
-        .then((res) => (res.status !== 304 && res.ok ? cache.put(url, res) : cache.put(url, alt)))
-        .catch(() => cache.put(url, alt));
-    })
-    .catch(() => holen(cache, url));
-  // Die App selbst muss ganz da sein: Fehlt eine Datei (schlechtes Netz), gilt das Update nicht –
-  // sonst flöge beim Aktivieren die alte, vollständige Fassung weg, und ohne Netz fehlte ein Stück
-  const streng = (cache, url) => frisch(url).then((res) => {
-    if (!res || !res.ok) throw new Error(`${url}: ${res ? res.status : 'kein Netz'}`);
-    return cache.put(url, res);
-  });
-  event.waitUntil(
-    caches.open(CACHE)
-      .then((cache) => Promise.all([
-        ...SHELL.map((url) => streng(cache, url)),
-        // Die Zutaten-Bildchen gehören zur Einkaufsliste – die muss auch im Laden ohne Netz gehen
-        frisch('./bilder/zutaten/alle.json')
-          .then((res) => (res.ok ? res.json() : []))
-          .then((namen) => Promise.all(namen
-            .filter((n) => /^[a-z0-9-]+$/.test(n))
-            .map((n) => bildchen(cache, `./bilder/zutaten/${n}.svg`))))
-          .catch(() => null),
-      ]))
-      .then(() => self.skipWaiting()),
-  );
+        .then((r) => (r.status !== 304 && r.ok ? cache.put(url, r) : cache.put(url, alt)))
+        .catch(() => cache.put(url, alt).catch(() => null));
+    }));
+  } catch { /* ohne Bildchen steht in der Liste der Name allein */ }
+}
+
+/* Nie auf Verdacht öffnen: caches.open() legte einen weggeräumten Vorrat leer wieder an, und er sähe aus, als wäre er da. */
+const imVorrat = (was) => caches.has(CACHE)
+  .then((da) => (da ? caches.open(CACHE).then((c) => c.match(was)) : undefined));
+
+self.addEventListener('install', (event) => {
+  // Die App muss ganz da sein: Fehlt eine Datei (schlechtes Netz), gilt das Update nicht – sonst flöge beim
+  // Aktivieren die alte, vollständige Fassung weg, und ohne Netz fehlte ein Stück.
+  event.waitUntil(fuellen().then(bildchenHolen).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -357,8 +393,21 @@ self.addEventListener('fetch', (event) => {
   // Die Sachen-App (sachen/) hat ihren eigenen Worker – vor allem keine Seite von hier (s. o.)
   if (zurSachenApp(url.href)) return;
 
-  const imVorrat = (req, name = CACHE) => caches.open(name).then((c) => c.match(req, { ignoreSearch: true }));
-  const ablegen = (req, res) => { const kopie = res.clone(); caches.open(CACHE).then((c) => c.put(req, kopie)); };
+  const seite = request.mode === 'navigate';
+  const stueck = url.origin + url.pathname;
+
+  // Die Fassung: Seite und Code aus demselben Vorrat. Bei einem Seitenaufruf ist gleich, was hinter ? steht;
+  // wer eine Datei mit ? holt, will sie frisch.
+  if (GEHOERT_DAZU.has(stueck) && (seite || !url.search)) {
+    event.respondWith(imVorrat(stueck).then((hit) => hit || frisch(request).then((res) => {
+      // Der Vorrat ist weg (eine andere App im selben Ursprung hat ihn geräumt, oder der Browser brauchte Platz):
+      // beim Seitenaufruf neu füllen.
+      if (seite && gut(res)) event.waitUntil(caches.has(CACHE).then((da) => (da ? null : fuellen().then(bildchenHolen))).catch(() => null));
+      return res;
+    })));
+    return;
+  }
+
   // Abgelegt wird ohne den Teil hinter # – darin stehen Zugänge (#zugang=)
   // und die Kennung fürs Widget (#bildschirmzeit=); sie gehören nicht in den Vorrat.
   const schluessel = url.href.includes('#') ? url.href.split('#')[0] : request;
@@ -368,12 +417,12 @@ self.addEventListener('fetch', (event) => {
    * die Seite den Vorrat. Die Antwort aus dem Netz kommt trotzdem noch in den
    * Vorrat (dann ist es beim nächsten Mal frisch); danach: was dann noch zu tun ist.
    */
-  const erstNetz = (laden, name, fallback, danach = null) => {
+  const erstNetz = (laden, ablegenIn, fallback, danach = null) => {
     let ablage = Promise.resolve();
     const netz = laden().then((res) => {
       if (gut(res)) {
         const kopie = res.clone();
-        ablage = caches.open(name).then((c) => c.put(schluessel, kopie)).then(() => danach?.()).catch(() => null);
+        ablage = ablegenIn().then((c) => c && c.put(schluessel, kopie)).then(() => danach?.()).catch(() => null);
       }
       return res;
     });
@@ -387,13 +436,18 @@ self.addEventListener('fetch', (event) => {
     });
   };
 
-  if (request.mode === 'navigate') {
-    event.respondWith(erstNetz(() => frisch(request), CACHE, () => imVorrat(request).then((hit) => hit || imVorrat('./index.html'))));
+  // In den Vorrat der Fassung kommt nebenbei nur, was nicht zu ihr gehört – und nur, solange es ihn gibt.
+  const daneben = () => caches.has(CACHE).then((da) => (da ? caches.open(CACHE) : null));
+  const ausDaneben = (req) => daneben().then((c) => (c ? c.match(req, { ignoreSearch: true }) : undefined));
+
+  if (seite) {
+    event.respondWith(erstNetz(() => frisch(request), daneben, () => ausDaneben(request).then((hit) => hit || imVorrat('./index.html'))));
     return;
   }
   if (url.pathname.startsWith(new URL('./daten/', self.location).pathname)) {
     const rezepte = /\/daten\/(?:rezepte|fotos)\.json$/.test(url.pathname);
-    event.respondWith(erstNetz(() => fetch(new Request(request, { cache: 'no-cache' })), DATEN, () => imVorrat(request, DATEN), rezepte ? fotosVorrat : null));
+    const daten = () => caches.open(DATEN);
+    event.respondWith(erstNetz(() => fetch(new Request(request, { cache: 'no-cache' })), daten, () => daten().then((c) => c.match(request, { ignoreSearch: true })), rezepte ? fotosVorrat : null));
     return;
   }
   if (['./bilder/rezepte/', './bilder/eigene/'].some((p) => url.pathname.startsWith(new URL(p, self.location).pathname))) {
@@ -412,12 +466,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  event.respondWith(
-    imVorrat(request).then((hit) => {
-      const erneuern = frisch(request)
-        .then((res) => { if (gut(res)) ablegen(request, res); return res; })
-        .catch(() => hit);
-      return hit || erneuern;
-    }),
-  );
+  event.respondWith(ausDaneben(request).then((hit) => {
+    const erneuern = frisch(request).then((res) => {
+      if (gut(res)) { const kopie = res.clone(); event.waitUntil(daneben().then((c) => c && c.put(request, kopie)).catch(() => null)); }
+      return res;
+    });
+    if (!hit) return erneuern;
+    event.waitUntil(erneuern.catch(() => null));
+    return hit;
+  }));
 });

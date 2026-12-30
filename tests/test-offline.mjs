@@ -36,20 +36,21 @@ const an = async (wurzel = ROOT) => { server = await starte(PORT, 0, wurzel); };
 
 /*
  * Eine andere Fassung der App zum Ausliefern: alles aus dem Projekt
- * (verknüpft), sw.js mit anderer VERSION; ohneDaten: daten/ fehlt (die Rezepte
- * sind nicht zu holen); ohne: eine Datei aus js/ fehlt; daten: eigene Inhalte.
+ * (verknüpft), die Fassung in sw.js, index.html und js/app.js eine andere –
+ * passt eine nicht, richtet der Worker sie nicht ein (v120); ohneDaten: daten/
+ * fehlt (die Rezepte sind nicht zu holen); ohne: eine Datei aus js/ fehlt;
+ * daten: eigene Inhalte.
  */
 function fassung(neu, { ohneDaten = false, ohne = '', daten = null } = {}) {
   const wurzel = mkdtempSync(path.join(os.tmpdir(), 'boxenstopp-fassung-'));
+  const mitFassung = (datei) => writeFileSync(path.join(wurzel, datei), readFileSync(path.join(ROOT, datei), 'utf8').replaceAll(`'${version}'`, `'${neu}'`));
   for (const f of readdirSync(ROOT)) {
-    if (f === 'sw.js' || (f === 'daten' && (ohneDaten || daten)) || (f === 'js' && ohne)) continue;
+    if (f === 'sw.js' || f === 'index.html' || f === 'js' || (f === 'daten' && (ohneDaten || daten))) continue;
     symlinkSync(path.join(ROOT, f), path.join(wurzel, f));
   }
-  writeFileSync(path.join(wurzel, 'sw.js'), readFileSync(path.join(ROOT, 'sw.js'), 'utf8').replace(/const VERSION = '[^']+'/, `const VERSION = '${neu}'`));
-  if (ohne) {
-    mkdirSync(path.join(wurzel, 'js'));
-    for (const f of readdirSync(path.join(ROOT, 'js'))) if (f !== ohne) symlinkSync(path.join(ROOT, 'js', f), path.join(wurzel, 'js', f));
-  }
+  mkdirSync(path.join(wurzel, 'js'));
+  for (const f of readdirSync(path.join(ROOT, 'js'))) if (f !== ohne && f !== 'app.js') symlinkSync(path.join(ROOT, 'js', f), path.join(wurzel, 'js', f));
+  ['sw.js', 'index.html', 'js/app.js'].forEach(mitFassung);
   if (daten) {
     mkdirSync(path.join(wurzel, 'daten'));
     for (const f of readdirSync(path.join(ROOT, 'daten'))) {
@@ -68,6 +69,8 @@ const schriften = readdirSync(path.join(ROOT, 'schrift')).filter((f) => f.endsWi
 check(schriften.every((f) => shell.includes(`schrift/${f}`)), 'jede Schrift steht in SHELL');
 const tot = shell.filter((f) => f && !existsSync(path.join(ROOT, f)));
 check(!tot.length, `jeden Eintrag in SHELL gibt es als Datei${tot.length ? ` – nicht da: ${tot.join(', ')}` : ''}`);
+const fassungen = [['js/app.js', /const FASSUNG = '([^']+)'/], ['index.html', /var SEITE = \{ fassung: '([^']+)'/]].map(([d, m]) => [d, readFileSync(path.join(ROOT, d), 'utf8').match(m)?.[1]]);
+check(fassungen.every(([, f]) => f === version), `die Fassung ist überall ${version} (sw.js${fassungen.map(([d, f]) => `, ${d} ${f}`).join('')})`);
 check(!shell.some((f) => f.startsWith('daten/')), 'die Rezepte stehen nicht in SHELL – wer ein Rezept ändert, muss sw.js nicht anfassen');
 const kaputt = [];
 module.forEach((f) => {
@@ -206,7 +209,7 @@ await page.click('#detail .back').catch(() => page.evaluate(() => { location.has
 // Ein Update, während die Rezepte nicht zu holen sind – und die Rezepte liegen noch, wie bis v39, im Vorrat
 // der Fassung (der beim Aktivieren wegfliegt): Sie ziehen erst um. Die Seite lädt hier selbst neu.
 await page.evaluate(async (alt) => {
-  sessionStorage.setItem('boxenstopp.neugeladen', '1');
+  sessionStorage.setItem('boxenstopp.neugeladen', alt);
   const d = await caches.open('boxenstopp-daten-v1');
   const c = await caches.open(`boxenstopp-${alt}`);
   for (const req of await d.keys()) await c.put(req, await d.match(req));

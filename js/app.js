@@ -686,9 +686,19 @@ async function start() {
 start();
 
 /*
+ * Die Fassung dieses Codes – dieselbe wie VERSION in sw.js und oben in
+ * index.html (tests/test-offline.mjs vergleicht alle drei). Daran erkennt der
+ * Service Worker, dass Seite und Code zusammengehören.
+ */
+const FASSUNG = 'v120';
+
+/*
  * Service Worker: macht die App offline benutzbar. Eine neue Fassung lädt
  * die Seite einmal neu (wie bei Freizeit und Workout), aber nur, wenn vorher
- * schon ein Worker da war – beim allerersten Besuch nicht.
+ * schon ein Worker da war – beim allerersten Besuch nicht. Und einmal je
+ * Fassung, nicht je Sitzung (bis v119): Die App vom Startbildschirm bleibt
+ * tagelang dieselbe Sitzung, und jede weitere Fassung kam dann erst beim
+ * übernächsten Öffnen.
  */
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   // Eine Push-Mitteilung angetippt, die App war schon offen: an den passenden Reiter
@@ -704,15 +714,18 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!hatteWorker) return;
     try {
-      if (sessionStorage.getItem('boxenstopp.neugeladen')) return;
-      sessionStorage.setItem('boxenstopp.neugeladen', '1');
+      const schon = (sessionStorage.getItem('boxenstopp.neugeladen') || '').split(',').filter(Boolean);
+      if (schon.includes(FASSUNG)) return;
+      sessionStorage.setItem('boxenstopp.neugeladen', [...schon, FASSUNG].join());
     } catch { return; }
     location.reload();
   });
-  window.addEventListener('load', () => {
+  const anmelden = () => {
     navigator.serviceWorker.register('./sw.js').catch(() => { /* dann ohne Offline-Betrieb */ });
     hintergrundAnmelden();
-  });
+  };
+  // Hat index.html erst im Vorrat nachgesehen, ist „load“ womöglich schon vorbei.
+  if (document.readyState === 'complete') anmelden(); else window.addEventListener('load', anmelden);
   /*
    * Auf dem neuesten Stand bleiben, ohne die App neu zu starten: Kommt sie nach
    * einer halben Stunde oder mehr wieder nach vorn, holt der Service Worker
@@ -743,3 +756,11 @@ async function hintergrundAnmelden() {
     if (!(await reg.periodicSync.getTags()).includes('boxenstopp-aktualisieren')) await reg.periodicSync.register('boxenstopp-aktualisieren', { minInterval: 4 * 60 * 60 * 1000 });
   } catch { /* geht hier nicht – dann eben beim Öffnen */ }
 }
+
+/*
+ * Bis hierher gekommen: Diese Fassung läuft. Damit weiß index.html beim
+ * nächsten Start, dass Seite und Code zusammenpassen, und dass die App selbst
+ * entscheidet, wann sie für eine neue Fassung neu lädt.
+ */
+if (window.SEITE) window.SEITE.laeuft = true;
+try { localStorage.setItem('boxenstopp.fassung', FASSUNG); } catch { /* dann sieht sie eben jedes Mal nach */ }

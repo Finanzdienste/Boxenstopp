@@ -1227,12 +1227,12 @@ konnte.
 
 | was | wie |
 | --- | --- |
-| **die App** | beim Installieren ganz (SHELL); fehlt beim Update eine Datei (schlechtes Netz), gilt das Update nicht – die alte, vollständige Fassung bleibt, der Browser versucht es später noch einmal |
+| **die App** | Seite und Code beim Installieren ganz (SHELL) und danach nur aus dem Vorrat ihrer Fassung (seit v120, siehe „Seite und Code aus einer Fassung“); fehlt beim Update eine Datei (schlechtes Netz) oder läuft die Auslieferung noch, gilt das Update nicht – die alte, vollständige Fassung bleibt, der Browser versucht es später noch einmal |
 | **Bildchen** | kommen schon beim Installieren mit (Liste in `bilder/zutaten/alle.json`), damit die Liste auch im Laden ohne Netz vollständig ist |
 | **Rezepte, Angebote, Preisverlauf** | `daten/*.json` in einem eigenen Vorrat, der Updates der App übersteht (bis v39 lagen sie im Vorrat der Fassung und waren nach einem Update weg, bis die App sie neu lud – beim Update ziehen sie um); gefragt wird mit „no-cache“: unverändert nur ein kurzes 304 statt 600 KB |
 | **Rezeptfotos** | alle 50 (und die aus `daten/fotos.json`) in einem eigenen Vorrat, der Updates übersteht – der Worker holt sie von selbst nach jedem frischen `rezepte.json`, nicht erst beim Ansehen (vorher fehlten ohne Netz 40 von 50); ein neues Foto hat eine neue Adresse, das alte fliegt raus; fehlt doch eins, steht das Ersatzbild aus den Zutaten-Bildchen da |
-| **schlechtes Netz** | Seite und Daten: erst das Netz, aber nach 4 s ohne Antwort aus dem Vorrat (die späte Antwort kommt trotzdem noch hinein) |
-| **Links** | eine Seite, die mit `#zugang=…` oder `#bildschirmzeit=…` geöffnet wurde, liegt ohne den Teil hinter `#` im Vorrat (seit v78; vorher stand dort die Adresse samt Schlüssel bzw. Kennung, bis die App das nächste Mal ohne Link mit Netz geladen wurde) |
+| **schlechtes Netz** | die App geht sofort auf, sie fragt dafür kein Netz (seit v120; vorher wartete die Seite bis zu 4 s). Daten: erst das Netz, aber nach 4 s ohne Antwort aus dem Vorrat (die späte Antwort kommt trotzdem noch hinein) |
+| **Links** | eine Seite, die mit `#zugang=…` oder `#bildschirmzeit=…` geöffnet wird, kommt aus dem Vorrat, abgelegt wird davon nichts (v78 bis v119 ohne den Teil hinter `#`; vorher stand dort die Adresse samt Schlüssel bzw. Kennung, bis die App das nächste Mal ohne Link mit Netz geladen wurde) |
 | **die Liste** | wie zuletzt gesehen aus dem localStorage (`js/speicher.js`), Änderungen warten, bis wieder Netz da ist |
 | **Fotos der Sachen** | einmal geholt in einem eigenen Vorrat (`boxenstopp-sachen-v1`), der Updates übersteht (`js/ansicht-inventar.js`) – seit v83 teilen ihn Boxenstopp und die Sachen-App, keiner der beiden Worker räumt ihn weg; die eines Gasts im Dashboard nur, solange es offen ist |
 | **die Sachen-App** | hat seit v83 ihren eigenen Worker (`sachen/sw.js`, Bereich `/Boxenstopp/sachen/`, Vorräte `sachen-…`, siehe `sachen/README.md`) – der gibt die App nur aus seinem Vorrat, immer als Ganzes, eine neue Fassung nur mit neuer `VERSION`. Dieser hier fasst unter `sachen/` nichts an – vor allem bekommt `/Boxenstopp/sachen/` ohne Netz nie Boxenstopps Seite (bis ihr eigener Worker da ist, geht es ans Netz) – und lässt beim Aufräumen alles stehen, was nicht mit „boxenstopp-“ beginnt; ein Fenster der Sachen-App zählt beim Antippen einer Mitteilung nicht als Boxenstopp |
@@ -1246,6 +1246,48 @@ installiert) darf er das auch im Hintergrund (Periodic Background Sync,
 am Tag oder seltener); iPhone und iPad lassen das bei Web-Apps nicht zu.
 Die gemeinsame Liste frischt sich nicht im Hintergrund auf: Dafür bräuchte
 der Worker den GitHub-Schlüssel, und der bleibt im localStorage der Seite.
+
+### Seite und Code aus einer Fassung
+
+Seit v120 (30.12.2026). Claude, nach einem Fehler in Tobis Tutto: „‚Meine
+Apps‘ holt Updates noch auf dieselbe anfällige Art, deine anderen Apps
+vermutlich auch. Soll ich das dort auch beheben?“ – Tobi: „Jo“.
+
+**Vorher** holte `sw.js` die Seite frisch vom Netz, den Code aber aus dem
+Vorrat, und erneuerte dabei jede Datei nebenbei einzeln. Beim ersten Öffnen
+nach einem Update lief also die neue Seite mit dem alten Code, bis der neue
+Worker übernahm und die App neu lud. Meistens merkt man das nicht. Heißt aber
+in der neuen Seite etwas anders, das der alte Code beim Start braucht, bricht
+er ab, bevor er auf den neuen Worker hört, und die App bleibt stehen, bis man
+sie noch einmal öffnet. In Tutto ist das passiert. Hier ging es beim
+Nachstellen glimpflich aus (umbenanntes `#grid`: eine Sekunde leere Seite,
+dann lud die App neu), aber nur, weil der Fehler erst nach dem Anmelden kam.
+
+**Jetzt** kommt beides immer aus derselben Fassung:
+
+- **`sw.js` liefert auch die Seite aus dem Vorrat.** Die App geht dadurch
+  sofort auf, auch bei schlechtem Netz im Laden. Neue Fassungen kommen wie
+  bisher von selbst: Der Browser sieht beim Öffnen nach, der neue Worker
+  richtet sich im Hintergrund ein, die Seite lädt einmal neu.
+- **Eingerichtet wird nur eine ganze Fassung** (`fuellen()`): erst alles aus
+  `SHELL` holen, dann prüfen, dass Seite und Code zu `VERSION` gehören, dann
+  ablegen. Die Bildchen der Zutaten kommen danach; fehlt eins, gilt das
+  Update trotzdem.
+- **Geräte mit einem Worker bis v119** bekommen die neue Seite noch von dem
+  alten. Das Skript ganz oben in `index.html` merkt das (im Vorrat liegt noch
+  eine ältere Fassung) und zeigt die alte Seite, die zum alten Code gehört,
+  bis der neue Worker übernimmt. Es muss stehen bleiben: Wer die App lange
+  nicht geöffnet hat, kommt mit einem alten Worker zurück.
+- **Sicherheitsnetz:** Läuft eine Fassung gar nicht an, lädt die Seite von
+  selbst neu, sobald die nächste da ist.
+- **Einmal neu laden je Fassung, nicht je Sitzung.** Die App vom
+  Startbildschirm bleibt tagelang dieselbe Sitzung; kamen darin zwei
+  Fassungen, lud sie nur für die erste von selbst neu.
+
+Die Fassung steht damit an drei Stellen, die zusammen hochgezählt werden:
+`VERSION` in `sw.js`, `FASSUNG` in `js/app.js` und oben in `index.html`
+(`test-offline.mjs` vergleicht sie). Die Sachen-App ist nicht betroffen: Ihr
+Worker gibt sie seit v83 nur als Ganzes heraus.
 
 ### Haushalt
 
@@ -1508,10 +1550,10 @@ bei Chrome ab und zeigt sie mit eigenem Namen und Symbol im Ring.
   letzten Fehler. Sie geht nur an Supabase – nie in `liste.json`, einen Link
   (fürs zweite Handy, Gäste, Umzug), ein Repo oder den Fehlerbericht
   (`js/fehler.js` macht `bildschirmzeit=…` unkenntlich); kein Teil der App
-  sammelt den ganzen Speicher ein. Auch der Service Worker legt den Aufruf
-  mit dem Link ohne den Teil hinter `#` ab – bis dahin stand dort die ganze
-  Adresse samt Kennung (und bei `#zugang=` samt Schlüssel), bis die App
-  wieder ohne Link geladen wurde. Freizeit und Workout liegen auf derselben
+  sammelt den ganzen Speicher ein. Auch der Service Worker legt vom Aufruf
+  mit dem Link nichts ab (v78 bis v119 ohne den Teil hinter `#`; davor stand
+  dort die ganze Adresse samt Kennung – und bei `#zugang=` samt Schlüssel –,
+  bis die App wieder ohne Link geladen wurde). Freizeit und Workout liegen auf derselben
   Adresse (finanzdienste.github.io) und teilen sich den Speicher; ihre
   Einträge (`bildschirmzeit.freizeit`, `bildschirmzeit.workout`) fasst
   Boxenstopp nicht an.
@@ -2727,7 +2769,7 @@ die Action „Rezeptfotos“.
 | `js/ansicht-ki.js` | Resteverwertung: Formular, Fotos, Fortschritt, Leiste im Rezept, Behalten |
 | `js/speisekammer.js`, `js/kammer-ki.js`, `js/ansicht-speisekammer.js` | Speisekammer: Daten, Einkauf und Kochen, Getipptes und Fotos lesen, die Ansicht |
 | `js/ansicht-anpassen.js` | Rezept anpassen: Mengen, Zutaten tauschen, auf Ziel rechnen, als eigenes Rezept speichern |
-| `sw.js` | Offline-Betrieb; `VERSION` hochzählen, wenn sich eine Datei aus `SHELL` ändert. Lässt `sachen/` in Ruhe (seit v83). Ändert sich eine Datei, die die Sachen-App mitlädt (`js/…`, `css/styles.css`), zählen **beide** `VERSION` hoch – hier und in `sachen/sw.js` (dazu `tests/daten/sachen-fassung.json` nachziehen, `test-sachen.mjs` nennt die Werte); ohne neue `VERSION` bekommt kein Handy die Änderung in der Sachen-App, und sie zählt nur hoch |
+| `sw.js` | Offline-Betrieb; `VERSION` hochzählen, wenn sich eine Datei aus `SHELL` ändert – zusammen mit `FASSUNG` in `js/app.js` und der Fassung oben in `index.html` (seit v120, sonst richtet sich das Update auf keinem Gerät ein). Lässt `sachen/` in Ruhe (seit v83). Ändert sich eine Datei, die die Sachen-App mitlädt (`js/…`, `css/styles.css`), zählen **beide** `VERSION` hoch – hier und in `sachen/sw.js` (dazu `tests/daten/sachen-fassung.json` nachziehen, `test-sachen.mjs` nennt die Werte); ohne neue `VERSION` bekommt kein Handy die Änderung in der Sachen-App, und sie zählt nur hoch |
 
 ## Tests
 
@@ -2782,7 +2824,12 @@ schaltet dann den Server ab: alle Rezepte, alle Fotos (auch nie gesehene),
 das Ersatzbild für ein fehlendes; ein Update, während die Rezepte nicht zu
 holen sind (samt Umzug aus dem alten Vorrat), ein Update mit fehlender
 Datei (gilt nicht), Auffrischen ohne Neustart und schlechtes Netz (die
-Rezepte nach gut 4 s aus dem Vorrat statt nach 20 s). `test-import.mjs` prüft den
+Rezepte nach gut 4 s aus dem Vorrat statt nach 20 s). `test-update.mjs` (seit
+v120) spielt Updates der App selbst: von einem Worker alter Bauart, auf die
+nächste Fassung, eine halbe Auslieferung, ein weggeräumter Vorrat, ohne Netz,
+eine Fassung, die nicht anläuft – gegen v119 rot. Der gemeinsame Teil
+`tests/update-probe.mjs` ist in Meine Apps, Workout, Boxenstopp, Freizeit und
+Body Check dieselbe Datei. `test-import.mjs` prüft den
 Rezept-Import mit nachgebauten APIs von Google und Anthropic (auch Claude
 liest einen Link) und „Im Internet suchen“: die Anfrage mit und ohne
 Unverträgliches, ausgedachte Treffer fallen weg, Nehmen, Rückgängig,
@@ -2908,8 +2955,8 @@ Karte und wieder weg, „false“ trennt von selbst, ein Link bei offener App,
 „Trennen“ (die Einträge von Freizeit und Workout bleiben), die bisherigen
 Links `#zugang=`, `#ki=`, `#gaeste=`, `#einkauf` wie vorher, die Kennung
 weder in GitHub noch im Link fürs zweite Handy noch im Fehlerbericht, die
-lila Fassung, und mit Service Worker: Der Aufruf mit dem Link liegt im
-Vorrat, aber ohne den Teil hinter `#`.
+lila Fassung, und mit Service Worker: Der Aufruf mit dem Link füllt einen
+weggeräumten Vorrat wieder, die Kennung steht in keinem.
 
 Seit v83, für Amys Sachen-App: `test-sachen.mjs` prüft ohne Browser
 `sachen.json` (bereinigen – kaputt gibt einen leeren Stand, `weg` nur mit
